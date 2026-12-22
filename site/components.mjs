@@ -1,4 +1,7 @@
 // Reference entries for the 9 React primitives: live demo, props and usage.
+// `options` are rendered once per combination at build time; `range` drives a CSS variable live.
+const markerColors = ['yellow', 'pink', 'green', 'blue'];
+
 export const components = (h, ds) => [
   {
     name: 'PaperCanvas',
@@ -23,21 +26,16 @@ export const components = (h, ds) => [
   {
     name: 'Marker',
     summary: 'A highlighter stroke behind inline text, tilted 0.6 degrees. Animate progress from 0 to 1 to draw it.',
-    demo: h(
-      ds.Caption,
-      { as: 'p' },
-      'Mark the ',
-      h(ds.Marker, { color: 'yellow', progress: 1 }, 'one word'),
-      ' that counts.',
-    ),
-    control:
-      '<label class="range">progress <input type="range" min="0" max="1" step="0.01" value="1" data-marker-progress><output>1.00</output></label>',
+    options: { color: markerColors },
+    range: { prop: 'progress', variable: '--marker-progress', unit: '', min: 0, max: 1, step: 0.01, value: 1 },
+    demo: ({ color }) =>
+      h(ds.Caption, { as: 'p' }, 'Mark the ', h(ds.Marker, { color, progress: 1 }, 'one word'), ' that counts.'),
     props: [
       ['children', 'ReactNode', 'required'],
       ['color', '"yellow" | "pink" | "green" | "blue"', '"yellow"'],
       ['progress', 'number, clamped to 0-1', '1'],
     ],
-    source: `<Marker color="yellow" progress={1}>one word</Marker>`,
+    source: ({ color }) => `<Marker color="${color}" progress={1}>one word</Marker>`,
   },
   {
     name: 'Keycap',
@@ -59,30 +57,28 @@ export const components = (h, ds) => [
   {
     name: 'StickyNote',
     summary: 'A handwritten note that straightens on hover. Alternate the tilt when several sit together.',
-    demo: h(
-      'div',
-      { className: 'demo-notes' },
-      h(ds.StickyNote, { color: 'yellow', tilt: -3 }, 'Ship the small one first'),
-      h(ds.StickyNote, { color: 'blue', tilt: 2 }, 'Then write it down'),
-    ),
+    options: { color: markerColors },
+    range: { prop: 'tilt', variable: '--sticky-tilt', unit: 'deg', min: -8, max: 8, step: 1, value: -3 },
+    demo: ({ color }) => h(ds.StickyNote, { color, tilt: -3, className: 'demo-note' }, 'Ship the small one first'),
     props: [
       ['children', 'ReactNode', 'required'],
       ['color', '"yellow" | "pink" | "green" | "blue"', '"yellow"'],
       ['tilt', 'number, degrees', '-3'],
     ],
-    source: `<StickyNote color="blue" tilt={2}>
-  Then write it down
+    source: ({ color }) => `<StickyNote color="${color}" tilt={-3}>
+  Ship the small one first
 </StickyNote>`,
   },
   {
     name: 'HandNote',
     summary: 'A pen-blue margin note with an optional arrow. Use it to point at something, never for body text.',
-    demo: h(ds.HandNote, { className: 'demo-hand' }, 'look over here'),
+    options: { arrow: [true, false] },
+    demo: ({ arrow }) => h(ds.HandNote, { arrow, className: 'demo-hand' }, 'look over here'),
     props: [
       ['children', 'ReactNode', 'required'],
       ['arrow', 'boolean', 'true'],
     ],
-    source: `<HandNote>look over here</HandNote>`,
+    source: ({ arrow }) => `<HandNote${arrow ? '' : ' arrow={false}'}>look over here</HandNote>`,
   },
   {
     name: 'WindowFrame',
@@ -102,28 +98,26 @@ export const components = (h, ds) => [
   {
     name: 'Pointer',
     summary: 'A drawn cursor for product films and demos. It shrinks to 88% while pressed and is hidden from assistive tech.',
-    demo: h(
-      'div',
-      { className: 'demo-pointers' },
-      h('figure', null, h(ds.Pointer, { size: 72 }), h('figcaption', null, 'default')),
-      h('figure', null, h(ds.Pointer, { size: 72, pressed: true }), h('figcaption', null, 'pressed')),
-    ),
+    options: { pressed: [false, true] },
+    demo: ({ pressed }) => h(ds.Pointer, { size: 96, pressed }),
     props: [
       ['pressed', 'boolean', 'false'],
       ['size', 'number, px', '30'],
       ['className', 'string', '""'],
     ],
-    source: `<Pointer size={72} pressed />`,
+    source: ({ pressed }) => `<Pointer size={96}${pressed ? ' pressed' : ''} />`,
   },
   {
     name: 'HalftonePlate',
     summary: 'A dusk gradient with a printed dot screen. This is the CSS version; the canvas plates are the animated one.',
-    demo: h(ds.HalftonePlate, { variant: 'print', className: 'demo-plate' }),
+    options: { variant: ['sky', 'water', 'print', 'mesh', 'dots'], halftone: [true, false] },
+    demo: ({ variant, halftone }) => h(ds.HalftonePlate, { variant, halftone, className: 'demo-plate' }),
     props: [
       ['variant', '"sky" | "water" | "print" | "mesh" | "dots"', '"sky"'],
       ['halftone', 'boolean', 'true'],
       ['children', 'ReactNode', 'none'],
     ],
-    source: `<HalftonePlate variant="print" />`,
+    source: ({ variant, halftone }) =>
+      `<HalftonePlate variant="${variant}"${halftone ? '' : ' halftone={false}'} />`,
   },
 ];

@@ -35,4 +35,6 @@
 - **Source of truth**: `scripts/build-site.mjs` reads `tokens/`, `styles/`, and `dist/`; never hand-copy a value into `site/index.html`.
 - **Layout**: document scroll, sticky top bar, full-width bands alternating paper and ink. Only the variables table scrolls on its own.
 - **Signature**: the hero is a live canvas plate, switched with the hardware key deck and pausable.
+- **Find**: `⌘K` / `Ctrl K` opens the jump dialog over sections, components, plates, and variables.
+- **Component options**: declared in `site/components.mjs`; the build renders every combination with the real component, and the code sample follows the choice.
 - **Theme**: one fixed theme; the paper and ink bands are the brand, so there is no light/dark switch.

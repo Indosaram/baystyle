@@ -113,10 +113,26 @@ for (const keycap of $$('.demo .launch-keycap')) {
     keycap.setAttribute('aria-pressed', pressed);
   });
 }
-$('[data-marker-progress]').addEventListener('input', ({ target }) => {
-  target.closest('.demo').querySelector('.launch-marker__stroke').style.setProperty('--marker-progress', target.value);
-  target.nextElementSibling.value = Number(target.value).toFixed(2);
-});
+for (const form of $$('.controls')) {
+  const article = form.closest('.component');
+  const stage = article.querySelector('.stage');
+  const variants = JSON.parse(form.nextElementSibling.textContent);
+  const range = form.querySelector('[type="range"]');
+  form.addEventListener('input', ({ target }) => {
+    const key = [...form.querySelectorAll(':checked')].map((input) => input.value).join(' ');
+    const variant = variants.find((candidate) => candidate.key === key);
+    let { source } = variant;
+    if (target !== range) stage.innerHTML = variant.html;
+    if (range) {
+      const { prop, variable, unit } = range.dataset;
+      stage.querySelector(`[style*="${variable}"]`).style.setProperty(variable, range.value + unit);
+      source = source.replace(new RegExp(`${prop}=\\{[^}]*\\}`), `${prop}={${range.value}}`);
+      range.nextElementSibling.value = range.value;
+    }
+    article.querySelector('.code code').textContent = source;
+    article.querySelector('.copy').dataset.copy = source;
+  });
+}
 
 // --- Motion ---------------------------------------------------------------
 const runner = $('#runner');
@@ -158,3 +174,84 @@ const sectionObserver = new IntersectionObserver(
   { rootMargin: '-40% 0px -59% 0px' },
 );
 for (const section of $$('main > section')) sectionObserver.observe(section);
+
+// --- Jump dialog ----------------------------------------------------------
+const jump = $('#jump');
+const jumpInput = $('#jump-input');
+const jumpList = $('#jump-list');
+const goTo = (id) => () => {
+  location.hash = id;
+};
+const destinations = [
+  ...$$('main > section[id]:not(#top)').map(({ id }) => ({ label: $(`#${id} h2`).textContent, kind: 'Section', run: goTo(id) })),
+  ...$$('.component').map(({ id }) => ({ label: $(`#${id} h3`).textContent, kind: 'Component', run: goTo(id) })),
+  ...plateKeys.map((key) => ({
+    label: key.dataset.plate,
+    kind: 'Canvas plate',
+    run: () => {
+      goTo('top')();
+      key.click();
+    },
+  })),
+  ...$$('#variable-rows [data-copy]').map((button) => ({ label: button.textContent, kind: 'Copy variable', run: () => button.click() })),
+];
+destinations.forEach((item, i) => {
+  item.option = document.createElement('li');
+  item.option.id = `jump-${i}`;
+  item.option.setAttribute('role', 'option');
+  const label = document.createElement('span');
+  const kindLabel = document.createElement('small');
+  label.textContent = item.label;
+  kindLabel.textContent = item.kind;
+  item.option.append(label, kindLabel);
+  item.option.addEventListener('click', () => choose(item));
+});
+let matches = [];
+let active = 0;
+
+function setActive(index) {
+  matches[active]?.option.removeAttribute('aria-selected');
+  active = index;
+  const option = matches[active]?.option;
+  option?.setAttribute('aria-selected', 'true');
+  option?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  jumpInput.setAttribute('aria-activedescendant', option?.id ?? '');
+}
+function search() {
+  const query = jumpInput.value.trim().toLowerCase();
+  matches[active]?.option.removeAttribute('aria-selected');
+  matches = destinations.filter(({ label, kind: type }) => `${label} ${type}`.toLowerCase().includes(query));
+  jumpList.replaceChildren(...matches.map(({ option }) => option));
+  $('#jump-empty').hidden = matches.length > 0;
+  setActive(0);
+}
+function choose(item) {
+  jump.close();
+  item.run();
+}
+function openJump() {
+  jumpInput.value = '';
+  jump.showModal();
+  search();
+}
+const isApple = /Mac|iPhone|iPad/.test(navigator.platform);
+$('#jump-open kbd').textContent = isApple ? '⌘K' : 'Ctrl K';
+$('#jump-open').addEventListener('click', openJump);
+document.addEventListener('keydown', (event) => {
+  if (event.key.toLowerCase() !== 'k' || !(isApple ? event.metaKey : event.ctrlKey)) return;
+  event.preventDefault();
+  if (jump.open) jump.close();
+  else openJump();
+});
+jumpInput.addEventListener('input', search);
+jumpInput.addEventListener('keydown', (event) => {
+  if (event.isComposing || !matches.length) return;
+  const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+  if (step) setActive((active + step + matches.length) % matches.length);
+  else if (event.key === 'Enter') choose(matches[active]);
+  else return;
+  event.preventDefault();
+});
+jump.addEventListener('click', ({ target }) => {
+  if (target === jump) jump.close();
+});

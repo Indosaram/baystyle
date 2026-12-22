@@ -103,18 +103,41 @@ const gradients = Object.entries(tokens.plates).map(
     <strong>${name}</strong><code>--bay-plate-${name}</code><span class="stops">${stops.map((s) => `<code>${s}</code>`).join(' ')}</span></button></li>`,
 );
 
-const componentRows = components(h, ds).map(
-  ({ name, summary, demo, surface = 'paper', control = '', props, source }) => `<article class="component" id="${name.toLowerCase()}">
-    <div class="demo demo--${surface}">${renderToStaticMarkup(demo)}${control}</div>
+const evaluate = (value, props) => (typeof value === 'function' ? value(props) : value);
+const combinations = (options) =>
+  Object.entries(options).reduce(
+    (sets, [prop, values]) => sets.flatMap((set) => values.map((value) => ({ ...set, [prop]: value }))),
+    [{}],
+  );
+const componentRows = components(h, ds).map(({ name, summary, demo, surface = 'paper', options = {}, range, props, source }) => {
+  const variants = combinations(options).map((set) => ({
+    key: Object.values(set).join(' '),
+    html: renderToStaticMarkup(evaluate(demo, set)),
+    source: evaluate(source, set),
+  }));
+  const choices = Object.entries(options).map(
+    ([prop, values]) => `<fieldset class="choice"><legend>${prop}</legend>${values
+      .map((value, i) => `<label><input type="radio" name="${name}-${prop}" value="${value}"${i ? '' : ' checked'}><span>${value}</span></label>`)
+      .join('')}</fieldset>`,
+  );
+  const slider = range
+    ? `<label class="range">${range.prop} <input type="range" min="${range.min}" max="${range.max}" step="${range.step}" value="${range.value}" data-prop="${range.prop}" data-variable="${range.variable}" data-unit="${range.unit}"><output>${range.value}</output></label>`
+    : '';
+  const controls = choices.length
+    ? `<form class="controls" aria-label="${name} options">${choices.join('')}${slider}</form>
+      <script type="application/json">${JSON.stringify(variants).replace(/</g, '\\u003c')}</script>`
+    : '';
+  return `<article class="component" id="${name.toLowerCase()}">
+    <div class="demo demo--${surface}"><div class="stage">${variants[0].html}</div>${controls}</div>
     <div class="component-doc">
       <h3>${name}</h3>
       <p>${summary}</p>
       <table class="props"><thead><tr><th scope="col">Prop</th><th scope="col">Type</th><th scope="col">Default</th></tr></thead>
       <tbody>${props.map(([p, type, def]) => `<tr><th scope="row"><code>${p}</code></th><td><code>${esc(type)}</code></td><td><code>${esc(def)}</code></td></tr>`).join('')}</tbody></table>
-      ${code(source)}
+      ${code(variants[0].source)}
     </div>
-  </article>`,
-);
+  </article>`;
+});
 
 const shadows = [
   ['--bay-shadow-frame', 'Frame', 'App windows and large previews'],

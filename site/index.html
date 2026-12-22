@@ -34,6 +34,7 @@
       <a href="#motion">Motion</a>
       <a href="#variables">Variables</a>
     </nav>
+    <button class="jump-open" id="jump-open" type="button" aria-haspopup="dialog">Jump to <kbd>⌘K</kbd></button>
     <a class="repo" href="https://github.com/Indosaram/baystyle">GitHub</a>
   </header>
 
@@ -176,6 +177,16 @@
   <footer>
     <div class="wrap"><p>baystyle {{version}}, Apache-2.0</p><a href="https://github.com/Indosaram/baystyle/blob/main/DESIGN.md">Design contract</a></div>
   </footer>
+  <dialog class="jump" id="jump" aria-label="Jump to">
+    <div class="jump-panel">
+      <div class="jump-head">
+        <input id="jump-input" type="search" role="combobox" aria-expanded="true" aria-controls="jump-list" aria-autocomplete="list" aria-label="Section, component, plate or variable" placeholder="Keycap, surf, shadow" autocomplete="off" spellcheck="false" autofocus>
+        <form method="dialog"><button>Close</button></form>
+      </div>
+      <ul id="jump-list" role="listbox" aria-label="Results"></ul>
+      <p id="jump-empty" hidden>Nothing matches. Try a component name or a word like shadow.</p>
+    </div>
+  </dialog>
   <div class="toast" id="toast" role="status"></div>
 </body>
 </html>
