@@ -11,7 +11,7 @@ fs.rmSync(FRAMES, { recursive: true, force: true });
 fs.mkdirSync(FRAMES, { recursive: true });
 
 const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const PORT = 9244;
+const PORT = 9247;
 
 const chrome = spawn(CHROME, [
   "--headless=new",
@@ -19,21 +19,20 @@ const chrome = spawn(CHROME, [
   "--disable-gpu",
   "--hide-scrollbars",
   `--remote-debugging-port=${PORT}`,
-  "--user-data-dir=/tmp/baystyle-chrome-profile",
+  "--user-data-dir=/tmp/baystyle-chrome-cc",
   "about:blank",
 ], { stdio: "ignore" });
 
 async function waitForTarget() {
   for (let i = 0; i < 60; i++) {
     try {
-      const res = await fetch(`http://127.0.0.1:${PORT}/json/list`);
-      const list = await res.json();
+      const list = await (await fetch(`http://127.0.0.1:${PORT}/json/list`)).json();
       const page = list.find((t) => t.type === "page");
       if (page?.webSocketDebuggerUrl) return page.webSocketDebuggerUrl;
     } catch {}
-    await new Promise((r) => setTimeout(r, 150));
+    await new Promise((r) => setTimeout(r, 120));
   }
-  throw new Error("Chrome CDP did not start in time");
+  throw new Error("CDP timeout");
 }
 
 function connectCDP(wsUrl) {
@@ -41,15 +40,14 @@ function connectCDP(wsUrl) {
     const ws = new WebSocket(wsUrl);
     let nextId = 1;
     const pending = new Map();
-    ws.addEventListener("open", () => {
-      const send = (method, params = {}) =>
-        new Promise((res, rej) => {
-          const id = nextId++;
-          pending.set(id, { res, rej });
-          ws.send(JSON.stringify({ id, method, params }));
-        });
-      resolve({ ws, send });
-    });
+    ws.addEventListener("open", () => resolve({
+      ws,
+      send: (method, params = {}) => new Promise((res, rej) => {
+        const id = nextId++;
+        pending.set(id, { res, rej });
+        ws.send(JSON.stringify({ id, method, params }));
+      }),
+    }));
     ws.addEventListener("message", (ev) => {
       const msg = JSON.parse(ev.data);
       if (msg.id && pending.has(msg.id)) {
@@ -63,133 +61,80 @@ function connectCDP(wsUrl) {
   });
 }
 
-async function waitPageReady(send) {
+async function waitReady(send) {
   for (let i = 0; i < 60; i++) {
-    const r = await send("Runtime.evaluate", {
-      expression: "document.readyState",
-      returnByValue: true,
-    });
+    const r = await send("Runtime.evaluate", { expression: "document.readyState", returnByValue: true });
     if (r.result?.value === "complete") break;
     await new Promise((r) => setTimeout(r, 100));
   }
-  await send("Runtime.evaluate", {
-    expression: "document.fonts.ready.then(() => true)",
-    awaitPromise: true,
-    returnByValue: true,
-  });
-  await new Promise((r) => setTimeout(r, 350));
-}
-
-async function captureFullPage(send, filePath, outPng, width = 1440) {
-  await send("Emulation.setDeviceMetricsOverride", {
-    width, height: 900, deviceScaleFactor: 1, mobile: false,
-  });
-  await send("Page.navigate", { url: pathToFileURL(filePath).href });
-  await waitPageReady(send);
-  const hRes = await send("Runtime.evaluate", {
-    expression: "document.documentElement.scrollHeight",
-    returnByValue: true,
-  });
-  const height = hRes.result.value;
-  const shot = await send("Page.captureScreenshot", {
-    format: "png",
-    captureBeyondViewport: true,
-    clip: { x: 0, y: 0, width, height, scale: 1 },
-  });
-  fs.writeFileSync(outPng, Buffer.from(shot.data, "base64"));
-  console.log(`Captured ${path.basename(outPng)} (${width}x${height})`);
+  await send("Runtime.evaluate", { expression: "document.fonts.ready.then(() => true)", awaitPromise: true, returnByValue: true });
+  await new Promise((r) => setTimeout(r, 250));
 }
 
 try {
-  const wsUrl = await waitForTarget();
-  const { ws, send } = await connectCDP(wsUrl);
+  const { ws, send } = await connectCDP(await waitForTarget());
   await send("Page.enable");
   await send("Runtime.enable");
 
-  // 1. Showcase & Landing Page screenshots
-  await captureFullPage(
-    send,
-    path.join(ROOT, "examples/showcase/index.html"),
-    path.join(ASSETS, "showcase-full.png"),
-    1440
-  );
-  await captureFullPage(
-    send,
-    path.join(ROOT, "examples/landing-page/index.html"),
-    path.join(ASSETS, "landing-page-preview.png"),
-    1440
-  );
-
-  // 2. HyperFrames intro composition frame-by-frame capture (1920x1080 -> 15fps x 10s = 150 frames)
-  await send("Page.addScriptToEvaluateOnNewDocument", {
-    source: "window.__HYPERFRAMES__ = true;",
+  // 1. Capture new center-cut landing page
+  await send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+  await send("Page.navigate", { url: pathToFileURL(path.join(ROOT, "examples/landing-page/index.html")).href });
+  await waitReady(send);
+  const h = (await send("Runtime.evaluate", { expression: "document.documentElement.scrollHeight", returnByValue: true })).result.value;
+  const lpShot = await send("Page.captureScreenshot", {
+    format: "png", captureBeyondViewport: true, clip: { x: 0, y: 0, width: 1440, height: h, scale: 1 },
   });
-  await send("Emulation.setDeviceMetricsOverride", {
-    width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false,
-  });
-  await send("Page.navigate", {
-    url: pathToFileURL(path.join(ROOT, "examples/hyperframes-intro/index.html")).href,
-  });
-  await waitPageReady(send);
+  fs.writeFileSync(path.join(ASSETS, "landing-page-preview.png"), Buffer.from(lpShot.data, "base64"));
+  console.log("Captured landing-page-preview.png");
 
-  const FPS = 15;
-  const DURATION = 10.0;
-  const TOTAL = FPS * DURATION;
+  // 2. Capture 7-second center-cut HyperFrames composition (12fps x 7s = 84 frames @ 960x540)
+  await send("Page.addScriptToEvaluateOnNewDocument", { source: "window.__HYPERFRAMES__ = true;" });
+  await send("Emulation.setDeviceMetricsOverride", { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false });
+  await send("Page.navigate", { url: pathToFileURL(path.join(ROOT, "examples/hyperframes-intro/index.html")).href });
+  await waitReady(send);
 
-  const keyframes = {
-    27: "scene-1-paper.png",   // 1.8s
-    84: "scene-2-frame.png",   // 5.6s
-    128: "scene-3-sunset.png", // 8.53s
-  };
-
+  const FPS = 12;
+  const TOTAL = 84; // 7.0s
   for (let i = 0; i < TOTAL; i++) {
     const t = +(i / FPS).toFixed(4);
-    await send("Runtime.evaluate", {
-      expression: `window.__timelines["baystyle-intro"].seek(${t}); true`,
-      returnByValue: true,
-    });
+    await send("Runtime.evaluate", { expression: `window.__timelines["baystyle-intro"].seek(${t}); true`, returnByValue: true });
     const shot = await send("Page.captureScreenshot", {
-      format: "png",
-      clip: { x: 0, y: 0, width: 1920, height: 1080, scale: 1 },
+      format: "jpeg", quality: 92, clip: { x: 0, y: 0, width: 1920, height: 1080, scale: 0.5 },
     });
-    const buf = Buffer.from(shot.data, "base64");
-    const frameFile = path.join(FRAMES, `frame_${String(i).padStart(4, "0")}.png`);
-    fs.writeFileSync(frameFile, buf);
-    if (keyframes[i]) {
-      // Scale storyboard still to crisp 960x540
-      execFileSync("/opt/homebrew/bin/ffmpeg", [
-        "-y", "-i", frameFile, "-vf", "scale=960:540:flags=lanczos",
-        path.join(ASSETS, keyframes[i]),
-      ], { stdio: "ignore" });
-      console.log(`Saved keyframe ${keyframes[i]} @ ${t}s`);
-    }
+    fs.writeFileSync(path.join(FRAMES, `frame_${String(i).padStart(4, "0")}.jpg`), Buffer.from(shot.data, "base64"));
   }
-
   ws.close();
 
-  // 3. Encode crisp 800x450 animated GIF (2-pass palettegen/paletteuse)
+  // Save 4 iconic center-cut storyboard stills
+  const stills = [
+    ["frame_0004.jpg", "scene-1-draft.png"],    // 0.33s draft grid
+    ["frame_0031.jpg", "scene-2-shortcut.png"], // 2.58s dark mechanical ⌘T
+    ["frame_0053.jpg", "scene-3-type.png"],     // 4.41s Arial Black orange marquee
+    ["frame_0081.jpg", "scene-4-end.png"],      // 6.75s end card
+  ];
+  for (const [src, dst] of stills) {
+    execFileSync("/opt/homebrew/bin/ffmpeg", ["-y", "-i", path.join(FRAMES, src), path.join(ASSETS, dst)], { stdio: "ignore" });
+  }
+
+  // Encode GIF + MP4
   const palette = path.join(FRAMES, "palette.png");
   execFileSync("/opt/homebrew/bin/ffmpeg", [
-    "-y", "-framerate", String(FPS), "-i", path.join(FRAMES, "frame_%04d.png"),
-    "-vf", "scale=800:450:flags=lanczos,palettegen=stats_mode=diff",
-    palette,
+    "-y", "-framerate", String(FPS), "-i", path.join(FRAMES, "frame_%04d.jpg"),
+    "-vf", "scale=800:450:flags=lanczos,palettegen=stats_mode=diff", palette,
   ], { stdio: "ignore" });
   execFileSync("/opt/homebrew/bin/ffmpeg", [
-    "-y", "-framerate", String(FPS), "-i", path.join(FRAMES, "frame_%04d.png"),
+    "-y", "-framerate", String(FPS), "-i", path.join(FRAMES, "frame_%04d.jpg"),
     "-i", palette,
     "-lavfi", "scale=800:450:flags=lanczos[x];[x][1:v]paletteuse=dither=bayer:bayer_scale=3",
     path.join(ASSETS, "hyperframes-intro-demo.gif"),
   ], { stdio: "ignore" });
-
-  // 4. Encode crisp 1280x720 MP4 (H.264 yuv420p +faststart)
   execFileSync("/opt/homebrew/bin/ffmpeg", [
-    "-y", "-framerate", String(FPS), "-i", path.join(FRAMES, "frame_%04d.png"),
-    "-vf", "scale=1280:720:flags=lanczos",
+    "-y", "-framerate", String(FPS), "-i", path.join(FRAMES, "frame_%04d.jpg"),
     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-movflags", "+faststart",
     path.join(ASSETS, "hyperframes-intro-demo.mp4"),
   ], { stdio: "ignore" });
 
-  console.log("Rendered GIF + MP4 successfully!");
+  console.log("ALL CENTER-CUT ASSETS RENDERED");
 } finally {
   chrome.kill("SIGTERM");
   fs.rmSync(FRAMES, { recursive: true, force: true });

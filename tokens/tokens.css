@@ -1,31 +1,66 @@
-/* Bay Browser X Launch Design System Tokens (krishkalaria12/bay apps/videos) */
-:root {
-  --launch-paper: #edeef1;
-  --launch-ink: #1c1e23;
-  --launch-muted: #5c616d;
-  --launch-faint: #8b909b;
-  --launch-line: #dfe1e6;
-  --launch-frame: #1d1f24;
+/* ==========================================================================
+   baystyle — Authentic Bay X Launch Film Design Tokens
+   Extracted from krishkalaria12/bay (apps/videos/src/center-cut/scenes.ts & plates.ts)
+   ========================================================================== */
 
+:root {
+  /* Core Center-Cut Palette */
+  --bay-ink: #100f10;
+  --bay-paper: #fff9ef;
+  --bay-orange: #f65225;
+  --bay-white: #ffffff;
+  --bay-muted: #aaa5a3;
+  --bay-type-dark: #360f0c;
+
+  /* Hardware & UI Surfaces */
+  --bay-chassis: #151419;
+  --bay-key-top: #37363b;
+  --bay-key-pressed: #232227;
+  --bay-key-well: #080809;
+  --bay-dock: rgba(33, 25, 30, 0.83);
+  --bay-row-active: #302d2d;
+  --bay-phone-dark: #181719;
+  --bay-phone-light: #fffcf6;
+  --bay-globe-line: rgba(255, 149, 103, 0.5);
+  --bay-grid-line: rgba(16, 15, 16, 0.12);
+
+  /* Avatar Ring Pastels */
+  --bay-avatar-1: #ff9766;
+  --bay-avatar-2: #9ab6fe;
+  --bay-avatar-3: #e4b6ff;
+  --bay-avatar-4: #ffdc81;
+  --bay-avatar-5: #a7d2ab;
+  --bay-avatar-6: #ffc2cc;
+
+  /* Typography */
+  --bay-font-sans: "Helvetica Neue", "Inter", Arial, -apple-system, sans-serif;
+  --bay-font-display: "Arial Black", "Helvetica Neue", Impact, sans-serif;
+  --bay-font-symbol: "Apple Symbols", "Helvetica Neue", sans-serif;
+  --bay-font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, monospace;
+
+  --bay-tracking-ui: -0.037em;
+  --bay-tracking-display: -0.043em;
+
+  /* Center-Cut Sunset & Halftone Plates (plates.ts) */
+  --bay-plate-sky: linear-gradient(180deg, #22182e 0%, #66314c 22%, #d45344 48%, #ff884b 70%, #ffce83 88%, #fff3c7 100%);
+  --bay-plate-water: linear-gradient(180deg, #130f21 0%, #462239 24%, #9a4145 50%, #f56838 72%, #ffa660 88%, #fff0b1 100%);
+  --bay-plate-print: linear-gradient(135deg, #2c1215 0%, #8f201c 28%, #f94a21 56%, #ff9051 80%, #fff2cc 100%);
+  --bay-plate-mesh: radial-gradient(circle at 20% 20%, #ffeebd 0%, #ff9361 28%, #f3431d 55%, #5c1817 78%, #1b1023 100%);
+  --bay-plate-dots: linear-gradient(180deg, #100f10 0%, #171314 35%, #251816 70%, #49241b 100%);
+
+  /* Motion & Timing */
+  --bay-clock-fps: 30;
+  --bay-film-duration: 7s;
+  --bay-ease-snap: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Legacy alias support for bay-1.5.4 release film tokens */
+  --launch-paper: var(--bay-paper);
+  --launch-ink: var(--bay-ink);
+  --launch-muted: var(--bay-muted);
+  --launch-frame: var(--bay-chassis);
   --launch-yellow: #ffd84d;
   --launch-pink: #ffb3c8;
   --launch-green: #b8e6a0;
   --launch-blue: #a8d5fb;
   --launch-pen: #1f5fe0;
-
-  --launch-font-sans: "SF Pro Display", system-ui, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --launch-font-mono: "SF Mono", ui-monospace, Menlo, monospace;
-  --launch-font-hand: "Caveat", "Bradley Hand", cursive;
-
-  --launch-ease-arrive: cubic-bezier(0.2, 0.8, 0.2, 1);
-
-  --launch-shadow-frame: 0 50px 90px -40px rgba(20, 24, 40, 0.55), 0 18px 36px -24px rgba(20, 24, 40, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.08);
-  --launch-shadow-sticky: 0 18px 30px -14px rgba(40, 30, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.06);
-  --launch-shadow-keycap: 0 6px 14px -8px rgba(28, 30, 35, 0.35);
-
-  --launch-plate-sky: linear-gradient(180deg, #22182e 0%, #66314c 22%, #d45344 48%, #ff884b 70%, #ffce83 88%, #fff3c7 100%);
-  --launch-plate-water: linear-gradient(180deg, #130f21 0%, #462239 24%, #9a4145 50%, #f56838 72%, #ffa660 88%, #fff0b1 100%);
-  --launch-plate-print: linear-gradient(135deg, #2c1215 0%, #8f201c 28%, #f94a21 56%, #ff9051 80%, #fff2cc 100%);
-  --launch-plate-mesh: radial-gradient(circle at 20% 20%, #ffeebd 0%, #ff9361 28%, #f3431d 55%, #5c1817 78%, #1b1023 100%);
-  --launch-plate-dots: linear-gradient(180deg, #100f10 0%, #171314 35%, #251816 70%, #49241b 100%);
 }

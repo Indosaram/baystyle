@@ -3,153 +3,349 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Baystyle — HyperFrames Intro Composition (1920x1080)</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@600;700;800&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet" />
+  <title>baystyle — Center-Cut HyperFrames Launch Film (1920x1080)</title>
   <link rel="stylesheet" href="../../tokens/tokens.css" />
-  <link rel="stylesheet" href="../../styles/launch-components.css" />
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <style>
     * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #111; display: grid; place-items: center; overflow: hidden; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background: #000; display: grid; place-items: center; overflow: hidden;
+    }
     #stage {
       position: relative;
       width: 1920px;
       height: 1080px;
       overflow: hidden;
-      background: var(--launch-paper, #edeef1);
-      color: var(--launch-ink, #1c1e23);
-      font-family: "Inter", var(--launch-font-sans, system-ui, sans-serif);
+      background: var(--bay-ink);
+      font-family: var(--bay-font-sans);
+      letter-spacing: var(--bay-tracking-ui);
     }
-    #stage::before {
-      content: "";
+
+    /* Fixed center anchor sunset mark (center-cut signature) */
+    .center-mark {
+      position: absolute;
+      left: 50%; top: 50%;
+      width: 198px; height: 198px;
+      transform: translate(-50%, -50%);
+      border-radius: 31px;
+      z-index: 40;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: var(--bay-orange);
+      box-shadow: 0 24px 60px rgba(16, 15, 16, 0.35);
+    }
+    .center-mark.is-sun {
+      background: var(--bay-plate-sky);
+    }
+    .center-mark.is-cream {
+      background: var(--bay-paper);
+    }
+    .center-mark svg { width: 120px; height: 120px; }
+
+    /* Shared shot layer */
+    .shot {
       position: absolute;
       inset: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse 70% 55% at 50% 0%, rgba(255,255,255,0.85), rgba(255,255,255,0) 70%),
-        radial-gradient(ellipse 90% 60% at 50% 110%, rgba(28,30,35,0.07), rgba(28,30,35,0) 70%);
-    }
-    .scene {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 96px;
       opacity: 0;
+      pointer-events: none;
     }
-    .title-xl { font-size: 96px; line-height: 1.04; letter-spacing: -0.04em; font-weight: 800; text-align: center; margin: 0; max-width: 1420px; }
-    .mark-wrap { position: relative; display: inline-block; z-index: 1; }
-    .mark-bar {
-      position: absolute; left: -10px; right: -10px; bottom: 0.04em; height: 0.36em;
-      background: var(--launch-yellow, #ffd84d); border-radius: 8px;
-      transform-origin: left center; transform: rotate(-0.6deg) scaleX(0); z-index: -1;
+
+    /* SHOT 1: draft (warm #fff9ef paper + architectural crosshairs) */
+    .shot-draft { background: var(--bay-paper); color: var(--bay-ink); }
+    .draft-v1, .draft-v2 { position: absolute; top: 202px; bottom: 202px; width: 2px; background: rgba(16,15,16,0.12); }
+    .draft-v1 { left: calc(50% - 113px); }
+    .draft-v2 { left: calc(50% + 113px); }
+    .draft-h1, .draft-h2 { position: absolute; left: 400px; right: 400px; height: 2px; background: rgba(16,15,16,0.12); }
+    .draft-h1 { top: calc(50% - 113px); }
+    .draft-h2 { top: calc(50% + 113px); }
+    .draft-box {
+      position: absolute; left: 50%; top: 50%; width: 226px; height: 226px;
+      transform: translate(-50%, -50%); border-radius: 58px; border: 2px solid rgba(16,15,16,0.16);
     }
-    .pen-sub { font-family: "Caveat", cursive; font-weight: 600; font-size: 46px; color: var(--launch-pen, #1f5fe0); margin-top: 28px; opacity: 0; }
-    .frame-box {
-      width: 1320px; height: 640px; border-radius: 22px; background: var(--launch-frame, #1d1f24); color: #edeef1;
-      padding: 32px 40px; display: flex; flex-direction: column; justify-content: space-between;
-      box-shadow: 0 50px 90px -40px rgba(20,24,40,0.55), 0 18px 36px -24px rgba(20,24,40,0.35), 0 0 0 1px rgba(0,0,0,0.08);
+    .draft-left {
+      position: absolute; right: calc(50% + 174px); top: 50%; transform: translateY(-50%);
+      font-size: 79px; font-weight: 700; color: var(--bay-ink);
     }
-    .traffic { display: flex; gap: 10px; }
-    .traffic span { width: 14px; height: 14px; border-radius: 999px; }
-    .key-cluster { display: flex; gap: 18px; justify-content: center; margin-top: 36px; }
-    .hf-key {
-      min-width: 96px; padding: 18px 28px; border-radius: 16px; background: #fff; color: var(--launch-ink, #1c1e23);
-      border: 2px solid var(--launch-line, #dfe1e6); border-bottom: 6px solid #cfd3dc;
-      font-family: "JetBrains Mono", monospace; font-size: 32px; font-weight: 600;
-      box-shadow: 0 12px 24px -10px rgba(28,30,35,0.35);
+    .draft-right {
+      position: absolute; left: calc(50% + 171px); top: 50%; transform: translateY(-50%);
+      display: flex; flex-direction: column; gap: 6px; font-size: 38px; font-weight: 500;
     }
-    .sticky-row { display: flex; gap: 32px; margin-top: 40px; }
-    .hf-sticky {
-      width: 340px; padding: 30px; border-radius: 6px; font-family: "Caveat", cursive; font-size: 40px; font-weight: 600; line-height: 1.15;
-      color: var(--launch-ink, #1c1e23); box-shadow: 0 24px 40px -18px rgba(40,30,0,0.42), 0 4px 8px rgba(0,0,0,0.08);
-      opacity: 0; transform: translateY(36px) rotate(-3deg);
+
+    /* SHOT 2: search pill on warm paper */
+    .shot-search { background: var(--bay-paper); }
+    .search-pill {
+      position: absolute; left: calc(50% - 135px); top: 50%; transform: translateY(-50%);
+      width: 999px; height: 216px; border-radius: 109px;
+      background: #fff; border: 2px solid rgba(16,15,16,0.17);
+      box-shadow: 0 7px 18px rgba(16,15,16,0.12);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 32px 0 250px;
     }
-    .dusk-plate {
-      position: absolute; inset: 0; opacity: 0;
-      background: linear-gradient(180deg, #22182e 0%, #66314c 22%, #d45344 48%, #ff884b 72%, #ffce83 88%, #fff3c7 100%);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff;
+    .search-pill span { font-size: 54px; color: rgba(16,15,16,0.56); }
+    .search-go {
+      width: 156px; height: 156px; border-radius: 999px; background: var(--bay-orange);
+      display: grid; place-items: center;
     }
-    .dusk-plate::after {
+
+    /* SHOT 3: coral wireframe globe on #100f10 ink */
+    .shot-globe { background: var(--bay-ink); }
+    .shot-globe svg { width: 100%; height: 100%; }
+
+    /* SHOT 4: dark mechanical ⌘T keys on dusk sunset */
+    .shot-shortcut { background: var(--bay-plate-sky); }
+    .shot-shortcut::after {
       content: ""; position: absolute; inset: 0;
       background-image: radial-gradient(rgba(16,15,16,0.28) 1.5px, transparent 1.5px);
       background-size: 8px 8px;
     }
-    .dusk-title { position: relative; z-index: 2; font-size: 112px; font-weight: 800; letter-spacing: -0.04em; text-shadow: 0 8px 32px rgba(16,15,16,0.4); }
+    .kb-chassis {
+      position: absolute; left: calc(50% - 572px); top: 50%; transform: translateY(-50%);
+      width: 694px; height: 252px; border-radius: 52px;
+      background: var(--bay-chassis); border: 2px solid rgba(255,255,255,0.22);
+      box-shadow: 0 13px 22px rgba(16,15,16,0.35);
+      display: flex; align-items: center; gap: 28px; padding-left: 28px; z-index: 5;
+    }
+    .kb-well {
+      width: 197px; height: 196px; border-radius: 29px; background: var(--bay-key-well);
+      position: relative;
+    }
+    .kb-cap {
+      position: absolute; left: 2px; top: -6px; width: 193px; height: 184px; border-radius: 28px;
+      background: var(--bay-key-top); border: 2px solid rgba(255,255,255,0.22);
+      display: grid; place-items: center; color: #fff; font-size: 104px; font-weight: 500;
+    }
+
+    /* SHOT 5: vertical fading stack on #f65225 coral orange */
+    .shot-stack { background: var(--bay-orange); }
+    .stack-col {
+      position: absolute; left: calc(50% - 63px); top: 50%; transform: translateY(-50%);
+      display: flex; flex-direction: column; gap: 28px;
+      font-size: 79px; font-weight: 500; color: var(--bay-paper); line-height: 1.05;
+    }
+
+    /* SHOT 6: giant Arial Black marquee on #f65225 orange */
+    .shot-type { background: var(--bay-orange); overflow: hidden; }
+    .marquee-line {
+      position: absolute; left: -400px; white-space: nowrap;
+      font-family: var(--bay-font-display); font-weight: 900; font-size: 277px;
+      letter-spacing: var(--bay-tracking-display); color: var(--bay-type-dark);
+      line-height: 1;
+    }
+    .marquee-top { top: -30px; }
+    .marquee-bot { bottom: -30px; }
+
+    /* SHOT 7: kinetic glitch blocks (orange + cream) */
+    .shot-bits { background: var(--bay-ink); display: flex; flex-direction: column; justify-content: space-between; padding: 6px 0; }
+    .bit-row { display: flex; gap: 6px; height: 210px; }
+    .bit-cell {
+      flex: 1; display: grid; place-items: center;
+      font-size: 140px; font-weight: 700; color: var(--bay-ink);
+    }
+
+    /* SHOT 8: command-bar tabs on #100f10 ink */
+    .shot-tabs { background: var(--bay-ink); }
+    .tab-list {
+      position: absolute; left: calc(50% - 105px); top: 50%; transform: translateY(-50%);
+      width: 881px; display: flex; flex-direction: column; gap: 24px;
+    }
+    .tab-row {
+      height: 168px; border-radius: 38px; padding: 0 42px 0 230px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .tab-row.is-active { background: var(--bay-row-active); }
+    .tab-row strong { font-size: 55px; font-weight: 500; color: var(--bay-paper); line-height: 1.1; }
+    .tab-row span { font-size: 41px; font-weight: 400; color: var(--bay-muted); }
+
+    /* SHOT 9: end card (#100f10 ink + centered sun mark + Bay wordmark) */
+    .shot-end { background: var(--bay-ink); }
+    .end-wordmark {
+      position: absolute; left: 50%; top: calc(50% + 150px); transform: translate(-50%, 0);
+      font-size: 104px; font-weight: 600; color: var(--bay-paper); opacity: 0;
+    }
   </style>
 </head>
 <body>
-  <div id="stage" data-composition-id="baystyle-intro" data-width="1920" data-height="1080" data-duration="10">
-    <!-- Scene 1: Desk Paper & Crooked Highlighter (0.0s - 3.2s) -->
-    <section class="scene" id="scene-1" data-start="0" data-duration="3.2">
-      <h1 class="title-xl">Desk paper, <span class="mark-wrap">highlighter marks<span class="mark-bar" id="hl-bar"></span></span>, and clean motion.</h1>
-      <div class="pen-sub" id="pen-sub">baystyle · shared tokens for web &amp; HyperFrames →</div>
-    </section>
+  <div id="stage" data-composition-id="baystyle-intro" data-width="1920" data-height="1080" data-duration="7">
+    <!-- Persistent Center Anchor Mark -->
+    <div class="center-mark is-sun" id="center-mark">
+      <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <path d="M22 68C32 42 46 30 60 30C74 30 88 42 98 68" stroke="#fff9ef" stroke-width="10" stroke-linecap="round"/>
+        <path d="M16 82H104" stroke="#fff9ef" stroke-width="10" stroke-linecap="round"/>
+        <path d="M30 96H90" stroke="#fff9ef" stroke-width="9" stroke-linecap="round" opacity="0.82"/>
+      </svg>
+    </div>
 
-    <!-- Scene 2: Elevated Dark Window & Tactile Keycaps (3.2s - 6.8s) -->
-    <section class="scene" id="scene-2" data-start="3.2" data-duration="3.6">
-      <div class="frame-box" id="win-frame">
-        <div class="traffic">
-          <span style="background:#ff5f57"></span>
-          <span style="background:#febc2e"></span>
-          <span style="background:#28c840"></span>
-        </div>
-        <div>
-          <div style="font-family:'JetBrains Mono',monospace;font-size:20px;color:#8b909b;margin-bottom:12px;">WINDOWFRAME · #1D1F24 · ARRIVE CURVE</div>
-          <div style="font-size:52px;font-weight:800;letter-spacing:-0.03em;">One design library. Zero handoff drift.</div>
-        </div>
-        <div class="key-cluster">
-          <div class="hf-key" id="key-1">⌘T</div>
-          <div class="hf-key" id="key-2">⌘K</div>
-          <div class="hf-key" id="key-3">Enter</div>
-        </div>
-      </div>
-      <div class="sticky-row">
-        <div class="hf-sticky" id="st-1" style="background:var(--launch-yellow,#ffd84d)">tokens.css + baystyle.css</div>
-        <div class="hf-sticky" id="st-2" style="background:var(--launch-pink,#ffb3c8)">GSAP seekable timeline</div>
-        <div class="hf-sticky" id="st-3" style="background:var(--launch-green,#b8e6a0)">1080p60 MP4 ready</div>
+    <!-- 1. DRAFT (0.0s - 0.8s) -->
+    <section class="shot shot-draft" id="s-draft" data-start="0" data-duration="0.8">
+      <div class="draft-v1"></div><div class="draft-v2"></div>
+      <div class="draft-h1"></div><div class="draft-h2"></div>
+      <div class="draft-box"></div>
+      <div class="draft-left">Bay</div>
+      <div class="draft-right">
+        <span>Browser</span>
+        <span style="opacity:0.67">Spaces</span>
+        <span style="opacity:0.34">Tabs</span>
       </div>
     </section>
 
-    <!-- Scene 3: Center-Cut Sunset Halftone Outro (6.8s - 10.0s) -->
-    <section class="dusk-plate" id="scene-3" data-start="6.8" data-duration="3.2">
-      <div class="dusk-title" id="outro-title">baystyle.</div>
+    <!-- 2. SEARCH (0.8s - 1.5s) -->
+    <section class="shot shot-search" id="s-search" data-start="0.8" data-duration="0.7">
+      <div class="search-pill">
+        <span>Search or type a URL</span>
+        <div class="search-go">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+            <path d="M14 32H50M50 32L34 16M50 32L34 48" stroke="#fff9ef" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. GLOBE (1.5s - 2.3s) -->
+    <section class="shot shot-globe" id="s-globe" data-start="1.5" data-duration="0.8">
+      <svg viewBox="0 0 1920 1080" fill="none" id="globe-svg"></svg>
+    </section>
+
+    <!-- 4. SHORTCUT ⌘T (2.3s - 3.3s) -->
+    <section class="shot shot-shortcut" id="s-shortcut" data-start="2.3" data-duration="1.0">
+      <div class="kb-chassis">
+        <div class="kb-well"><div class="kb-cap" id="cap-cmd">⌘</div></div>
+        <div class="kb-well"><div class="kb-cap" id="cap-t">T</div></div>
+      </div>
+    </section>
+
+    <!-- 5. STACK (3.3s - 4.1s) -->
+    <section class="shot shot-stack" id="s-stack" data-start="3.3" data-duration="0.8">
+      <div class="stack-col" id="stack-col">
+        <span style="opacity:0.21">History</span>
+        <span style="opacity:0.47">Bookmarks</span>
+        <span style="opacity:0.73">Folders</span>
+        <span style="opacity:1">Spaces</span>
+        <span style="height:180px"></span>
+        <span style="opacity:1">Peek</span>
+        <span style="opacity:0.73">Split View</span>
+        <span style="opacity:0.47">Downloads</span>
+      </div>
+    </section>
+
+    <!-- 6. TYPE MARQUEE (4.1s - 4.9s) -->
+    <section class="shot shot-type" id="s-type" data-start="4.1" data-duration="0.8">
+      <div class="marquee-line marquee-top" id="mq-top">BAYSTYLE.DEV &nbsp; BAYSTYLE.DEV &nbsp; BAYSTYLE.DEV</div>
+      <div class="marquee-line marquee-bot" id="mq-bot">BAYSTYLE.DEV &nbsp; BAYSTYLE.DEV &nbsp; BAYSTYLE.DEV</div>
+    </section>
+
+    <!-- 7. BITS GLITCH (4.9s - 5.5s) -->
+    <section class="shot shot-bits" id="s-bits" data-start="4.9" data-duration="0.6">
+      <div class="bit-row">
+        <div class="bit-cell" style="background:#fff9ef">B</div>
+        <div class="bit-cell" style="background:#fff9ef">A</div>
+        <div class="bit-cell" style="background:#f65225">Y</div>
+        <div class="bit-cell" style="background:#fff9ef">S</div>
+        <div class="bit-cell" style="background:#fff9ef">T</div>
+        <div class="bit-cell" style="background:#fff9ef">Y</div>
+        <div class="bit-cell" style="background:#f65225">L</div>
+        <div class="bit-cell" style="background:#fff9ef">E</div>
+      </div>
+      <div class="bit-row">
+        <div class="bit-cell" style="background:#fff9ef">F</div>
+        <div class="bit-cell" style="background:#f65225">O</div>
+        <div class="bit-cell" style="background:#fff9ef">L</div>
+        <div class="bit-cell" style="background:#fff9ef">D</div>
+        <div class="bit-cell" style="background:#fff9ef">E</div>
+        <div class="bit-cell" style="background:#fff9ef">R</div>
+        <div class="bit-cell" style="background:#fff9ef">S</div>
+      </div>
+      <div class="bit-row">
+        <div class="bit-cell" style="background:#f65225">S</div>
+        <div class="bit-cell" style="background:#f65225">P</div>
+        <div class="bit-cell" style="background:transparent"></div>
+        <div class="bit-cell" style="background:#f65225">C</div>
+        <div class="bit-cell" style="background:#f65225">E</div>
+        <div class="bit-cell" style="background:#f65225">S</div>
+      </div>
+      <div class="bit-row">
+        <div class="bit-cell" style="background:#fff9ef">S</div>
+        <div class="bit-cell" style="background:#fff9ef">P</div>
+        <div class="bit-cell" style="background:#fff9ef">L</div>
+        <div class="bit-cell" style="background:#f65225">I</div>
+        <div class="bit-cell" style="background:#fff9ef">T</div>
+        <div class="bit-cell" style="background:#fff9ef">V</div>
+        <div class="bit-cell" style="background:#fff9ef">I</div>
+        <div class="bit-cell" style="background:#fff9ef">E</div>
+        <div class="bit-cell" style="background:#fff9ef">W</div>
+      </div>
+      <div class="bit-row">
+        <div class="bit-cell" style="background:#fff9ef">L</div>
+        <div class="bit-cell" style="background:#fff9ef">A</div>
+        <div class="bit-cell" style="background:#fff9ef">U</div>
+        <div class="bit-cell" style="background:#f65225">N</div>
+        <div class="bit-cell" style="background:#fff9ef">C</div>
+        <div class="bit-cell" style="background:#fff9ef">H</div>
+      </div>
+    </section>
+
+    <!-- 8. TABS (5.5s - 6.2s) -->
+    <section class="shot shot-tabs" id="s-tabs" data-start="5.5" data-duration="0.7">
+      <div class="tab-list">
+        <div class="tab-row"><strong>Inbox</strong><span>Mail</span></div>
+        <div class="tab-row"><strong>Discover Weekly</strong><span>Spotify</span></div>
+        <div class="tab-row is-active"><strong>Bay</strong><span>baybrowser.in</span></div>
+        <div class="tab-row"><strong>Weekend plans</strong><span>Notes</span></div>
+      </div>
+    </section>
+
+    <!-- 9. END (6.2s - 7.0s) -->
+    <section class="shot shot-end" id="s-end" data-start="6.2" data-duration="0.8">
+      <div class="end-wordmark" id="end-wordmark">baystyle</div>
     </section>
   </div>
 
   <script>
     (function () {
+      // Build coral wireframe globe meridians (exact scenes.ts geometry)
+      const svg = document.getElementById("globe-svg");
+      let paths = "";
+      for (let j = -18; j <= 18; j++) {
+        const y0 = 540 + j * 18;
+        const cy = 540 + j * 54;
+        paths += `<path d="M -200 ${y0} Q 960 ${cy} 2120 ${y0}" stroke="rgba(255,149,103,0.5)" stroke-width="2.4" fill="none"/>`;
+      }
+      svg.innerHTML = paths;
+
       const tl = gsap.timeline({ paused: true });
+      const show = (id, t) => tl.set(".shot", { opacity: 0 }, t).set(id, { opacity: 1 }, t);
 
-      // Scene 1 (0.0s - 3.2s)
-      tl.set("#scene-1", { opacity: 1 }, 0)
-        .from("#scene-1 .title-xl", { y: 40, opacity: 0, duration: 0.65, ease: "power3.out" }, 0.1)
-        .to("#hl-bar", { scaleX: 1, duration: 0.55, ease: "power2.out" }, 0.65)
-        .to("#pen-sub", { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 1.15)
-        .to("#scene-1", { opacity: 0, y: -24, duration: 0.4, ease: "power2.in" }, 2.8);
+      // 0.0s draft
+      show("#s-draft", 0);
+      // 0.8s search
+      show("#s-search", 0.8);
+      // 1.5s globe
+      show("#s-globe", 1.5);
+      tl.fromTo("#globe-svg", { scale: 0.96 }, { scale: 1.06, duration: 0.8, ease: "none" }, 1.5);
+      // 2.3s shortcut
+      show("#s-shortcut", 2.3);
+      tl.to("#cap-cmd", { y: 10, backgroundColor: "#232227", duration: 0.14, yoyo: true, repeat: 1 }, 2.48);
+      tl.to("#cap-t", { y: 10, backgroundColor: "#232227", duration: 0.14, yoyo: true, repeat: 1 }, 2.74);
+      // 3.3s stack
+      show("#s-stack", 3.3);
+      tl.fromTo("#stack-col", { y: 36 }, { y: 0, duration: 0.65, ease: "power3.out" }, 3.3);
+      // 4.1s type marquee
+      show("#s-type", 4.1);
+      tl.fromTo("#mq-top", { x: 120 }, { x: -240, duration: 0.8, ease: "none" }, 4.1);
+      tl.fromTo("#mq-bot", { x: -240 }, { x: 120, duration: 0.8, ease: "none" }, 4.1);
+      // 4.9s bits
+      show("#s-bits", 4.9);
+      tl.fromTo(".bit-row:nth-child(odd)", { x: -40 }, { x: 40, duration: 0.6, ease: "none" }, 4.9);
+      tl.fromTo(".bit-row:nth-child(even)", { x: 40 }, { x: -40, duration: 0.6, ease: "none" }, 4.9);
+      // 5.5s tabs
+      show("#s-tabs", 5.5);
+      // 6.2s end
+      show("#s-end", 6.2);
+      tl.to("#end-wordmark", { opacity: 1, y: -12, duration: 0.45, ease: "power3.out" }, 6.35);
 
-      // Scene 2 (3.2s - 6.8s)
-      tl.set("#scene-2", { opacity: 1 }, 3.2)
-        .from("#win-frame", { y: 50, scale: 0.96, opacity: 0, duration: 0.6, ease: "power3.out" }, 3.25)
-        .to("#key-1", { y: 4, borderBottomWidth: 2, duration: 0.12, yoyo: true, repeat: 1 }, 4.1)
-        .to("#key-2", { y: 4, borderBottomWidth: 2, duration: 0.12, yoyo: true, repeat: 1 }, 4.4)
-        .to(["#st-1", "#st-2", "#st-3"], { opacity: 1, y: 0, duration: 0.45, stagger: 0.18, ease: "back.out(1.4)" }, 4.7)
-        .to("#scene-2", { opacity: 0, scale: 0.98, duration: 0.4, ease: "power2.in" }, 6.4);
-
-      // Scene 3 (6.8s - 10.0s)
-      tl.to("#scene-3", { opacity: 1, duration: 0.5, ease: "power2.out" }, 6.8)
-        .from("#outro-title", { scale: 0.9, opacity: 0, duration: 0.6, ease: "power3.out" }, 7.0)
-        .to("#outro-title", { letterSpacing: "0.02em", duration: 2.0, ease: "sine.inOut" }, 7.6);
-
-      // Register seekable timeline for HyperFrames runtime
       window.__timelines = window.__timelines || {};
       window.__timelines["baystyle-intro"] = tl;
 
-      // Auto-play when opened directly in a normal browser (outside HyperFrames capture)
       if (!window.__HYPERFRAMES__) {
         tl.play(0);
       }

@@ -2,72 +2,60 @@
 
 # baystyle
 
-**Desk paper, crooked highlighter marks, tactile 3D keycaps, and center-cut sunset plates — packaged as one shared design system for both Web Landing Pages and HyperFrames HTML-to-MP4 intro videos.**
+**Authentic Bay Center-Cut Launch Film Design System (`#100f10` deep ink, `#fff9ef` warm cream paper, `#f65225` vermilion orange, dark mechanical `⌘T` hardware, and halftone dusk plates) — built for both Web Landing Pages and HyperFrames HTML-to-MP4 intro videos.**
 
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-1c1e23.svg?style=flat-square)](./package.json)
-[![Components: 9 SSR Verified](https://img.shields.io/badge/React%20Primitives-9%20Compiled-ffd84d.svg?style=flat-square&labelColor=1c1e23)](#react-component-library)
-[![HyperFrames Ready](https://img.shields.io/badge/HyperFrames-1920x1080%20GSAP-1f5fe0.svg?style=flat-square&labelColor=1c1e23)](#hyperframes-intro-video-pipeline)
-[![Tailwind Preset](https://img.shields.io/badge/Tailwind-CJS%20%2B%20ESM-b8e6a0.svg?style=flat-square&labelColor=1c1e23)](#tailwind-css-preset)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-100f10.svg?style=flat-square)](./package.json)
+[![Center-Cut Palette](https://img.shields.io/badge/Center--Cut-%23f65225%20%7C%20%23fff9ef%20%7C%20%23100f10-f65225.svg?style=flat-square&labelColor=100f10)](#design-token-reference)
+[![HyperFrames Ready](https://img.shields.io/badge/HyperFrames-7s%20Center--Cut%20GSAP-fff9ef.svg?style=flat-square&labelColor=100f10)](#hyperframes-intro-video-pipeline)
+[![React Primitives](https://img.shields.io/badge/React%20Primitives-9%20Compiled-302d2d.svg?style=flat-square&labelColor=100f10)](#react-component-library)
 
 <br />
 
-<img src="./assets/hyperframes-intro-demo.gif" alt="Baystyle HyperFrames Intro Video Demo" width="800" />
+<img src="./assets/hyperframes-intro-demo.gif" alt="Baystyle Center-Cut HyperFrames Launch Film Demo" width="800" />
 
-*10-second HTML + CSS + GSAP intro film rendered directly from [`examples/hyperframes-intro/index.html`](./examples/hyperframes-intro/index.html) using the exact same `tokens.css` and `launch-components.css` as the web landing page.*  
-[Download 720p MP4 Demo (`assets/hyperframes-intro-demo.mp4`)](./assets/hyperframes-intro-demo.mp4)
+*7-second `center-cut` kinetic match-cut film rendered directly from [`examples/hyperframes-intro/index.html`](./examples/hyperframes-intro/index.html) using the exact same `tokens/tokens.css` as the landing page.*  
+[Download MP4 Demo (`assets/hyperframes-intro-demo.mp4`)](./assets/hyperframes-intro-demo.mp4)
 
 </div>
 
 ---
 
-## Storyboard — HyperFrames Intro Composition
+## Storyboard — Center-Cut HyperFrames Composition
 
-[`examples/hyperframes-intro/index.html`](./examples/hyperframes-intro/index.html) is a seekable `1920×1080` HyperFrames composition (`data-composition-id="baystyle-intro"`, registered on `window.__timelines`) split into three timed beats:
+Faithfully modeled on `krishkalaria12/bay/apps/videos/src/center-cut` (`scenes.ts`, `plates.ts`, `timeline.ts`): rapid kinetic cuts anchored around a fixed center sunset mark (`198×198`, `border-radius: 31px`).
 
-| Scene 1 · Desk Paper & Highlighter (`0.0s – 3.2s`) | Scene 2 · WindowFrame, Keycaps & Stickies (`3.2s – 6.8s`) | Scene 3 · Center-Cut Sunset Halftone (`6.8s – 10.0s`) |
-| :---: | :---: | :---: |
-| ![Scene 1 Desk Paper](./assets/scene-1-paper.png) | ![Scene 2 Window Frame](./assets/scene-2-frame.png) | ![Scene 3 Center-Cut Sunset](./assets/scene-3-sunset.png) |
-| Lit `#edeef1` paper spotlight, `-0.6deg` yellow marker stroke (`scaleX 0 → 1`), and `Caveat 600` pen-blue callout. | Elevated `#1d1f24` window frame, tactile 3D keycap press animation, and 3 staggered pastel sticky notes. | Full-bleed `sky` 6-stop dusk gradient with halftone dot overlay and tracked wordmark outro. |
-
----
-
-## Live Previews — Landing Page & Design System Showcase
-
-### Ready-to-Deploy Landing Page ([`examples/landing-page/index.html`](./examples/landing-page/index.html))
-
-<img src="./assets/landing-page-preview.png" alt="Baystyle Landing Page Preview" width="100%" />
-
-### Full Interactive Design System Showcase ([`examples/showcase/index.html`](./examples/showcase/index.html))
-
-<details>
-<summary><strong>Click to expand full 1440px Design System Showcase screenshot (Tokens, Primitives, Plates & Code Tabs)</strong></summary>
-<br />
-<img src="./assets/showcase-full.png" alt="Baystyle Full Design System Showcase" width="100%" />
-</details>
+| `draft` · Warm Cream Grid (`0.0s`) | `shortcut` · Dark `⌘T` Hardware (`2.3s`) | `type` · `Arial Black` Marquee (`4.1s`) | `end` · Deep Ink Wordmark (`6.2s`) |
+| :---: | :---: | :---: | :---: |
+| ![Draft Grid](./assets/scene-1-draft.png) | ![Dark Shortcut Keys](./assets/scene-2-shortcut.png) | ![Arial Black Marquee](./assets/scene-3-type.png) | ![End Card](./assets/scene-4-end.png) |
+| `#fff9ef` paper + architectural crosshairs | `#151419` chassis + halftone dusk sky | `#f65225` orange + `#360f0c` kinetic type | `#100f10` ink + rising wordmark |
 
 ---
 
-## Design Token Reference
+## Landing Page Preview
 
-Extracted directly from `krishkalaria12/bay` (`apps/videos/src/bay-1.5.4/ui.tsx` and `apps/videos/src/center-cut/plates.ts`).
+Built with the exact same `center-cut` tokens ([`examples/landing-page/index.html`](./examples/landing-page/index.html)): warm cream architectural draft hero, `#f65225` `Arial Black` marquee band, dark `#151419` mechanical `⌘T` keycaps, `#302d2d` command-bar rows, and 5 halftone sunset plates.
 
-### Core Palette & Surface Tokens (`tokens/tokens.css`)
+<img src="./assets/landing-page-preview.png" alt="Baystyle Center-Cut Landing Page Preview" width="100%" />
 
-| Token | CSS Variable | Hex | Role |
+---
+
+## Design Token Reference (`tokens/tokens.css`)
+
+### Core Center-Cut Palette (`scenes.ts`)
+
+| Token | CSS Variable | Value | Role |
 | :--- | :--- | :--- | :--- |
-| **Paper** | `--launch-paper` | `#edeef1` | Lit desk canvas background |
-| **Ink** | `--launch-ink` | `#1c1e23` | Primary headline & UI ink |
-| **Muted** | `--launch-muted` | `#5c616d` | Secondary body & metadata |
-| **Faint** | `--launch-faint` | `#8b909b` | Subtle captions & code comments |
-| **Line** | `--launch-line` | `#dfe1e6` | Hairline dividers & card borders |
-| **Frame Dark** | `--launch-frame` | `#1d1f24` | Elevated dark window & code surface |
-| **Marker Yellow** | `--launch-yellow` | `#ffd84d` | Primary crooked highlighter & sticky |
-| **Marker Pink** | `--launch-pink` | `#ffb3c8` | Accent highlighter & sticky |
-| **Marker Green** | `--launch-green` | `#b8e6a0` | Positive highlighter & sticky |
-| **Marker Blue** | `--launch-blue` | `#a8d5fb` | Info highlighter & sticky |
-| **Pen Blue** | `--launch-pen` | `#1f5fe0` | `Caveat 600` handwritten annotations |
+| **Deep Ink** | `--bay-ink` | `#100f10` | Primary dark canvas & text on paper |
+| **Warm Cream Paper** | `--bay-paper` | `#fff9ef` | Architectural draft canvas & light ink |
+| **Sunset Orange** | `--bay-orange` | `#f65225` | Signature vermilion accent, marquee & center tile |
+| **Dark Display Ink** | `--bay-type-dark` | `#360f0c` | Giant `Arial Black` kinetic marquee on orange |
+| **Keyboard Chassis** | `--bay-chassis` | `#151419` | Mechanical `⌘T` hardware body |
+| **Keycap Top / Pressed** | `--bay-key-top` / `--bay-key-pressed` | `#37363b` / `#232227` | Tactile dark mechanical key surfaces |
+| **macOS Dock** | `--bay-dock` | `rgba(33, 25, 30, 0.83)` | Frosted dock bar around center mark |
+| **Active Command Row** | `--bay-row-active` | `#302d2d` | Highlighted tab row in command palette |
+| **Globe Meridians** | `--bay-globe-line` | `rgba(255, 149, 103, 0.5)` | Coral wireframe curves on `#100f10` ink |
 
-### Center-Cut Sunset & Halftone Palettes (`plates.ts`)
+### 5 Procedural Dusk & Halftone Plates (`plates.ts`)
 
 | Plate | Stops | Gradient Range |
 | :--- | :---: | :--- |
@@ -77,155 +65,41 @@ Extracted directly from `krishkalaria12/bay` (`apps/videos/src/bay-1.5.4/ui.tsx`
 | `mesh` | 5 | `#1b1023 → #5c1817 → #f3431d → #ff9361 → #ffeebd` |
 | `dots` | 4 | `#100f10 → #171314 → #251816 → #49241b` |
 
-### Typography, Elevation & Motion Specs
-
-- **Fonts**:
-  - Sans: `"SF Pro Display", "Inter", system-ui, -apple-system, "Helvetica Neue", sans-serif`
-  - Mono: `"SF Mono", "JetBrains Mono", ui-monospace, Menlo, monospace`
-  - Hand: `"Caveat", "Bradley Hand", cursive` (weight `600`)
-- **Paper Lighting**:
-  - Top spotlight: `radial-gradient(ellipse 70% 55% at 50% 0%, rgba(255,255,255,0.85), rgba(255,255,255,0) 70%)`
-  - Bottom vignette: `radial-gradient(ellipse 90% 60% at 50% 110%, rgba(28,30,35,0.07), rgba(28,30,35,0) 70%)`
-- **Shadows**:
-  - WindowFrame: `0 50px 90px -40px rgba(20,24,40,0.55), 0 18px 36px -24px rgba(20,24,40,0.35), 0 0 0 1px rgba(0,0,0,0.08)` (`border-radius: 18px`)
-  - StickyNote: `0 18px 30px -14px rgba(40,30,0,0.4), 0 2px 4px rgba(0,0,0,0.06)` (`rotate(-3deg)`)
-  - Keycap: `0 6px 14px -8px rgba(28,30,35,0.35)` (`border-bottom: 3px → 1px`, `translateY(2px)` on press)
-- **Motion**:
-  - Arrive curve: `cubic-bezier(0.2, 0.8, 0.2, 1)`
-  - Spring: `{ damping: 14, mass: 0.8 }`
-  - Beat grid: `BEAT = 30` (30ths of a second)
-
----
-
-## React Component Library
-
-All 9 primitives are pre-compiled in [`dist/`](./dist) (`.js` + `.d.ts` + sourcemaps) and verified via Node SSR tests (`tests/launch-ds.test.mjs`).
-
-| Component | Purpose | Key Props |
-| :--- | :--- | :--- |
-| `PaperCanvas` | Lit `#edeef1` desk paper wrapper with spotlight + vignette | `children`, `className` |
-| `Caption` | Tight-tracked display headline (`-0.038em`) | `children`, `as` |
-| `Marker` | Crooked (`-0.6deg`) left-to-right highlighter stroke | `color` (`yellow` \| `pink` \| `green` \| `blue`), `progress` (`0..1`) |
-| `Keycap` | Tactile 3D keyboard key with press depth | `pressed`, `children` |
-| `StickyNote` | Tilted pastel note in `Caveat 600` with warm shadow | `color`, `tilt` |
-| `WindowFrame` | Elevated `#1d1f24` showcase frame with ambient shadow | `title`, `children` |
-| `Pointer` | 24×24 crisp vector cursor (`#000` fill, `#fff` stroke) | `pressed`, `x`, `y` |
-| `HandNote` | Pen-blue (`#1f5fe0`) handwritten callout annotation | `children`, `arrow` |
-| `HalftonePlate` | Center-cut sunset gradient + optional halftone dot screen | `variant` (`sky` \| `water` \| `print` \| `mesh` \| `dots`), `halftone` |
-
-```tsx
-import "baystyle/tokens/tokens.css";
-import "baystyle/styles/launch-components.css";
-import {
-  PaperCanvas,
-  Caption,
-  Marker,
-  Keycap,
-  StickyNote,
-  WindowFrame,
-  HandNote,
-} from "baystyle";
-
-export function Hero() {
-  return (
-    <PaperCanvas>
-      <Caption>
-        Your tabs, <Marker color="yellow">finally in order.</Marker>
-      </Caption>
-      <HandNote>drawn left to right (-0.6deg)</HandNote>
-      <Keycap>⌘T</Keycap>
-      <StickyNote color="pink" tilt={-3}>
-        Shared tokens for web &amp; HyperFrames
-      </StickyNote>
-      <WindowFrame>Elevated app preview</WindowFrame>
-    </PaperCanvas>
-  );
-}
-```
+### Typography & Cut Timing
+- **UI Sans**: `"Helvetica Neue", "Inter", Arial, sans-serif` (tracking `-0.037em`)
+- **Kinetic Display**: `"Arial Black", "Helvetica Neue", Impact, sans-serif` (weight `900`, tracking `-0.043em`)
+- **Key Symbols**: `"Apple Symbols", "Helvetica Neue", sans-serif`
+- **Clock**: `30fps` reference cut grid (`7s` = `210` frames, rapid match-cuts around fixed center anchor)
 
 ---
 
 ## Quick Start
 
-### 1. Plain HTML / CSS Landing Page
+### 1. Landing Page (HTML / CSS / Tailwind)
 ```html
 <link rel="stylesheet" href="./tokens/tokens.css" />
-<link rel="stylesheet" href="./styles/launch-components.css" />
 ```
-Open [`examples/landing-page/index.html`](./examples/landing-page/index.html) or [`examples/showcase/index.html`](./examples/showcase/index.html) directly in any browser.
+Open [`examples/landing-page/index.html`](./examples/landing-page/index.html) directly, or load [`tokens/tailwind.preset.mjs`](./tokens/tailwind.preset.mjs) in Tailwind.
 
-### 2. Tailwind CSS Preset
-```js
-// tailwind.config.mjs
-import baystylePreset from "./tokens/tailwind.preset.mjs";
-
-export default {
-  presets: [baystylePreset],
-  content: ["./src/**/*.{html,js,ts,jsx,tsx}"],
-};
-```
-
-### 3. HyperFrames Intro Video Pipeline
+### 2. HyperFrames Intro Video Pipeline (HTML → MP4)
 Requires **Node.js 22+** and **FFmpeg** (`brew install ffmpeg`):
-
 ```bash
-# Preview the composition live in HyperFrames Studio
 npm run hyperframes:preview
-
-# Render to 1080p60 MP4
 npm run hyperframes:render
-
-# Validate composition markup
 npm run hyperframes:lint
 ```
-
-> **Note:** You can also regenerate all README screenshots, storyboard stills, GIF, and MP4 locally via headless Chrome + FFmpeg:
-> ```bash
-> node scripts/render-assets.mjs
-> ```
-
-### 4. Typecheck, Build & SSR Test
+Regenerate all README previews, storyboard stills, GIF, and MP4 locally:
 ```bash
-npm install
-npm run typecheck
-npm run build
-npm test
+node scripts/render-assets.mjs
+```
+
+### 3. React Component Library (`dist/`)
+Also includes the 9 pre-compiled & SSR-verified React/TS primitives (`PaperCanvas`, `Caption`, `Marker`, `Keycap`, `StickyNote`, `WindowFrame`, `Pointer`, `HandNote`, `HalftonePlate`) from Bay's release films (`bay-1.5.4/ui.tsx`) + interactive showcase (`examples/showcase/index.html`).
+```bash
+npm install && npm run typecheck && npm run build && npm test
 ```
 
 ---
 
-## Repository Structure
-
-```text
-baystyle/
-├── assets/
-│   ├── hyperframes-intro-demo.gif     # 10s animated README preview
-│   ├── hyperframes-intro-demo.mp4     # 720p H.264 sample video
-│   ├── landing-page-preview.png       # Landing page render
-│   ├── showcase-full.png              # Full 1440px design system showcase
-│   ├── scene-1-paper.png              # Storyboard keyframe 1 (1.8s)
-│   ├── scene-2-frame.png              # Storyboard keyframe 2 (5.6s)
-│   └── scene-3-sunset.png             # Storyboard keyframe 3 (8.5s)
-├── tokens/
-│   ├── tokens.css                     # CSS custom properties
-│   ├── tokens.json                    # Machine-readable tokens
-│   ├── tailwind.preset.cjs            # Tailwind preset (CommonJS)
-│   └── tailwind.preset.mjs            # Tailwind preset (ESM)
-├── styles/
-│   └── launch-components.css          # Scoped .bay-launch-root styles
-├── src/                               # 9 React/TS primitives + token exports
-├── dist/                              # Pre-compiled ESM + .d.ts declarations
-├── tests/                             # Node SSR + token verification tests
-├── scripts/
-│   └── render-assets.mjs              # Headless Chrome CDP + FFmpeg renderer
-└── examples/
-    ├── showcase/index.html            # Interactive design system library UI
-    ├── landing-page/index.html        # Ready-to-deploy landing page template
-    └── hyperframes-intro/index.html   # 1920x1080 HyperFrames GSAP composition
-```
-
----
-
-## Credits & License
-
-Visual tokens and launch film primitives are derived from [krishkalaria12/bay](https://github.com/krishkalaria12/bay) (`apps/videos/src/bay-1.5.4/ui.tsx` & `apps/videos/src/center-cut/plates.ts`) under the **Apache-2.0** license.
+## License
+Apache-2.0 — derived from [krishkalaria12/bay](https://github.com/krishkalaria12/bay) (`apps/videos/src/center-cut` & `apps/videos/src/bay-1.5.4`).
