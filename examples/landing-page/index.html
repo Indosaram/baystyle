@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Baystyle — Landing Page Template</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../tokens/tokens.css" />
+  <link rel="stylesheet" href="../../styles/launch-components.css" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--launch-paper, #edeef1); color: var(--launch-ink, #1c1e23); font-family: "Inter", var(--launch-font-sans, system-ui, sans-serif); }
+    .page-shell { min-height: 100vh; position: relative; overflow-x: hidden; background: var(--launch-paper, #edeef1); }
+    .page-shell::before { content: ""; position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse 70% 55% at 50% 0%, rgba(255,255,255,0.85), rgba(255,255,255,0) 70%), radial-gradient(ellipse 90% 60% at 50% 110%, rgba(28,30,35,0.07), rgba(28,30,35,0) 70%); }
+    .wrap { position: relative; z-index: 1; max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 24px 0; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; letter-spacing: -0.02em; text-decoration: none; color: inherit; }
+    .brand-dot { width: 12px; height: 12px; border-radius: 999px; background: var(--launch-yellow, #ffd84d); box-shadow: 0 0 0 2px rgba(28,30,35,0.12); }
+    .nav-links { display: flex; gap: 20px; align-items: center; font-size: 14px; font-weight: 500; color: var(--launch-muted, #5c616d); }
+    .nav-links a { color: inherit; text-decoration: none; }
+    .nav-links a:hover { color: var(--launch-ink, #1c1e23); }
+    .hero { text-align: center; padding: 64px 0 56px; }
+    .eyebrow-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,0.82); border: 1px solid var(--launch-line, #dfe1e6); font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--launch-muted, #5c616d); margin-bottom: 24px; }
+    h1 { font-size: clamp(42px, 6.2vw, 72px); line-height: 1.04; letter-spacing: -0.04em; margin: 0 auto 20px; max-width: 820px; font-weight: 800; }
+    .hl { position: relative; display: inline-block; z-index: 1; }
+    .hl::before { content: ""; position: absolute; left: -4px; right: -4px; bottom: 0.04em; height: 0.36em; background: var(--launch-yellow, #ffd84d); border-radius: 4px; transform: rotate(-0.6deg); z-index: -1; }
+    .lead { max-width: 600px; margin: 0 auto 28px; font-size: 18px; line-height: 1.6; color: var(--launch-muted, #5c616d); }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 18px; }
+    .btn-primary { background: var(--launch-frame, #1d1f24); color: #fff; border: 0; padding: 12px 22px; border-radius: 12px; font-weight: 600; font-size: 15px; cursor: pointer; text-decoration: none; }
+    .btn-secondary { background: #fff; color: var(--launch-ink, #1c1e23); border: 1px solid var(--launch-line, #dfe1e6); padding: 12px 22px; border-radius: 12px; font-weight: 600; font-size: 15px; cursor: pointer; text-decoration: none; }
+    .hand-note { font-family: "Caveat", cursive; font-weight: 600; font-size: 24px; color: var(--launch-pen, #1f5fe0); }
+    .stage-frame { max-width: 880px; margin: 40px auto 0; background: var(--launch-frame, #1d1f24); color: #edeef1; border-radius: 18px; padding: 20px 24px 28px; text-align: left; box-shadow: 0 50px 90px -40px rgba(20,24,40,0.55), 0 18px 36px -24px rgba(20,24,40,0.35), 0 0 0 1px rgba(0,0,0,0.08); }
+    .dots { display: flex; gap: 8px; margin-bottom: 20px; }
+    .dots span { width: 11px; height: 11px; border-radius: 999px; }
+    .stage-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .stage-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 18px; }
+    .stage-card h3 { margin: 0 0 6px; font-size: 16px; color: #fff; }
+    .stage-card p { margin: 0; font-size: 13.5px; line-height: 1.5; color: #b5bac6; }
+    .stickies { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding: 64px 0; }
+    .sticky { padding: 18px; border-radius: 4px; font-family: "Caveat", cursive; font-size: 24px; line-height: 1.2; font-weight: 600; color: var(--launch-ink, #1c1e23); box-shadow: 0 18px 30px -14px rgba(40,30,0,0.4), 0 2px 4px rgba(0,0,0,0.06); }
+    .sticky:nth-child(1) { background: var(--launch-yellow, #ffd84d); transform: rotate(-2.5deg); }
+    .sticky:nth-child(2) { background: var(--launch-pink, #ffb3c8); transform: rotate(1.6deg); }
+    .sticky:nth-child(3) { background: var(--launch-green, #b8e6a0); transform: rotate(-1.4deg); }
+    .sticky:nth-child(4) { background: var(--launch-blue, #a8d5fb); transform: rotate(2.1deg); }
+    .keys-band { background: #fff; border: 1px solid var(--launch-line, #dfe1e6); border-radius: 18px; padding: 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 64px; }
+    .keys-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .keycap { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; padding: 8px 14px; border-radius: 10px; background: #fff; border: 1px solid var(--launch-line, #dfe1e6); border-bottom: 3px solid #cfd3dc; font-family: "JetBrains Mono", monospace; font-size: 14px; font-weight: 600; box-shadow: 0 6px 14px -8px rgba(28,30,35,0.35); cursor: pointer; transition: transform 100ms ease, border-bottom-width 100ms ease; }
+    .keycap:active { transform: translateY(2px); border-bottom-width: 1px; }
+    footer { padding: 28px 0 48px; text-align: center; font-size: 13px; color: var(--launch-faint, #8b909b); }
+    @media (max-width: 820px) { .stage-grid, .stickies { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="page-shell bay-launch-root">
+    <div class="wrap">
+      <header>
+        <a class="brand" href="#"><span class="brand-dot"></span>baystyle</a>
+        <nav class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#notes">Notes</a>
+          <a href="#shortcuts">Shortcuts</a>
+        </nav>
+      </header>
+
+      <section class="hero">
+        <div class="eyebrow-pill">baystyle · Landing Page + HyperFrames Ready</div>
+        <h1>Build crisp launches on <span class="hl">lit desk paper.</span></h1>
+        <p class="lead">One shared CSS token system for both your web landing page and your HyperFrames HTML-to-MP4 product intro film.</p>
+        <div class="cta-row">
+          <a class="btn-primary" href="#features">Use tokens.css</a>
+          <a class="btn-secondary" href="../hyperframes-intro/index.html">Open HyperFrames Scene</a>
+        </div>
+        <div class="hand-note">crooked -0.6deg marker, Caveat 600, tactile 3D keys →</div>
+
+        <div id="features" class="stage-frame">
+          <div class="dots">
+            <span style="background:#ff5f57"></span>
+            <span style="background:#febc2e"></span>
+            <span style="background:#28c840"></span>
+          </div>
+          <div class="stage-grid">
+            <div class="stage-card">
+              <h3>Shared Design Tokens</h3>
+              <p>Exact #edeef1 paper spotlight, 4 pastel markers, pen blue #1f5fe0, and 5 dusk halftone plates.</p>
+            </div>
+            <div class="stage-card">
+              <h3>Landing Page Ready</h3>
+              <p>Drop tokens.css + baystyle.css into plain HTML, Tailwind, or the compiled React library.</p>
+            </div>
+            <div class="stage-card">
+              <h3>HyperFrames Ready</h3>
+              <p>Drive the exact same CSS classes with a seekable GSAP timeline and render 60fps MP4s.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="notes" class="stickies">
+        <div class="sticky">Same CSS tokens on web &amp; video</div>
+        <div class="sticky">Zero handoff drift between landing &amp; film</div>
+        <div class="sticky">npx hyperframes render → 1080p60 MP4</div>
+        <div class="sticky">Apache-2.0 open source kit</div>
+      </section>
+
+      <section id="shortcuts" class="keys-band">
+        <div>
+          <strong style="font-size:18px;display:block;margin-bottom:4px;">Tactile 3D Keycaps</strong>
+          <span style="font-size:14px;color:var(--launch-muted,#5c616d);">Click any keycap to feel the 3px → 1px press depth.</span>
+        </div>
+        <div class="keys-row">
+          <button class="keycap" type="button">⌘K</button>
+          <button class="keycap" type="button">⌘T</button>
+          <button class="keycap" type="button">⇧⌘P</button>
+          <button class="keycap" type="button">Enter</button>
+        </div>
+      </section>
+
+      <footer>baystyle — Extracted from krishkalaria12/bay (Apache-2.0) · Web + HyperFrames Design System</footer>
+    </div>
+  </div>
+</body>
+</html>

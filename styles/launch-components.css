@@ -1,0 +1,131 @@
+/* Bay Browser X Launch Design System Components */
+.bay-launch-root, .bay-launch-root *, .bay-launch-root *::before, .bay-launch-root *::after {
+  box-sizing: border-box;
+}
+
+.launch-paper {
+  position: relative;
+  background: var(--launch-paper);
+  color: var(--launch-ink);
+  font-family: var(--launch-font-sans);
+  overflow: hidden;
+  isolation: isolate;
+}
+.launch-paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(ellipse 70% 55% at 50% 0%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%);
+}
+.launch-paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(ellipse 90% 60% at 50% 110%, rgba(28, 30, 35, 0.07), rgba(28, 30, 35, 0) 70%);
+}
+
+.launch-marker {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  isolation: isolate;
+  margin: 0 0.08em;
+}
+.launch-marker__stroke {
+  position: absolute;
+  z-index: -1;
+  left: -0.06em;
+  right: -0.06em;
+  bottom: 0.04em;
+  height: 0.36em;
+  border-radius: 0.08em;
+  background: var(--marker-color, var(--launch-yellow));
+  transform: rotate(-0.6deg) scaleX(var(--marker-progress, 1));
+  transform-origin: left center;
+  transition: transform 520ms var(--launch-ease-arrive);
+}
+
+.launch-keycap {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5em;
+  height: 1.5em;
+  padding: 0 0.36em;
+  border-radius: 0.32em;
+  background: #ffffff;
+  border: 1px solid var(--launch-line);
+  border-bottom-width: 3px;
+  box-shadow: var(--launch-shadow-keycap);
+  font-family: var(--launch-font-sans);
+  font-size: 0.68em;
+  font-weight: 600;
+  color: var(--launch-ink);
+  vertical-align: 0.14em;
+  transition: transform 140ms var(--launch-ease-arrive), border-bottom-width 140ms var(--launch-ease-arrive);
+  cursor: pointer;
+}
+.launch-keycap:active,
+.launch-keycap[data-pressed="true"] {
+  border-bottom-width: 1px;
+  transform: translateY(2px);
+}
+
+.launch-sticky {
+  background: var(--sticky-color, var(--launch-yellow));
+  font-family: var(--launch-font-hand);
+  font-weight: 600;
+  color: var(--launch-ink);
+  padding: 20px 24px 24px;
+  box-shadow: var(--launch-shadow-sticky);
+  transform: rotate(var(--sticky-tilt, -3deg));
+  line-height: 1.12;
+  transition: transform 240ms var(--launch-ease-arrive);
+}
+.launch-sticky:hover { transform: rotate(0deg) translateY(-2px); }
+
+.launch-caption {
+  font-family: var(--launch-font-sans);
+  font-size: clamp(2rem, 4.4vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  color: var(--launch-ink);
+  margin: 0;
+}
+
+.launch-frame {
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--launch-frame);
+  box-shadow: var(--launch-shadow-frame);
+}
+
+.launch-hand {
+  font-family: var(--launch-font-hand);
+  font-weight: 600;
+  color: var(--launch-pen);
+  line-height: 1.1;
+}
+
+.launch-plate {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.launch-plate--sky { background: var(--launch-plate-sky); }
+.launch-plate--water { background: var(--launch-plate-water); }
+.launch-plate--print { background: var(--launch-plate-print); }
+.launch-plate--mesh { background: var(--launch-plate-mesh); }
+.launch-plate--dots { background: var(--launch-plate-dots); }
+.launch-plate--halftone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(16, 15, 16, 0.24) 1.2px, transparent 1.2px);
+  background-size: 6px 6px;
+}

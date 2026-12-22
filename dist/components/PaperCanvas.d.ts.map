@@ -1,0 +1,1 @@
+{"version":3,"file":"PaperCanvas.d.ts","sourceRoot":"","sources":["../../src/components/PaperCanvas.tsx"],"names":[],"mappings":"AAAA,OAAO,KAAK,MAAM,OAAO,CAAC;AAE1B,MAAM,WAAW,gBAAiB,SAAQ,KAAK,CAAC,cAAc,CAAC,cAAc,CAAC;IAC5E,QAAQ,EAAE,KAAK,CAAC,SAAS,CAAC;CAC3B;AAED,wBAAgB,WAAW,CAAC,EAAE,QAAQ,EAAE,SAAc,EAAE,GAAG,IAAI,EAAE,EAAE,gBAAgB,qBAMlF"}

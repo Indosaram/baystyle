@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Baystyle — HyperFrames Intro Composition (1920x1080)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@600;700;800&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../tokens/tokens.css" />
+  <link rel="stylesheet" href="../../styles/launch-components.css" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #111; display: grid; place-items: center; overflow: hidden; }
+    #stage {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: var(--launch-paper, #edeef1);
+      color: var(--launch-ink, #1c1e23);
+      font-family: "Inter", var(--launch-font-sans, system-ui, sans-serif);
+    }
+    #stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 0%, rgba(255,255,255,0.85), rgba(255,255,255,0) 70%),
+        radial-gradient(ellipse 90% 60% at 50% 110%, rgba(28,30,35,0.07), rgba(28,30,35,0) 70%);
+    }
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 96px;
+      opacity: 0;
+    }
+    .title-xl { font-size: 96px; line-height: 1.04; letter-spacing: -0.04em; font-weight: 800; text-align: center; margin: 0; max-width: 1420px; }
+    .mark-wrap { position: relative; display: inline-block; z-index: 1; }
+    .mark-bar {
+      position: absolute; left: -10px; right: -10px; bottom: 0.04em; height: 0.36em;
+      background: var(--launch-yellow, #ffd84d); border-radius: 8px;
+      transform-origin: left center; transform: rotate(-0.6deg) scaleX(0); z-index: -1;
+    }
+    .pen-sub { font-family: "Caveat", cursive; font-weight: 600; font-size: 46px; color: var(--launch-pen, #1f5fe0); margin-top: 28px; opacity: 0; }
+    .frame-box {
+      width: 1320px; height: 640px; border-radius: 22px; background: var(--launch-frame, #1d1f24); color: #edeef1;
+      padding: 32px 40px; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 50px 90px -40px rgba(20,24,40,0.55), 0 18px 36px -24px rgba(20,24,40,0.35), 0 0 0 1px rgba(0,0,0,0.08);
+    }
+    .traffic { display: flex; gap: 10px; }
+    .traffic span { width: 14px; height: 14px; border-radius: 999px; }
+    .key-cluster { display: flex; gap: 18px; justify-content: center; margin-top: 36px; }
+    .hf-key {
+      min-width: 96px; padding: 18px 28px; border-radius: 16px; background: #fff; color: var(--launch-ink, #1c1e23);
+      border: 2px solid var(--launch-line, #dfe1e6); border-bottom: 6px solid #cfd3dc;
+      font-family: "JetBrains Mono", monospace; font-size: 32px; font-weight: 600;
+      box-shadow: 0 12px 24px -10px rgba(28,30,35,0.35);
+    }
+    .sticky-row { display: flex; gap: 32px; margin-top: 40px; }
+    .hf-sticky {
+      width: 340px; padding: 30px; border-radius: 6px; font-family: "Caveat", cursive; font-size: 40px; font-weight: 600; line-height: 1.15;
+      color: var(--launch-ink, #1c1e23); box-shadow: 0 24px 40px -18px rgba(40,30,0,0.42), 0 4px 8px rgba(0,0,0,0.08);
+      opacity: 0; transform: translateY(36px) rotate(-3deg);
+    }
+    .dusk-plate {
+      position: absolute; inset: 0; opacity: 0;
+      background: linear-gradient(180deg, #22182e 0%, #66314c 22%, #d45344 48%, #ff884b 72%, #ffce83 88%, #fff3c7 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff;
+    }
+    .dusk-plate::after {
+      content: ""; position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(16,15,16,0.28) 1.5px, transparent 1.5px);
+      background-size: 8px 8px;
+    }
+    .dusk-title { position: relative; z-index: 2; font-size: 112px; font-weight: 800; letter-spacing: -0.04em; text-shadow: 0 8px 32px rgba(16,15,16,0.4); }
+  </style>
+</head>
+<body>
+  <div id="stage" data-composition-id="baystyle-intro" data-width="1920" data-height="1080" data-duration="10">
+    <!-- Scene 1: Desk Paper & Crooked Highlighter (0.0s - 3.2s) -->
+    <section class="scene" id="scene-1" data-start="0" data-duration="3.2">
+      <h1 class="title-xl">Desk paper, <span class="mark-wrap">highlighter marks<span class="mark-bar" id="hl-bar"></span></span>, and clean motion.</h1>
+      <div class="pen-sub" id="pen-sub">baystyle · shared tokens for web &amp; HyperFrames →</div>
+    </section>
+
+    <!-- Scene 2: Elevated Dark Window & Tactile Keycaps (3.2s - 6.8s) -->
+    <section class="scene" id="scene-2" data-start="3.2" data-duration="3.6">
+      <div class="frame-box" id="win-frame">
+        <div class="traffic">
+          <span style="background:#ff5f57"></span>
+          <span style="background:#febc2e"></span>
+          <span style="background:#28c840"></span>
+        </div>
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:20px;color:#8b909b;margin-bottom:12px;">WINDOWFRAME · #1D1F24 · ARRIVE CURVE</div>
+          <div style="font-size:52px;font-weight:800;letter-spacing:-0.03em;">One design library. Zero handoff drift.</div>
+        </div>
+        <div class="key-cluster">
+          <div class="hf-key" id="key-1">⌘T</div>
+          <div class="hf-key" id="key-2">⌘K</div>
+          <div class="hf-key" id="key-3">Enter</div>
+        </div>
+      </div>
+      <div class="sticky-row">
+        <div class="hf-sticky" id="st-1" style="background:var(--launch-yellow,#ffd84d)">tokens.css + baystyle.css</div>
+        <div class="hf-sticky" id="st-2" style="background:var(--launch-pink,#ffb3c8)">GSAP seekable timeline</div>
+        <div class="hf-sticky" id="st-3" style="background:var(--launch-green,#b8e6a0)">1080p60 MP4 ready</div>
+      </div>
+    </section>
+
+    <!-- Scene 3: Center-Cut Sunset Halftone Outro (6.8s - 10.0s) -->
+    <section class="dusk-plate" id="scene-3" data-start="6.8" data-duration="3.2">
+      <div class="dusk-title" id="outro-title">baystyle.</div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      // Scene 1 (0.0s - 3.2s)
+      tl.set("#scene-1", { opacity: 1 }, 0)
+        .from("#scene-1 .title-xl", { y: 40, opacity: 0, duration: 0.65, ease: "power3.out" }, 0.1)
+        .to("#hl-bar", { scaleX: 1, duration: 0.55, ease: "power2.out" }, 0.65)
+        .to("#pen-sub", { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 1.15)
+        .to("#scene-1", { opacity: 0, y: -24, duration: 0.4, ease: "power2.in" }, 2.8);
+
+      // Scene 2 (3.2s - 6.8s)
+      tl.set("#scene-2", { opacity: 1 }, 3.2)
+        .from("#win-frame", { y: 50, scale: 0.96, opacity: 0, duration: 0.6, ease: "power3.out" }, 3.25)
+        .to("#key-1", { y: 4, borderBottomWidth: 2, duration: 0.12, yoyo: true, repeat: 1 }, 4.1)
+        .to("#key-2", { y: 4, borderBottomWidth: 2, duration: 0.12, yoyo: true, repeat: 1 }, 4.4)
+        .to(["#st-1", "#st-2", "#st-3"], { opacity: 1, y: 0, duration: 0.45, stagger: 0.18, ease: "back.out(1.4)" }, 4.7)
+        .to("#scene-2", { opacity: 0, scale: 0.98, duration: 0.4, ease: "power2.in" }, 6.4);
+
+      // Scene 3 (6.8s - 10.0s)
+      tl.to("#scene-3", { opacity: 1, duration: 0.5, ease: "power2.out" }, 6.8)
+        .from("#outro-title", { scale: 0.9, opacity: 0, duration: 0.6, ease: "power3.out" }, 7.0)
+        .to("#outro-title", { letterSpacing: "0.02em", duration: 2.0, ease: "sine.inOut" }, 7.6);
+
+      // Register seekable timeline for HyperFrames runtime
+      window.__timelines = window.__timelines || {};
+      window.__timelines["baystyle-intro"] = tl;
+
+      // Auto-play when opened directly in a normal browser (outside HyperFrames capture)
+      if (!window.__HYPERFRAMES__) {
+        tl.play(0);
+      }
+    })();
+  </script>
+</body>
+</html>

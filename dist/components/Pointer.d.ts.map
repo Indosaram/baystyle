@@ -1,0 +1,1 @@
+{"version":3,"file":"Pointer.d.ts","sourceRoot":"","sources":["../../src/components/Pointer.tsx"],"names":[],"mappings":"AAAA,OAAO,KAAK,MAAM,OAAO,CAAC;AAE1B,MAAM,WAAW,YAAY;IAC3B,OAAO,CAAC,EAAE,OAAO,CAAC;IAClB,IAAI,CAAC,EAAE,MAAM,CAAC;IACd,SAAS,CAAC,EAAE,MAAM,CAAC;CACpB;AAED,wBAAgB,OAAO,CAAC,EAAE,OAAe,EAAE,IAAS,EAAE,SAAc,EAAE,EAAE,YAAY,qBAuBnF"}
