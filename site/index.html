@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>baystyle — Editorial Design System for Web &amp; Motion</title>
-  <meta name="description" content="Editorial, hardware-tactile design system built on deep ink (#100f10), warm cream paper (#fff9ef), and vermilion orange (#f65225). CSS tokens, Tailwind preset, and 9 SSR React primitives." />
+  <meta name="description" content="Editorial, hardware-tactile design system built on deep ink (#100f10), warm cream paper (#fff9ef), dusk red gradients, and black-red interference stripes. CSS tokens, Tailwind preset, and 9 SSR React primitives." />
   <meta property="og:title" content="baystyle — Editorial Design System for Web &amp; Motion" />
-  <meta property="og:description" content="Color as structure, tonal washes over neon borders, and tight Swiss editorial typography. Zero runtime bloat." />
+  <meta property="og:description" content="Dusk red-orange gradients, black-red woven stripes, tonal hardware surfaces, and tight Swiss editorial typography." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://indosaram.github.io/baystyle/" />
   <link rel="canonical" href="https://indosaram.github.io/baystyle/" />
@@ -17,8 +17,8 @@
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: var(--bay-paper);
-      color: var(--bay-ink);
+      background: var(--bay-ink);
+      color: var(--bay-paper);
       font-family: var(--bay-font-sans);
       letter-spacing: var(--bay-tracking-ui);
       line-height: 1.45;
@@ -49,11 +49,71 @@
       max-width: 1280px;
       margin: 0 auto;
       padding: 0 32px;
+      position: relative;
+      z-index: 2;
     }
     .mono {
       font-family: var(--bay-font-mono);
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.01em;
+    }
+
+    /* ================================================================
+       SIGNATURE BAYSTYLE ATMOSPHERE SURFACES
+       1. Dusk Red-Orange-Cream Gradient (--bay-plate-sky / print)
+       2. Black-Red Woven Stripes (interference rib mesh)
+       3. Coral-Red Contour Wireframe on Deep Ink
+       4. Radial Ember Dot-Ripple Matrix
+       ================================================================ */
+    .bg-dusk-gradient {
+      background:
+        radial-gradient(120% 90% at 80% 100%, rgba(255, 243, 199, 0.85) 0%, rgba(255, 136, 75, 0.45) 36%, transparent 68%),
+        var(--bay-plate-sky);
+    }
+    .bg-black-red-stripes {
+      background-color: #16090b;
+      background-image:
+        repeating-linear-gradient(
+          94deg,
+          rgba(246, 82, 37, 0.62) 0px,
+          rgba(255, 147, 97, 0.24) 2px,
+          rgba(16, 15, 16, 0.92) 5px,
+          rgba(16, 15, 16, 0.96) 11px,
+          rgba(143, 32, 28, 0.58) 14px,
+          rgba(246, 82, 37, 0.45) 16px,
+          rgba(16, 15, 16, 0.92) 20px
+        ),
+        repeating-linear-gradient(
+          -14deg,
+          rgba(255, 238, 189, 0.08) 0px,
+          rgba(243, 67, 29, 0.22) 3px,
+          transparent 7px,
+          transparent 19px
+        ),
+        radial-gradient(ellipse 85% 70% at 18% 24%, rgba(255, 147, 97, 0.55) 0%, rgba(243, 67, 29, 0.42) 34%, rgba(92, 24, 23, 0.55) 66%, rgba(16, 15, 16, 0.96) 100%);
+      background-blend-mode: screen, normal, normal;
+    }
+    .bg-ember-dots {
+      background-color: var(--bay-ink);
+      background-image:
+        radial-gradient(rgba(246, 82, 37, 0.24) 1.2px, transparent 1.2px),
+        radial-gradient(circle at 50% 100%, rgba(246, 82, 37, 0.24) 0%, rgba(73, 36, 27, 0.35) 38%, rgba(16, 15, 16, 0.98) 76%);
+      background-size: 18px 18px, 100% 100%;
+    }
+    .stripe-ribbon {
+      height: 14px;
+      width: 100%;
+      background-color: #16090b;
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          #100f10 0px,
+          #100f10 8px,
+          #f65225 8px,
+          #f65225 12px,
+          #5c1817 12px,
+          #5c1817 15px
+        );
     }
 
     /* ================================================================
@@ -64,6 +124,7 @@
       background: rgba(255, 249, 239, 0.94);
       backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--bay-line);
+      color: var(--bay-ink);
     }
     .topbar-inner {
       height: 64px;
@@ -84,9 +145,8 @@
       font-family: var(--bay-font-mono);
       font-size: 11px; font-weight: 600;
       padding: 3px 8px; border-radius: 999px;
-      background: rgba(16, 15, 16, 0.07);
+      background: rgba(16, 15, 16, 0.08);
       color: #4a4340;
-      letter-spacing: 0.01em;
     }
     .nav {
       display: flex; align-items: center; gap: 4px;
@@ -109,20 +169,20 @@
     .nav-cta:active { transform: translateY(1px); }
 
     /* ================================================================
-       BAND 1 — EDITORIAL POSTER HERO (#fff9ef)
+       BAND 1 — EDITORIAL POSTER HERO (#fff9ef + LIVE DUSK/STRIPES STAGE)
        ================================================================ */
     .hero {
       position: relative;
       background: var(--bay-paper);
       color: var(--bay-ink);
-      padding: 64px 0 0;
+      padding: 56px 0 0;
       border-bottom: 1px solid var(--bay-line);
     }
     .hero-meta-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
       flex-wrap: wrap;
-      padding-bottom: 24px;
-      margin-bottom: 44px;
+      padding-bottom: 22px;
+      margin-bottom: 40px;
       border-bottom: 1px solid var(--bay-line);
       font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em;
       color: #4f4844;
@@ -134,33 +194,31 @@
     }
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.85fr);
-      gap: 48px;
-      align-items: start;
-      padding-bottom: 64px;
+      grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.95fr);
+      gap: 44px;
+      align-items: center;
+      padding-bottom: 58px;
     }
     .hero-title {
       margin: 0;
       font-family: var(--bay-font-display);
       font-weight: 900;
-      font-size: clamp(46px, 6.4vw, 88px);
+      font-size: clamp(46px, 6vw, 84px);
       line-height: 0.94;
       letter-spacing: var(--bay-tracking-display);
       color: var(--bay-ink);
     }
-    .hero-title .accent-word {
-      color: var(--bay-orange-contrast);
-    }
+    .hero-title .accent-word { color: var(--bay-orange-contrast); }
     .hero-lead {
-      margin: 26px 0 0;
-      max-width: 560px;
-      font-size: clamp(17px, 1.5vw, 20px);
+      margin: 24px 0 0;
+      max-width: 540px;
+      font-size: clamp(17px, 1.45vw, 19.5px);
       line-height: 1.48;
       color: #3f3834;
       letter-spacing: -0.02em;
     }
     .hero-actions {
-      margin-top: 32px;
+      margin-top: 30px;
       display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
     }
     .btn-primary {
@@ -182,87 +240,102 @@
     .btn-secondary:hover { background: rgba(16, 15, 16, 0.13); }
     .btn-secondary:active { transform: translateY(1px); }
 
-    /* Live Interactive Specimen Card (Hardware Chassis) */
-    .specimen {
-      background: var(--bay-chassis);
-      color: var(--bay-paper);
-      border-radius: 20px;
-      padding: 24px;
+    /* Framed Baystyle Atmosphere Stage (Dusk Gradient / Black-Red Stripes / Coral Contours) */
+    .stage-frame {
+      position: relative;
+      border-radius: 24px;
+      padding: 26px;
+      overflow: hidden;
       box-shadow: var(--bay-shadow-frame);
-      transition: background-color 220ms var(--bay-ease-snap), color 220ms var(--bay-ease-snap);
+      transition: background 260ms var(--bay-ease-snap);
     }
-    .specimen[data-surface="paper"] {
-      background: var(--bay-phone-light);
-      color: var(--bay-ink);
-      box-shadow: 0 24px 48px -28px rgba(16, 15, 16, 0.25), 0 0 0 1px var(--bay-line);
+    .stage-frame[data-mode="dusk"] {
+      background:
+        radial-gradient(110% 85% at 75% 100%, #fff3c7 0%, #ffce83 22%, #ff884b 44%, #d45344 68%, #66314c 86%, #22182e 100%);
     }
-    .specimen[data-surface="orange"] {
-      background: var(--bay-orange);
-      color: var(--bay-ink);
-      box-shadow: 0 28px 56px -26px rgba(54, 15, 12, 0.42);
+    .stage-frame[data-mode="stripes"] {
+      background-color: #16090b;
+      background-image:
+        repeating-linear-gradient(
+          94deg,
+          rgba(246, 82, 37, 0.72) 0px,
+          rgba(255, 147, 97, 0.28) 2px,
+          rgba(16, 15, 16, 0.92) 5px,
+          rgba(16, 15, 16, 0.96) 11px,
+          rgba(143, 32, 28, 0.62) 14px,
+          rgba(246, 82, 37, 0.5) 16px,
+          rgba(16, 15, 16, 0.92) 20px
+        ),
+        radial-gradient(ellipse 90% 80% at 22% 24%, rgba(255, 147, 97, 0.55) 0%, rgba(243, 67, 29, 0.45) 38%, rgba(27, 16, 35, 0.96) 100%);
+      background-blend-mode: screen, normal;
+    }
+    .stage-frame[data-mode="contours"] {
+      background-color: #100f10;
+      background-image:
+        repeating-radial-gradient(
+          circle at 82% 18%,
+          transparent 0px,
+          transparent 15px,
+          rgba(255, 149, 103, 0.34) 15.5px,
+          transparent 16.5px
+        ),
+        radial-gradient(circle at 82% 18%, rgba(246, 82, 37, 0.32) 0%, rgba(16, 15, 16, 0.96) 72%);
+    }
+    .stage-card {
+      position: relative; z-index: 2;
+      background: rgba(21, 20, 25, 0.9);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      color: var(--bay-paper);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 24px 48px -20px rgba(16, 15, 16, 0.65);
     }
     .specimen-head {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding-bottom: 16px;
+      padding-bottom: 14px;
       border-bottom: 1px solid rgba(255, 249, 239, 0.12);
-    }
-    .specimen[data-surface="paper"] .specimen-head,
-    .specimen[data-surface="orange"] .specimen-head {
-      border-bottom-color: rgba(16, 15, 16, 0.14);
     }
     .specimen-label {
       font-family: var(--bay-font-mono);
       font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
-      opacity: 0.78;
+      color: #cbc5c2;
     }
     .specimen-ratio {
       font-family: var(--bay-font-mono);
       font-size: 11.5px; font-weight: 700;
       padding: 4px 9px; border-radius: 999px;
       background: rgba(255, 249, 239, 0.12);
-    }
-    .specimen[data-surface="paper"] .specimen-ratio,
-    .specimen[data-surface="orange"] .specimen-ratio {
-      background: rgba(16, 15, 16, 0.1);
+      color: var(--bay-paper);
     }
     .specimen-stage {
-      padding: 26px 0 22px;
+      padding: 22px 0 18px;
       display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
     .specimen-glyph {
       font-family: var(--bay-font-display);
-      font-size: 56px; line-height: 0.9; letter-spacing: var(--bay-tracking-display);
+      font-size: 52px; line-height: 0.9; letter-spacing: var(--bay-tracking-display);
+      color: var(--bay-paper);
     }
     .specimen-sub {
       margin-top: 8px;
       font-family: var(--bay-font-mono);
-      font-size: 12px; opacity: 0.82;
+      font-size: 12px; color: #cbc5c2;
     }
     .specimen-switcher {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
       padding: 5px; border-radius: 12px;
       background: rgba(255, 249, 239, 0.08);
     }
-    .specimen[data-surface="paper"] .specimen-switcher,
-    .specimen[data-surface="orange"] .specimen-switcher {
-      background: rgba(16, 15, 16, 0.08);
-    }
     .surface-btn {
       min-height: 44px; border-radius: 8px;
-      font-family: var(--bay-font-mono); font-size: 12px; font-weight: 700;
+      font-family: var(--bay-font-mono); font-size: 11.5px; font-weight: 700;
+      color: #cbc5c2;
       display: flex; align-items: center; justify-content: center; gap: 6px;
-      transition: background-color 150ms ease;
+      transition: background-color 150ms ease, color 150ms ease;
     }
+    .surface-btn:hover { color: var(--bay-paper); }
     .surface-btn[aria-pressed="true"] {
       background: var(--bay-row-active);
-      color: var(--bay-paper);
-    }
-    .specimen[data-surface="paper"] .surface-btn[aria-pressed="true"] {
-      background: var(--bay-ink);
-      color: var(--bay-paper);
-    }
-    .specimen[data-surface="orange"] .surface-btn[aria-pressed="true"] {
-      background: var(--bay-type-dark);
       color: var(--bay-paper);
     }
     .swatch-dot {
@@ -293,71 +366,96 @@
       font-size: 16px; font-weight: 700; color: var(--bay-ink);
       letter-spacing: -0.03em;
     }
-    .index-note {
-      margin-top: 2px;
-      font-size: 13px; color: #544d49;
-    }
+    .index-note { margin-top: 2px; font-size: 13px; color: #544d49; }
 
     /* ================================================================
-       BAND 2 — VERMILION EDITORIAL MANIFESTO (#f65225 / #360f0c)
+       BAND 2 — BLACK-RED WOVEN STRIPES MANIFESTO
        ================================================================ */
     .manifesto {
-      background: var(--bay-orange);
-      color: var(--bay-type-dark);
-      padding: 84px 0;
+      position: relative;
+      padding: 96px 0;
+      overflow: hidden;
+    }
+    .manifesto-wave {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 1; opacity: 0.72;
     }
     .manifesto-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-      gap: 56px;
-      align-items: start;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.05fr);
+      gap: 44px;
+      align-items: center;
     }
     .manifesto-kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(16, 15, 16, 0.78);
       font-family: var(--bay-font-mono);
-      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
-      color: var(--bay-ink);
-      margin-bottom: 18px;
+      font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--bay-paper);
+      margin-bottom: 20px;
     }
     .manifesto-title {
       margin: 0;
       font-family: var(--bay-font-display);
       font-weight: 900;
-      font-size: clamp(38px, 4.8vw, 66px);
+      font-size: clamp(38px, 4.9vw, 68px);
       line-height: 0.96;
       letter-spacing: var(--bay-tracking-display);
-      color: var(--bay-type-dark);
+      color: var(--bay-paper);
+      text-shadow: 0 12px 32px rgba(16, 15, 16, 0.65);
     }
-    .axiom-list {
-      list-style: none; margin: 0; padding: 0;
-      border-top: 1px solid rgba(54, 15, 12, 0.24);
+    .manifesto-sub {
+      margin: 20px 0 0;
+      max-width: 460px;
+      font-size: 16px; line-height: 1.55;
+      color: #f3e8df;
+      background: rgba(16, 15, 16, 0.68);
+      padding: 14px 18px; border-radius: 12px;
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     }
+    .axiom-card {
+      background: rgba(21, 20, 25, 0.9);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-radius: 20px;
+      padding: 10px 28px;
+      box-shadow: var(--bay-shadow-frame);
+    }
+    .axiom-list { list-style: none; margin: 0; padding: 0; }
     .axiom-item {
-      display: grid; grid-template-columns: 44px 1fr; gap: 16px;
-      padding: 20px 0;
-      border-bottom: 1px solid rgba(54, 15, 12, 0.24);
+      display: grid; grid-template-columns: 40px 1fr; gap: 14px;
+      padding: 22px 0;
+      border-bottom: 1px solid rgba(255, 249, 239, 0.12);
     }
+    .axiom-item:last-child { border-bottom: 0; }
     .axiom-idx {
       font-family: var(--bay-font-mono);
-      font-size: 13px; font-weight: 700; color: var(--bay-ink);
+      font-size: 13px; font-weight: 700; color: #ff9361;
       padding-top: 3px;
     }
     .axiom-heading {
       margin: 0;
-      font-size: 18px; font-weight: 800; color: var(--bay-type-dark);
+      font-size: 18px; font-weight: 800; color: var(--bay-paper);
       letter-spacing: -0.03em;
     }
     .axiom-body {
       margin: 6px 0 0;
-      font-size: 15px; line-height: 1.5; color: var(--bay-ink);
+      font-size: 14.5px; line-height: 1.5; color: #cbc5c2;
     }
 
     /* ================================================================
-       BAND 3 — INTERACTIVE TOKEN LEDGER (#100f10)
+       BAND 3 — TOKEN LEDGER ON CORAL-RED CONTOUR FIELD (#100f10)
        ================================================================ */
     .tokens-band {
+      position: relative;
       background: var(--bay-ink);
       color: var(--bay-paper);
       padding: 96px 0;
+      overflow: hidden;
+    }
+    .contour-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 1; opacity: 0.42;
     }
     .section-head {
       display: flex; align-items: flex-end; justify-content: space-between;
@@ -367,7 +465,7 @@
     .section-kicker {
       font-family: var(--bay-font-mono);
       font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
-      color: var(--bay-muted);
+      color: #ff9361;
       margin-bottom: 10px;
     }
     .section-title {
@@ -379,18 +477,19 @@
       letter-spacing: var(--bay-tracking-display);
     }
     .section-desc {
-      margin: 0; max-width: 420px;
-      font-size: 15px; line-height: 1.5; color: var(--bay-muted);
+      margin: 0; max-width: 430px;
+      font-size: 15px; line-height: 1.5; color: #cbc5c2;
     }
 
     .ledger-shell {
       display: grid;
-      grid-template-columns: 230px minmax(0, 1fr);
+      grid-template-columns: 240px minmax(0, 1fr);
       gap: 28px;
       align-items: start;
     }
     .ledger-rail {
-      background: var(--bay-chassis);
+      background: rgba(21, 20, 25, 0.92);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       border-radius: 16px;
       padding: 10px;
       display: flex; flex-direction: column; gap: 4px;
@@ -399,7 +498,7 @@
       width: 100%; min-height: 44px; padding: 0 14px;
       border-radius: 10px;
       display: flex; align-items: center; justify-content: space-between;
-      font-size: 14px; font-weight: 600; color: var(--bay-muted);
+      font-size: 14px; font-weight: 600; color: #cbc5c2;
       text-align: left;
       transition: background-color 140ms ease, color 140ms ease;
     }
@@ -413,13 +512,14 @@
     }
 
     .ledger-panel {
-      background: var(--bay-chassis);
+      background: rgba(21, 20, 25, 0.92);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       border-radius: 16px;
       overflow: hidden;
     }
     .ledger-row {
       display: grid;
-      grid-template-columns: 44px minmax(170px, 1.2fr) minmax(130px, 1fr) minmax(140px, 1.2fr) auto;
+      grid-template-columns: 52px minmax(175px, 1.2fr) minmax(130px, 1fr) minmax(140px, 1.2fr) auto;
       gap: 16px;
       align-items: center;
       padding: 14px 20px;
@@ -429,7 +529,7 @@
     .ledger-row:last-child { border-bottom: 0; }
     .ledger-row:hover { background: rgba(255, 249, 239, 0.04); }
     .tok-swatch {
-      width: 36px; height: 36px; border-radius: 9px;
+      width: 44px; height: 34px; border-radius: 8px;
       border: 1px solid rgba(255, 249, 239, 0.18);
       flex-shrink: 0;
     }
@@ -440,12 +540,10 @@
     .tok-val {
       font-family: var(--bay-font-mono); font-size: 12.5px; color: #cbc5c2;
     }
-    .tok-role {
-      font-size: 13.5px; color: var(--bay-muted);
-    }
+    .tok-role { font-size: 13.5px; color: #bbb5b2; }
     .copy-btn {
       min-height: 44px; padding: 0 14px; border-radius: 999px;
-      background: rgba(255, 249, 239, 0.09); color: var(--bay-paper);
+      background: rgba(255, 249, 239, 0.1); color: var(--bay-paper);
       font-family: var(--bay-font-mono); font-size: 12px; font-weight: 600;
       transition: background-color 140ms ease;
     }
@@ -455,11 +553,11 @@
     }
     .live-status {
       margin-top: 14px; min-height: 22px;
-      font-family: var(--bay-font-mono); font-size: 12.5px; color: var(--bay-muted);
+      font-family: var(--bay-font-mono); font-size: 12.5px; color: #cbc5c2;
     }
 
     /* ================================================================
-       BAND 4 — TACTILE ANATOMY & TYPOGRAPHY SPECIMEN (#fff9ef)
+       BAND 4 — TACTILE ANATOMY (#fff9ef + DUSK RED-GRADIENT HARDWARE MATTE)
        ================================================================ */
     .anatomy-band {
       background: var(--bay-paper);
@@ -467,40 +565,55 @@
       padding: 96px 0;
       border-bottom: 1px solid var(--bay-line);
     }
-    .anatomy-band .section-kicker { color: #574f4b; }
+    .anatomy-band .section-kicker { color: var(--bay-orange-contrast); }
     .anatomy-band .section-desc { color: #4a4340; }
 
     .anatomy-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
       gap: 32px;
       align-items: stretch;
     }
-    .panel-dark {
-      background: var(--bay-chassis);
-      color: var(--bay-paper);
-      border-radius: 20px;
-      padding: 28px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+    .dusk-matte {
+      border-radius: 24px;
+      padding: 24px;
+      display: flex; flex-direction: column;
       box-shadow: var(--bay-shadow-frame);
+    }
+    .panel-dark {
+      background: rgba(21, 20, 25, 0.93);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      color: var(--bay-paper);
+      border-radius: 16px;
+      padding: 24px;
+      flex: 1;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 22px;
     }
     .panel-light {
       background: var(--bay-phone-light);
       color: var(--bay-ink);
-      border-radius: 20px;
-      padding: 28px;
+      border-radius: 24px;
+      overflow: hidden;
       border: 1px solid var(--bay-line);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+      display: flex; flex-direction: column;
+    }
+    .panel-light-header {
+      padding: 20px 28px;
+      color: var(--bay-paper);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .panel-light-body {
+      padding: 24px 28px 28px;
+      flex: 1;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
     .panel-eyebrow {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       font-family: var(--bay-font-mono); font-size: 11.5px; font-weight: 700;
       text-transform: uppercase; letter-spacing: 0.06em;
-      opacity: 0.72;
+      color: #cbc5c2;
     }
-    .cmd-list {
-      display: flex; flex-direction: column; gap: 6px;
-    }
+    .cmd-list { display: flex; flex-direction: column; gap: 6px; }
     .cmd-row {
       width: 100%; min-height: 52px; padding: 10px 14px;
       border-radius: 11px;
@@ -514,14 +627,14 @@
     .cmd-check {
       width: 18px; height: 18px; border-radius: 999px;
       display: grid; place-items: center;
-      background: rgba(255, 249, 239, 0.1);
+      background: rgba(255, 249, 239, 0.12);
       color: transparent; flex-shrink: 0;
     }
     .cmd-row[aria-pressed="true"] .cmd-check {
       background: var(--bay-paper); color: var(--bay-ink);
     }
     .cmd-title { font-size: 14.5px; font-weight: 700; }
-    .cmd-sub { font-size: 12.5px; color: var(--bay-muted); margin-top: 2px; }
+    .cmd-sub { font-size: 12.5px; color: #cbc5c2; margin-top: 2px; }
     .keycap-pair { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .keycap {
       min-width: 28px; height: 28px; padding: 0 7px; border-radius: 7px;
@@ -539,22 +652,22 @@
     }
     .cmd-readout {
       padding-top: 16px;
-      border-top: 1px solid rgba(255, 249, 239, 0.1);
+      border-top: 1px solid rgba(255, 249, 239, 0.12);
       font-family: var(--bay-font-mono); font-size: 12.5px; color: #cbc5c2;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       flex-wrap: wrap;
     }
 
-    /* Typography Specimen Rows */
     .type-rows { display: flex; flex-direction: column; }
     .type-row {
       padding: 18px 0;
       border-bottom: 1px solid var(--bay-line);
     }
+    .type-row:first-child { padding-top: 0; }
     .type-row:last-child { border-bottom: 0; padding-bottom: 0; }
     .type-meta {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      font-family: var(--bay-font-mono); font-size: 11.5px; color: #574f4b;
+      font-family: var(--bay-font-mono); font-size: 11.5px; color: #544d49;
       margin-bottom: 8px;
     }
     .sample-display {
@@ -569,16 +682,16 @@
     }
     .sample-mono {
       font-family: var(--bay-font-mono); font-weight: 600;
-      font-size: 15px; line-height: 1.5;
+      font-size: 14.5px; line-height: 1.5;
       font-variant-numeric: tabular-nums;
       color: #3f3834;
     }
 
     /* ================================================================
-       BAND 5 — ARCHITECTURE, EXPORTS & INSTALL (#100f10)
+       BAND 5 — EXPORTS & QUICK START ON EMBER DOT-RIPPLE (#100f10)
        ================================================================ */
     .install-band {
-      background: var(--bay-ink);
+      position: relative;
       color: var(--bay-paper);
       padding: 96px 0;
     }
@@ -590,7 +703,7 @@
     }
     .export-table {
       width: 100%; border-collapse: collapse;
-      border-top: 1px solid rgba(255, 249, 239, 0.14);
+      border-top: 1px solid rgba(255, 249, 239, 0.16);
     }
     .export-table th, .export-table td {
       padding: 14px 12px 14px 0;
@@ -600,7 +713,7 @@
     }
     .export-table th {
       font-family: var(--bay-font-mono); font-size: 11.5px; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.06em; color: var(--bay-muted);
+      text-transform: uppercase; letter-spacing: 0.06em; color: #cbc5c2;
     }
     .export-path {
       font-family: var(--bay-font-mono); font-size: 13px; font-weight: 700;
@@ -609,9 +722,10 @@
     .export-desc { color: #cbc5c2; }
 
     .code-box {
-      background: var(--bay-chassis);
+      background: rgba(21, 20, 25, 0.94);
       border-radius: 18px;
       overflow: hidden;
+      box-shadow: var(--bay-shadow-frame);
     }
     .code-tabs {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -623,7 +737,7 @@
     .code-tab {
       min-height: 44px; padding: 0 14px; border-radius: 9px;
       font-family: var(--bay-font-mono); font-size: 12.5px; font-weight: 700;
-      color: var(--bay-muted);
+      color: #cbc5c2;
       transition: background-color 140ms ease, color 140ms ease;
     }
     .code-tab:hover { color: var(--bay-paper); background: rgba(255, 249, 239, 0.06); }
@@ -637,10 +751,9 @@
       color: var(--bay-paper);
       overflow-x: auto;
     }
-    .code-comment { color: var(--bay-muted); }
 
     /* ================================================================
-       BAND 6 — EDITORIAL COLOPHON FOOTER (#fff9ef)
+       BAND 6 — COLOPHON FOOTER (#fff9ef + BLACK-RED STRIPE RIBBON)
        ================================================================ */
     .footer {
       background: var(--bay-paper);
@@ -699,8 +812,9 @@
       .wrap { padding: 0 20px; }
       .nav { display: none; }
       .hero { padding-top: 36px; }
-      .hero-meta-bar { margin-bottom: 28px; }
-      .hero-grid { padding-bottom: 44px; gap: 32px; }
+      .hero-meta-bar { margin-bottom: 26px; }
+      .hero-grid { padding-bottom: 42px; gap: 28px; }
+      .stage-frame, .dusk-matte { padding: 16px; border-radius: 20px; }
       .index-strip { grid-template-columns: 1fr; }
       .index-cell,
       .index-cell:not(:first-child),
@@ -710,7 +824,7 @@
       .index-cell:first-child { border-top: 0; }
       .manifesto, .tokens-band, .anatomy-band, .install-band { padding: 64px 0; }
       .ledger-row {
-        grid-template-columns: 36px 1fr auto;
+        grid-template-columns: 44px 1fr auto;
         gap: 10px 12px;
       }
       .tok-val, .tok-role { grid-column: 2 / 4; }
@@ -738,7 +852,7 @@
       </a>
 
       <nav class="nav" aria-label="Primary navigation">
-        <a href="#manifesto">Principles</a>
+        <a href="#manifesto">Atmospheres</a>
         <a href="#tokens">Tokens</a>
         <a href="#anatomy">Anatomy</a>
         <a href="#install">Install</a>
@@ -753,14 +867,14 @@
 
   <main id="main">
     <!-- ============================================================
-         BAND 1: EDITORIAL POSTER HERO (#fff9ef)
+         BAND 1: EDITORIAL POSTER HERO (#fff9ef + LIVE ATMOSPHERE STAGE)
          ============================================================ -->
     <section id="top" class="hero" aria-labelledby="hero-heading">
       <div class="wrap">
         <div class="hero-meta-bar">
           <span class="hero-meta-left">
             <span class="dot-vermilion" aria-hidden="true"></span>
-            <span>Editorial Design System · Web &amp; HyperFrames</span>
+            <span>Editorial Design System · Dusk Gradients &amp; Black-Red Stripes</span>
           </span>
           <span class="mono">APACHE-2.0 · ZERO RUNTIME BLOAT</span>
         </div>
@@ -772,7 +886,7 @@
               <span class="accent-word">Hardware</span> discipline.
             </h1>
             <p class="hero-lead">
-              <strong>baystyle</strong> is a strict visual contract built on deep ink (<code>#100f10</code>), warm cream paper (<code>#fff9ef</code>), and vermilion orange (<code>#f65225</code>) — shipping CSS tokens, a Tailwind preset, and 9 SSR-ready React primitives without generic SaaS clutter.
+              <strong>baystyle</strong> pairs warm cream paper (<code>#fff9ef</code>) and deep ink (<code>#100f10</code>) with dusk crimson-to-vermilion gradients and woven black-red interference stripes — shipping CSS tokens, a Tailwind preset, and 9 SSR React primitives.
             </p>
             <div class="hero-actions">
               <a class="btn-primary" href="#tokens">Explore Live Tokens</a>
@@ -780,45 +894,47 @@
             </div>
           </div>
 
-          <aside class="specimen" id="hero-specimen" data-surface="ink" aria-label="Interactive surface contrast specimen">
-            <div class="specimen-head">
-              <span class="specimen-label" id="specimen-token">--bay-chassis · #151419</span>
-              <span class="specimen-ratio" id="specimen-ratio">17.8:1 AAA</span>
-            </div>
-            <div class="specimen-stage">
-              <div>
-                <div class="specimen-glyph">Aa</div>
-                <div class="specimen-sub" id="specimen-meta">Ink #fff9ef · Tracking -0.043em</div>
+          <aside class="stage-frame" id="hero-stage" data-mode="dusk" aria-label="Interactive baystyle atmosphere stage">
+            <div class="stage-card">
+              <div class="specimen-head">
+                <span class="specimen-label" id="specimen-token">--bay-plate-sky · Dusk Red Gradient</span>
+                <span class="specimen-ratio" id="specimen-ratio">17.8:1 AAA</span>
               </div>
-              <svg width="72" height="72" viewBox="0 0 40 40" fill="none" role="img" aria-label="baystyle Split-Prism Aperture mark">
-                <polygon points="4,9 23,9 15,31 4,31" fill="currentColor" />
-                <polygon points="27,9 36,9 36,31 19,31" fill="#f65225" id="specimen-prism-accent" />
-              </svg>
-            </div>
-            <div class="specimen-switcher" role="group" aria-label="Switch specimen surface">
-              <button class="surface-btn" type="button" data-pick="ink" aria-pressed="true">
-                <span class="swatch-dot" style="background:#151419"></span>Ink
-              </button>
-              <button class="surface-btn" type="button" data-pick="paper" aria-pressed="false">
-                <span class="swatch-dot" style="background:#fff9ef"></span>Cream
-              </button>
-              <button class="surface-btn" type="button" data-pick="orange" aria-pressed="false">
-                <span class="swatch-dot" style="background:#f65225"></span>Vermilion
-              </button>
+              <div class="specimen-stage">
+                <div>
+                  <div class="specimen-glyph">Aa</div>
+                  <div class="specimen-sub" id="specimen-meta">#22182e → #d45344 → #ff884b → #fff3c7</div>
+                </div>
+                <svg width="72" height="72" viewBox="0 0 40 40" fill="none" role="img" aria-label="baystyle Split-Prism Aperture mark">
+                  <polygon points="4,9 23,9 15,31 4,31" fill="#fff9ef" />
+                  <polygon points="27,9 36,9 36,31 19,31" fill="#f65225" />
+                </svg>
+              </div>
+              <div class="specimen-switcher" role="group" aria-label="Switch signature baystyle backdrop">
+                <button class="surface-btn" type="button" data-pick="dusk" aria-pressed="true">
+                  <span class="swatch-dot" style="background:linear-gradient(135deg,#66314c,#f65225,#ffce83)"></span>Dusk
+                </button>
+                <button class="surface-btn" type="button" data-pick="stripes" aria-pressed="false">
+                  <span class="swatch-dot" style="background:repeating-linear-gradient(90deg,#100f10 0 3px,#f65225 3px 6px)"></span>Stripes
+                </button>
+                <button class="surface-btn" type="button" data-pick="contours" aria-pressed="false">
+                  <span class="swatch-dot" style="background:radial-gradient(circle,#ff9567 20%,#100f10 70%)"></span>Contours
+                </button>
+              </div>
             </div>
           </aside>
         </div>
 
         <div class="index-strip" aria-label="System metrics">
           <div class="index-cell">
-            <div class="index-num">01 / TOKENS</div>
-            <div class="index-val">CSS, JSON &amp; TS</div>
-            <div class="index-note">Single v2 contract synced across every target</div>
+            <div class="index-num">01 / ATMOSPHERES</div>
+            <div class="index-val">5 Dusk &amp; Stripe Plates</div>
+            <div class="index-note">Crimson gradients, black-red stripes &amp; contour grids</div>
           </div>
           <div class="index-cell">
-            <div class="index-num">02 / PRIMITIVES</div>
-            <div class="index-val">9 SSR Components</div>
-            <div class="index-note">Zero-hydration-surprise React &amp; CSS layers</div>
+            <div class="index-num">02 / TOKENS</div>
+            <div class="index-val">CSS, JSON &amp; TS</div>
+            <div class="index-note">Single v2 contract synced across every target</div>
           </div>
           <div class="index-cell">
             <div class="index-num">03 / CONTRAST</div>
@@ -826,56 +942,91 @@
             <div class="index-note">Dedicated <code>#d13d14</code> accessible CTA token</div>
           </div>
           <div class="index-cell">
-            <div class="index-num">04 / MOTION</div>
-            <div class="index-val">GPU-Composited</div>
-            <div class="index-note">Transform &amp; opacity only, reduced-motion safe</div>
+            <div class="index-num">04 / PRIMITIVES</div>
+            <div class="index-val">9 SSR Components</div>
+            <div class="index-note">Zero-border tonal washes &amp; GPU-composited motion</div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ============================================================
-         BAND 2: VERMILION EDITORIAL MANIFESTO (#f65225 / #360f0c)
+         BAND 2: BLACK-RED WOVEN STRIPES MANIFESTO
          ============================================================ -->
-    <section id="manifesto" class="manifesto" aria-labelledby="manifesto-heading">
+    <section id="manifesto" class="manifesto bg-black-red-stripes" aria-labelledby="manifesto-heading">
+      <svg class="manifesto-wave" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="bayWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#f3431d" stop-opacity="0.45" />
+            <stop offset="50%" stop-color="#ff9361" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#5c1817" stop-opacity="0.45" />
+          </linearGradient>
+        </defs>
+        <path d="M0,120 C360,210 720,30 1080,140 C1260,195 1380,160 1440,110" fill="none" stroke="url(#bayWaveGrad)" stroke-width="2" />
+        <path d="M0,220 C360,310 720,130 1080,240 C1260,295 1380,260 1440,210" fill="none" stroke="url(#bayWaveGrad)" stroke-width="2" />
+        <path d="M0,320 C360,410 720,230 1080,340 C1260,395 1380,360 1440,310" fill="none" stroke="url(#bayWaveGrad)" stroke-width="2" />
+        <path d="M0,420 C360,510 720,330 1080,440 C1260,495 1380,460 1440,410" fill="none" stroke="url(#bayWaveGrad)" stroke-width="2" />
+        <path d="M0,520 C360,610 720,430 1080,540 C1260,595 1380,560 1440,510" fill="none" stroke="url(#bayWaveGrad)" stroke-width="2" />
+      </svg>
+
       <div class="wrap manifesto-grid">
         <div>
-          <div class="manifesto-kicker">DESIGN.md · Core Contract</div>
+          <div class="manifesto-kicker">
+            <span class="dot-vermilion" aria-hidden="true"></span>
+            <span>BLACK-RED INTERFERENCE · DESIGN.md</span>
+          </div>
           <h2 id="manifesto-heading" class="manifesto-title">
-            Color is structure,<br />not decoration.
+            Atmosphere is<br />structure, not noise.
           </h2>
+          <p class="manifesto-sub">
+            Instead of flat generic SaaS gradients, baystyle mounts crisp <code>#151419</code> hardware panels over woven black-red interference stripes and sunset crimson plates.
+          </p>
         </div>
 
-        <ol class="axiom-list">
-          <li class="axiom-item">
-            <span class="axiom-idx">01</span>
-            <div>
-              <h3 class="axiom-heading">Alternate Warm Cream &amp; Deep Ink</h3>
-              <p class="axiom-body">Every band switches cleanly between <code>#fff9ef</code> architectural paper and <code>#100f10</code> deep ink to establish visual pacing without heavy drop-shadow card walls.</p>
-            </div>
-          </li>
-          <li class="axiom-item">
-            <span class="axiom-idx">02</span>
-            <div>
-              <h3 class="axiom-heading">Tonal Washes Over Neon Borders</h3>
-              <p class="axiom-body">Selected rows and active controls communicate state through <code>#302d2d</code> surface washes and alpha hairlines. Colored edges are reserved strictly for keyboard <code>:focus-visible</code> rings.</p>
-            </div>
-          </li>
-          <li class="axiom-item">
-            <span class="axiom-idx">03</span>
-            <div>
-              <h3 class="axiom-heading">Tight Editorial Type &amp; Crisp SVGs</h3>
-              <p class="axiom-body"><code>Arial Black</code> at <code>-0.043em</code> carries display headlines, <code>Helvetica Neue</code> at <code>-0.037em</code> carries interface copy, and tabular monospace locks every metric into vertical alignment.</p>
-            </div>
-          </li>
-        </ol>
+        <div class="axiom-card">
+          <ol class="axiom-list">
+            <li class="axiom-item">
+              <span class="axiom-idx">01</span>
+              <div>
+                <h3 class="axiom-heading">Dusk Red Gradients &amp; Black-Red Stripes</h3>
+                <p class="axiom-body">Layer high-chroma sunset plates (<code>#22182e → #d45344 → #ff884b → #fff3c7</code>) and woven black-red stripes behind frosted <code>#151419</code> surfaces for instant visual gravity.</p>
+              </div>
+            </li>
+            <li class="axiom-item">
+              <span class="axiom-idx">02</span>
+              <div>
+                <h3 class="axiom-heading">Tonal Washes Over Neon Borders</h3>
+                <p class="axiom-body">Active rows and selections use <code>#302d2d</code> surface washes and alpha hairlines. Colored edges are reserved strictly for keyboard <code>:focus-visible</code> rings.</p>
+              </div>
+            </li>
+            <li class="axiom-item">
+              <span class="axiom-idx">03</span>
+              <div>
+                <h3 class="axiom-heading">Warm Cream vs. Deep Ink Rhythm</h3>
+                <p class="axiom-body">Alternate <code>#fff9ef</code> editorial paper bands with <code>#100f10</code> contour fields so every section breathes without repetitive card grids.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
       </div>
     </section>
 
     <!-- ============================================================
-         BAND 3: INTERACTIVE TOKEN LEDGER (#100f10)
+         BAND 3: TOKEN LEDGER ON CORAL-RED CONTOUR FIELD (#100f10)
          ============================================================ -->
     <section id="tokens" class="tokens-band" aria-labelledby="tokens-heading">
+      <svg class="contour-bg" viewBox="0 0 1440 760" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="none" stroke="rgba(255, 149, 103, 0.35)" stroke-width="1">
+          <ellipse cx="1180" cy="380" rx="180" ry="340" />
+          <ellipse cx="1180" cy="380" rx="300" ry="380" />
+          <ellipse cx="1180" cy="380" rx="440" ry="430" />
+          <ellipse cx="1180" cy="380" rx="600" ry="490" />
+          <ellipse cx="1180" cy="380" rx="780" ry="560" />
+          <ellipse cx="1180" cy="380" rx="980" ry="640" />
+          <ellipse cx="1180" cy="380" rx="1200" ry="730" />
+        </g>
+      </svg>
+
       <div class="wrap">
         <div class="section-head">
           <div>
@@ -883,7 +1034,7 @@
             <h2 id="tokens-heading" class="section-title">Token Ledger</h2>
           </div>
           <p class="section-desc">
-            Inspect every core color, hardware surface, and typographic token in <code>baystyle</code> v2. Click any row to copy the CSS custom property directly.
+            Inspect every core color, dusk gradient plate, hardware surface, and typographic token in <code>baystyle</code> v2. Click any row to copy the CSS variable.
           </p>
         </div>
 
@@ -891,6 +1042,9 @@
           <div class="ledger-rail" role="tablist" aria-label="Token categories">
             <button class="rail-btn" type="button" role="tab" id="tab-core" aria-selected="true" data-cat="core">
               <span>Core Palette</span><span class="rail-count">07</span>
+            </button>
+            <button class="rail-btn" type="button" role="tab" id="tab-plates" aria-selected="false" data-cat="plates">
+              <span>Gradients &amp; Stripes</span><span class="rail-count">05</span>
             </button>
             <button class="rail-btn" type="button" role="tab" id="tab-hardware" aria-selected="false" data-cat="hardware">
               <span>Hardware Surfaces</span><span class="rail-count">06</span>
@@ -909,116 +1063,120 @@
     </section>
 
     <!-- ============================================================
-         BAND 4: TACTILE ANATOMY & TYPOGRAPHY SPECIMEN (#fff9ef)
+         BAND 4: TACTILE ANATOMY (#fff9ef + DUSK RED-GRADIENT HARDWARE MATTE)
          ============================================================ -->
     <section id="anatomy" class="anatomy-band" aria-labelledby="anatomy-heading">
       <div class="wrap">
         <div class="section-head">
           <div>
             <div class="section-kicker">Surface &amp; Type Anatomy</div>
-            <h2 id="anatomy-heading" class="section-title">Built for Tactile Clarity</h2>
+            <h2 id="anatomy-heading" class="section-title">Hardware Over Dusk</h2>
           </div>
           <p class="section-desc">
-            Interactive states rely on tonal depth and mechanical keycap feedback rather than glowing outlines.
+            Dark tactile shells float cleanly over crimson-to-peach dusk gradients while editorial typography locks cleanly onto warm cream paper.
           </p>
         </div>
 
         <div class="anatomy-grid">
-          <!-- Left: Tonal Command List & Keycap Spec -->
-          <div class="panel-dark">
-            <div>
-              <div class="panel-eyebrow">
-                <span>Tonal State Grammar</span>
-                <span>--bay-row-active · #302d2d</span>
+          <!-- Left: Dusk Red Gradient Matte + Floating Dark Hardware Panel -->
+          <div class="dusk-matte bg-dusk-gradient">
+            <div class="panel-dark">
+              <div>
+                <div class="panel-eyebrow">
+                  <span>Tonal State Grammar</span>
+                  <span>--bay-row-active · #302d2d</span>
+                </div>
+                <div class="cmd-list" style="margin-top:20px" role="group" aria-label="Interactive tonal command rows">
+                  <button class="cmd-row" type="button" aria-pressed="true" data-cmd="tokens" data-note="tokens/tokens.css — 42 custom properties, 5 dusk gradient plates">
+                    <span class="cmd-left">
+                      <span class="cmd-check" aria-hidden="true">
+                        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                      <span>
+                        <span class="cmd-title">Load CSS Token Contract</span><br />
+                        <span class="cmd-sub">Core palette, dusk plates &amp; hardware surfaces</span>
+                      </span>
+                    </span>
+                    <span class="keycap-pair" aria-hidden="true"><kbd class="keycap">1</kbd></span>
+                  </button>
+
+                  <button class="cmd-row" type="button" aria-pressed="false" data-cmd="tailwind" data-note="tokens/tailwind.preset.mjs — bay.* colors, fonts &amp; tracking">
+                    <span class="cmd-left">
+                      <span class="cmd-check" aria-hidden="true">
+                        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                      <span>
+                        <span class="cmd-title">Attach Tailwind Preset</span><br />
+                        <span class="cmd-sub">ESM &amp; CJS presets synced with tokens.json</span>
+                      </span>
+                    </span>
+                    <span class="keycap-pair" aria-hidden="true"><kbd class="keycap">2</kbd></span>
+                  </button>
+
+                  <button class="cmd-row" type="button" aria-pressed="false" data-cmd="react" data-note="dist/index.js — 9 SSR-verified TypeScript primitives">
+                    <span class="cmd-left">
+                      <span class="cmd-check" aria-hidden="true">
+                        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                      <span>
+                        <span class="cmd-title">Import React Primitives</span><br />
+                        <span class="cmd-sub">Strict typed props with zero-border state washes</span>
+                      </span>
+                    </span>
+                    <span class="keycap-pair" aria-hidden="true"><kbd class="keycap">3</kbd></span>
+                  </button>
+
+                  <button class="cmd-row" type="button" aria-pressed="false" data-cmd="a11y" data-note="WCAG AA/AAA — #d13d14 CTA contrast &amp; #f65225 focus ring">
+                    <span class="cmd-left">
+                      <span class="cmd-check" aria-hidden="true">
+                        <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      </span>
+                      <span>
+                        <span class="cmd-title">Verify Contrast &amp; Focus Ring</span><br />
+                        <span class="cmd-sub">Dedicated vermilion contrast fill &amp; 44px touch targets</span>
+                      </span>
+                    </span>
+                    <span class="keycap-pair" aria-hidden="true"><kbd class="keycap">4</kbd></span>
+                  </button>
+                </div>
               </div>
-              <div class="cmd-list" style="margin-top:20px" role="group" aria-label="Interactive tonal command rows">
-                <button class="cmd-row" type="button" aria-pressed="true" data-cmd="tokens" data-note="tokens/tokens.css — 42 custom properties, 0 external deps">
-                  <span class="cmd-left">
-                    <span class="cmd-check" aria-hidden="true">
-                      <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </span>
-                    <span>
-                      <span class="cmd-title">Load CSS Token Contract</span><br />
-                      <span class="cmd-sub">Core palette, hardware surfaces &amp; legacy aliases</span>
-                    </span>
-                  </span>
-                  <span class="keycap-pair" aria-hidden="true"><kbd class="keycap">1</kbd></span>
-                </button>
 
-                <button class="cmd-row" type="button" aria-pressed="false" data-cmd="tailwind" data-note="tokens/tailwind.preset.mjs — bay.* colors, fonts &amp; tracking">
-                  <span class="cmd-left">
-                    <span class="cmd-check" aria-hidden="true">
-                      <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </span>
-                    <span>
-                      <span class="cmd-title">Attach Tailwind Preset</span><br />
-                      <span class="cmd-sub">ESM &amp; CJS presets synced with tokens.json</span>
-                    </span>
-                  </span>
-                  <span class="keycap-pair" aria-hidden="true"><kbd class="keycap">2</kbd></span>
-                </button>
-
-                <button class="cmd-row" type="button" aria-pressed="false" data-cmd="react" data-note="dist/index.js — 9 SSR-verified TypeScript components">
-                  <span class="cmd-left">
-                    <span class="cmd-check" aria-hidden="true">
-                      <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </span>
-                    <span>
-                      <span class="cmd-title">Import React Primitives</span><br />
-                      <span class="cmd-sub">Strict typed props with zero-border state washes</span>
-                    </span>
-                  </span>
-                  <span class="keycap-pair" aria-hidden="true"><kbd class="keycap">3</kbd></span>
-                </button>
-
-                <button class="cmd-row" type="button" aria-pressed="false" data-cmd="a11y" data-note="WCAG AA/AAA — #d13d14 CTA contrast &amp; #f65225 focus ring">
-                  <span class="cmd-left">
-                    <span class="cmd-check" aria-hidden="true">
-                      <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </span>
-                    <span>
-                      <span class="cmd-title">Verify Contrast &amp; Focus Ring</span><br />
-                      <span class="cmd-sub">Dedicated vermilion contrast fill &amp; 44px touch targets</span>
-                    </span>
-                  </span>
-                  <span class="keycap-pair" aria-hidden="true"><kbd class="keycap">4</kbd></span>
-                </button>
+              <div class="cmd-readout">
+                <span id="cmd-status" aria-live="polite">tokens/tokens.css — 42 custom properties, 5 dusk gradient plates</span>
+                <span>Keys 1–4</span>
               </div>
-            </div>
-
-            <div class="cmd-readout">
-              <span id="cmd-status" aria-live="polite">tokens/tokens.css — 42 custom properties, 0 external deps</span>
-              <span>Keys 1–4</span>
             </div>
           </div>
 
-          <!-- Right: Typography Specimen -->
+          <!-- Right: Typography Specimen capped with Black-Red Stripes header -->
           <div class="panel-light">
-            <div class="panel-eyebrow">
-              <span>Typography Scale</span>
-              <span>System Font Stack · 0 KB Webfont</span>
+            <div class="panel-light-header bg-black-red-stripes">
+              <span class="mono" style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;background:rgba(16,15,16,0.75);padding:5px 10px;border-radius:999px">Typography Scale</span>
+              <span class="mono" style="font-size:12px;font-weight:700;background:rgba(16,15,16,0.75);padding:5px 10px;border-radius:999px">0 KB Webfont</span>
             </div>
-            <div class="type-rows">
-              <div class="type-row">
-                <div class="type-meta">
-                  <span>--bay-font-display · 900</span>
-                  <span>tracking -0.043em</span>
+            <div class="panel-light-body">
+              <div class="type-rows">
+                <div class="type-row">
+                  <div class="type-meta">
+                    <span>--bay-font-display · 900</span>
+                    <span>tracking -0.043em</span>
+                  </div>
+                  <div class="sample-display">SPLIT-PRISM EDITORIAL</div>
                 </div>
-                <div class="sample-display">SPLIT-PRISM EDITORIAL</div>
-              </div>
-              <div class="type-row">
-                <div class="type-meta">
-                  <span>--bay-font-sans · 600</span>
-                  <span>tracking -0.037em</span>
+                <div class="type-row">
+                  <div class="type-meta">
+                    <span>--bay-font-sans · 600</span>
+                    <span>tracking -0.037em</span>
+                  </div>
+                  <div class="sample-ui">Crisp interface copy that holds structure on warm cream paper and deep ink alike.</div>
                 </div>
-                <div class="sample-ui">Crisp interface copy that holds structure on warm cream paper and deep ink alike.</div>
-              </div>
-              <div class="type-row">
-                <div class="type-meta">
-                  <span>--bay-font-mono · tabular-nums</span>
-                  <span>0123456789</span>
+                <div class="type-row">
+                  <div class="type-meta">
+                    <span>--bay-font-mono · tabular-nums</span>
+                    <span>0123456789</span>
+                  </div>
+                  <div class="sample-mono">#100f10 · #fff9ef · #f65225 · #d13d14 · #302d2d</div>
                 </div>
-                <div class="sample-mono">#100f10 · #fff9ef · #f65225 · #d13d14 · #302d2d</div>
               </div>
             </div>
           </div>
@@ -1027,9 +1185,9 @@
     </section>
 
     <!-- ============================================================
-         BAND 5: ARCHITECTURE, EXPORTS & QUICK START (#100f10)
+         BAND 5: EXPORTS & QUICK START ON EMBER DOT-RIPPLE (#100f10)
          ============================================================ -->
-    <section id="install" class="install-band" aria-labelledby="install-heading">
+    <section id="install" class="install-band bg-ember-dots" aria-labelledby="install-heading">
       <div class="wrap">
         <div class="section-head">
           <div>
@@ -1037,7 +1195,7 @@
             <h2 id="install-heading" class="section-title">Drop Into Any Stack</h2>
           </div>
           <p class="section-desc">
-            Every entry point is exposed cleanly in <code>package.json</code> — consume raw CSS variables, Tailwind config, or compiled TypeScript primitives.
+            Every entry point is exposed cleanly in <code>package.json</code> — consume raw CSS variables, Tailwind presets, or compiled TypeScript primitives.
           </p>
         </div>
 
@@ -1056,7 +1214,7 @@
               </tr>
               <tr>
                 <td class="export-path">baystyle/tokens.css</td>
-                <td class="export-desc">Complete CSS custom property contract</td>
+                <td class="export-desc">Complete CSS custom property &amp; dusk gradient contract</td>
               </tr>
               <tr>
                 <td class="export-path">baystyle/tokens.json</td>
@@ -1088,6 +1246,8 @@
       </div>
     </section>
   </main>
+
+  <div class="stripe-ribbon" aria-hidden="true"></div>
 
   <!-- ============================================================
        BAND 6: EDITORIAL COLOPHON FOOTER (#fff9ef)
@@ -1121,49 +1281,44 @@
 
   <script>
     (() => {
-      // 1. Hero interactive surface specimen
-      const specimen = document.getElementById('hero-specimen');
+      // 1. Hero interactive baystyle atmosphere stage
+      const heroStage = document.getElementById('hero-stage');
       const specimenToken = document.getElementById('specimen-token');
       const specimenRatio = document.getElementById('specimen-ratio');
       const specimenMeta = document.getElementById('specimen-meta');
-      const prismAccent = document.getElementById('specimen-prism-accent');
-      const surfaces = {
-        ink: {
-          token: '--bay-chassis · #151419',
+      const modes = {
+        dusk: {
+          token: '--bay-plate-sky · Dusk Red Gradient',
           ratio: '17.8:1 AAA',
-          meta: 'Ink #fff9ef · Tracking -0.043em',
-          accent: '#f65225',
+          meta: '#22182e → #d45344 → #ff884b → #fff3c7',
         },
-        paper: {
-          token: '--bay-paper · #fff9ef',
+        stripes: {
+          token: '--bay-plate-mesh · Black-Red Stripes',
           ratio: '18.1:1 AAA',
-          meta: 'Ink #100f10 · Tracking -0.043em',
-          accent: '#d13d14',
+          meta: '#100f10 × #5c1817 × #f3431d interference ribs',
         },
-        orange: {
-          token: '--bay-orange · #f65225',
-          ratio: '6.3:1 AA+',
-          meta: 'Ink #100f10 · Display #360f0c',
-          accent: '#360f0c',
+        contours: {
+          token: '--bay-globe-line · Coral Contours',
+          ratio: '18.1:1 AAA',
+          meta: '#100f10 deep ink + rgba(255,149,103,0.5) arcs',
         },
       };
       document.querySelectorAll('.surface-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
           const key = btn.dataset.pick;
-          const s = surfaces[key];
-          if (!s) return;
-          specimen.dataset.surface = key;
-          specimenToken.textContent = s.token;
-          specimenRatio.textContent = s.ratio;
-          specimenMeta.textContent = s.meta;
-          prismAccent.setAttribute('fill', s.accent);
+          const m = modes[key];
+          if (!m) return;
+          heroStage.dataset.mode = key;
+          specimenToken.textContent = m.token;
+          specimenRatio.textContent = m.ratio;
+          specimenMeta.textContent = m.meta;
           document.querySelectorAll('.surface-btn').forEach((b) => {
             b.setAttribute('aria-pressed', String(b === btn));
           });
         });
       });
 
-      // 2. Interactive Token Ledger
+      // 2. Interactive Token Ledger (including Dusk Gradients & Black-Red Stripes)
       const TOKENS = {
         core: [
           { name: '--bay-ink', value: '#100f10', role: 'Primary dark canvas & ink on cream paper', swatch: '#100f10' },
@@ -1173,6 +1328,13 @@
           { name: '--bay-orange-contrast-hover', value: '#b8330f', role: 'Accessible vermilion hover state', swatch: '#b8330f' },
           { name: '--bay-type-dark', value: '#360f0c', role: 'Display dark ink paired with vermilion', swatch: '#360f0c' },
           { name: '--bay-muted', value: '#aaa5a3', role: 'Secondary metadata & subtle dark-surface copy', swatch: '#aaa5a3' },
+        ],
+        plates: [
+          { name: '--bay-plate-sky', value: '6-stop dusk red gradient', role: '#22182e → #66314c → #d45344 → #ff884b → #fff3c7', swatch: 'var(--bay-plate-sky)' },
+          { name: '--bay-plate-water', value: '6-stop horizon crimson', role: '#130f21 → #462239 → #9a4145 → #f56838 → #fff0b1', swatch: 'var(--bay-plate-water)' },
+          { name: '--bay-plate-print', value: '5-stop diagonal red print', role: '#2c1215 → #8f201c → #f94a21 → #ff9051 → #fff2cc', swatch: 'var(--bay-plate-print)' },
+          { name: '--bay-plate-mesh', value: 'Black-red stripe mesh', role: 'Woven #100f10 / #5c1817 / #f3431d / #ff9361 interference', swatch: 'repeating-linear-gradient(90deg,#100f10 0 4px,#f3431d 4px 7px,#5c1817 7px 10px)' },
+          { name: '--bay-plate-dots', value: 'Ember dot-ripple fade', role: '#100f10 → #171314 → #251816 → #49241b', swatch: 'var(--bay-plate-dots)' },
         ],
         hardware: [
           { name: '--bay-chassis', value: '#151419', role: 'Hardware panel, code box & application shell', swatch: '#151419' },
@@ -1215,9 +1377,7 @@
         const btn = e.target.closest('.copy-btn');
         if (!btn) return;
         const text = btn.dataset.copy;
-        try {
-          await navigator.clipboard.writeText(text);
-        } catch {}
+        try { await navigator.clipboard.writeText(text); } catch {}
         btn.dataset.copied = 'true';
         btn.textContent = 'Copied';
         copyStatus.textContent = `Copied ${text} to clipboard.`;
@@ -1249,16 +1409,14 @@
       cmdRows.forEach((row, idx) => row.addEventListener('click', () => selectCmd(idx)));
       document.addEventListener('keydown', (e) => {
         if (e.metaKey || e.ctrlKey || e.altKey) return;
-        if (['1', '2', '3', '4'].includes(e.key)) {
-          selectCmd(Number(e.key) - 1);
-        }
+        if (['1', '2', '3', '4'].includes(e.key)) selectCmd(Number(e.key) - 1);
       });
 
       // 4. Install Code Switcher
       const SNIPPETS = {
-        css: `/* 1. Install package */\nnpm install baystyle\n\n/* 2. Import the v2 CSS token contract */\n@import "baystyle/tokens.css";\n\n.hero {\n  background: var(--bay-paper);\n  color: var(--bay-ink);\n  font-family: var(--bay-font-display);\n  letter-spacing: var(--bay-tracking-display);\n}`,
-        tailwind: `// tailwind.config.mjs\nimport baystylePreset from 'baystyle/tailwind';\n\nexport default {\n  presets: [baystylePreset],\n  content: ['./src/**/*.{html,tsx}'],\n};\n\n// Usage: bg-bay-paper text-bay-ink hover:bg-bay-row-active`,
-        react: `import 'baystyle/tokens.css';\nimport 'baystyle/styles';\nimport { bayTokens, LaunchStage } from 'baystyle';\n\nexport function Section() {\n  return (\n    <LaunchStage surface={bayTokens.colors.paper}>\n      {/* Editorial content */}\n    </LaunchStage>\n  );\n}`,
+        css: `/* 1. Install package */\nnpm install baystyle\n\n/* 2. Import the v2 CSS token & dusk plate contract */\n@import "baystyle/tokens.css";\n\n.stage {\n  background: var(--bay-plate-sky);\n  color: var(--bay-paper);\n  font-family: var(--bay-font-display);\n}`,
+        tailwind: `// tailwind.config.mjs\nimport baystylePreset from 'baystyle/tailwind';\n\nexport default {\n  presets: [baystylePreset],\n  content: ['./src/**/*.{html,tsx}'],\n};\n\n// Usage: bg-bay-chassis text-bay-paper hover:bg-bay-row-active`,
+        react: `import 'baystyle/tokens.css';\nimport 'baystyle/styles';\nimport { bayTokens, LaunchStage } from 'baystyle';\n\nexport function Section() {\n  return (\n    <LaunchStage surface={bayTokens.plates.sky}>\n      {/* Editorial content */}\n    </LaunchStage>\n  );\n}`,
       };
       const codeEl = document.getElementById('code-content');
       const copyCodeBtn = document.getElementById('copy-code-btn');
@@ -1275,9 +1433,7 @@
         t.addEventListener('click', () => setSnippet(t.dataset.snippet));
       });
       copyCodeBtn.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(SNIPPETS[activeSnippet]);
-        } catch {}
+        try { await navigator.clipboard.writeText(SNIPPETS[activeSnippet]); } catch {}
         copyCodeBtn.dataset.copied = 'true';
         copyCodeBtn.textContent = 'Copied';
         setTimeout(() => {
