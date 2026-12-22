@@ -11,7 +11,7 @@ fs.rmSync(FRAMES, { recursive: true, force: true });
 fs.mkdirSync(FRAMES, { recursive: true });
 
 const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const PORT = 9247;
+const PORT = 9248;
 
 const chrome = spawn(CHROME, [
   "--headless=new",
@@ -19,7 +19,7 @@ const chrome = spawn(CHROME, [
   "--disable-gpu",
   "--hide-scrollbars",
   `--remote-debugging-port=${PORT}`,
-  "--user-data-dir=/tmp/baystyle-chrome-cc",
+  "--user-data-dir=/tmp/baystyle-chrome-full",
   "about:blank",
 ], { stdio: "ignore" });
 
@@ -68,7 +68,7 @@ async function waitReady(send) {
     await new Promise((r) => setTimeout(r, 100));
   }
   await send("Runtime.evaluate", { expression: "document.fonts.ready.then(() => true)", awaitPromise: true, returnByValue: true });
-  await new Promise((r) => setTimeout(r, 250));
+  await new Promise((r) => setTimeout(r, 300));
 }
 
 try {
@@ -76,65 +76,61 @@ try {
   await send("Page.enable");
   await send("Runtime.enable");
 
-  // 1. Capture new center-cut landing page
-  await send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+  // 1. Capture FULL 9-section landing page + crisp Hero crop
+  await send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 1080, deviceScaleFactor: 1, mobile: false });
   await send("Page.navigate", { url: pathToFileURL(path.join(ROOT, "examples/landing-page/index.html")).href });
   await waitReady(send);
-  const h = (await send("Runtime.evaluate", { expression: "document.documentElement.scrollHeight", returnByValue: true })).result.value;
-  const lpShot = await send("Page.captureScreenshot", {
-    format: "png", captureBeyondViewport: true, clip: { x: 0, y: 0, width: 1440, height: h, scale: 1 },
-  });
-  fs.writeFileSync(path.join(ASSETS, "landing-page-preview.png"), Buffer.from(lpShot.data, "base64"));
-  console.log("Captured landing-page-preview.png");
+  const metrics = (await send("Runtime.evaluate", {
+    expression: "({ h: document.documentElement.scrollHeight, overflowX: document.documentElement.scrollWidth > window.innerWidth })",
+    returnByValue: true,
+  })).result.value;
 
-  // 2. Capture 7-second center-cut HyperFrames composition (12fps x 7s = 84 frames @ 960x540)
+  const heroShot = await send("Page.captureScreenshot", {
+    format: "png", clip: { x: 0, y: 0, width: 1440, height: 1080, scale: 1 },
+  });
+  fs.writeFileSync(path.join(ASSETS, "landing-page-hero.png"), Buffer.from(heroShot.data, "base64"));
+
+  const fullShot = await send("Page.captureScreenshot", {
+    format: "png", captureBeyondViewport: true, clip: { x: 0, y: 0, width: 1440, height: metrics.h, scale: 1 },
+  });
+  fs.writeFileSync(path.join(ASSETS, "landing-page-full.png"), Buffer.from(fullShot.data, "base64"));
+  console.log(`Captured landing page: 1440x${metrics.h}, overflowX=${metrics.overflowX}`);
+
+  // 2. Capture crisp 5.5s HyperFrames composition (20fps x 5.5s = 110 frames @ 1280x720) -> MP4 + 4 crisp stills
   await send("Page.addScriptToEvaluateOnNewDocument", { source: "window.__HYPERFRAMES__ = true;" });
   await send("Emulation.setDeviceMetricsOverride", { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false });
   await send("Page.navigate", { url: pathToFileURL(path.join(ROOT, "examples/hyperframes-intro/index.html")).href });
   await waitReady(send);
 
-  const FPS = 12;
-  const TOTAL = 84; // 7.0s
+  const FPS = 20;
+  const TOTAL = 110;
   for (let i = 0; i < TOTAL; i++) {
     const t = +(i / FPS).toFixed(4);
     await send("Runtime.evaluate", { expression: `window.__timelines["baystyle-intro"].seek(${t}); true`, returnByValue: true });
     const shot = await send("Page.captureScreenshot", {
-      format: "jpeg", quality: 92, clip: { x: 0, y: 0, width: 1920, height: 1080, scale: 0.5 },
+      format: "jpeg", quality: 94, clip: { x: 0, y: 0, width: 1920, height: 1080, scale: 2 / 3 },
     });
     fs.writeFileSync(path.join(FRAMES, `frame_${String(i).padStart(4, "0")}.jpg`), Buffer.from(shot.data, "base64"));
   }
   ws.close();
 
-  // Save 4 iconic center-cut storyboard stills
   const stills = [
-    ["frame_0004.jpg", "scene-1-draft.png"],    // 0.33s draft grid
-    ["frame_0031.jpg", "scene-2-shortcut.png"], // 2.58s dark mechanical ⌘T
-    ["frame_0053.jpg", "scene-3-type.png"],     // 4.41s Arial Black orange marquee
-    ["frame_0081.jpg", "scene-4-end.png"],      // 6.75s end card
+    ["frame_0006.jpg", "scene-1-draft.png"],    // 0.3s
+    ["frame_0052.jpg", "scene-2-shortcut.png"], // 2.6s
+    ["frame_0070.jpg", "scene-3-type.png"],     // 3.5s
+    ["frame_0104.jpg", "scene-4-end.png"],      // 5.2s
   ];
   for (const [src, dst] of stills) {
-    execFileSync("/opt/homebrew/bin/ffmpeg", ["-y", "-i", path.join(FRAMES, src), path.join(ASSETS, dst)], { stdio: "ignore" });
+    execFileSync("/opt/homebrew/bin/ffmpeg", ["-y", "-i", path.join(FRAMES, src), "-vf", "scale=960:540:flags=lanczos", path.join(ASSETS, dst)], { stdio: "ignore" });
   }
 
-  // Encode GIF + MP4
-  const palette = path.join(FRAMES, "palette.png");
   execFileSync("/opt/homebrew/bin/ffmpeg", [
     "-y", "-framerate", String(FPS), "-i", path.join(FRAMES, "frame_%04d.jpg"),
-    "-vf", "scale=800:450:flags=lanczos,palettegen=stats_mode=diff", palette,
-  ], { stdio: "ignore" });
-  execFileSync("/opt/homebrew/bin/ffmpeg", [
-    "-y", "-framerate", String(FPS), "-i", path.join(FRAMES, "frame_%04d.jpg"),
-    "-i", palette,
-    "-lavfi", "scale=800:450:flags=lanczos[x];[x][1:v]paletteuse=dither=bayer:bayer_scale=3",
-    path.join(ASSETS, "hyperframes-intro-demo.gif"),
-  ], { stdio: "ignore" });
-  execFileSync("/opt/homebrew/bin/ffmpeg", [
-    "-y", "-framerate", String(FPS), "-i", path.join(FRAMES, "frame_%04d.jpg"),
-    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-movflags", "+faststart",
+    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18", "-movflags", "+faststart",
     path.join(ASSETS, "hyperframes-intro-demo.mp4"),
   ], { stdio: "ignore" });
 
-  console.log("ALL CENTER-CUT ASSETS RENDERED");
+  console.log("ALL CRISP ASSETS RENDERED");
 } finally {
   chrome.kill("SIGTERM");
   fs.rmSync(FRAMES, { recursive: true, force: true });

@@ -14,185 +14,122 @@
     }
     #stage {
       position: relative;
-      width: 1920px;
-      height: 1080px;
-      overflow: hidden;
+      width: 1920px; height: 1080px; overflow: hidden;
       background: var(--bay-ink);
-      font-family: var(--bay-font-sans);
-      letter-spacing: var(--bay-tracking-ui);
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      letter-spacing: -0.037em;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Fixed center anchor sunset mark (center-cut signature) */
+    /* Original Geometric Split-Prism Center Anchor Mark */
     .center-mark {
-      position: absolute;
-      left: 50%; top: 50%;
-      width: 198px; height: 198px;
-      transform: translate(-50%, -50%);
-      border-radius: 31px;
-      z-index: 40;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      background: var(--bay-orange);
-      box-shadow: 0 24px 60px rgba(16, 15, 16, 0.35);
+      position: absolute; left: 50%; top: 50%;
+      width: 198px; height: 198px; transform: translate(-50%, -50%);
+      border-radius: 34px; z-index: 40; display: grid; place-items: center;
+      background: var(--bay-ink);
+      box-shadow: 0 28px 64px rgba(16, 15, 16, 0.36);
     }
-    .center-mark.is-sun {
-      background: var(--bay-plate-sky);
-    }
-    .center-mark.is-cream {
-      background: var(--bay-paper);
-    }
-    .center-mark svg { width: 120px; height: 120px; }
+    .center-mark.is-orange { background: var(--bay-orange); }
+    .center-mark.is-paper { background: var(--bay-paper); }
 
-    /* Shared shot layer */
-    .shot {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      pointer-events: none;
-    }
+    .shot { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
 
-    /* SHOT 1: draft (warm #fff9ef paper + architectural crosshairs) */
+    /* 1. DRAFT GRID (#fff9ef) */
     .shot-draft { background: var(--bay-paper); color: var(--bay-ink); }
-    .draft-v1, .draft-v2 { position: absolute; top: 202px; bottom: 202px; width: 2px; background: rgba(16,15,16,0.12); }
-    .draft-v1 { left: calc(50% - 113px); }
-    .draft-v2 { left: calc(50% + 113px); }
-    .draft-h1, .draft-h2 { position: absolute; left: 400px; right: 400px; height: 2px; background: rgba(16,15,16,0.12); }
-    .draft-h1 { top: calc(50% - 113px); }
-    .draft-h2 { top: calc(50% + 113px); }
+    .draft-v1, .draft-v2 { position: absolute; top: 180px; bottom: 180px; width: 2px; background: rgba(16,15,16,0.12); }
+    .draft-v1 { left: calc(50% - 113px); } .draft-v2 { left: calc(50% + 113px); }
+    .draft-h1, .draft-h2 { position: absolute; left: 360px; right: 360px; height: 2px; background: rgba(16,15,16,0.12); }
+    .draft-h1 { top: calc(50% - 113px); } .draft-h2 { top: calc(50% + 113px); }
     .draft-box {
       position: absolute; left: 50%; top: 50%; width: 226px; height: 226px;
-      transform: translate(-50%, -50%); border-radius: 58px; border: 2px solid rgba(16,15,16,0.16);
+      transform: translate(-50%, -50%); border-radius: 56px; border: 2px solid rgba(16,15,16,0.16);
     }
-    .draft-left {
-      position: absolute; right: calc(50% + 174px); top: 50%; transform: translateY(-50%);
-      font-size: 79px; font-weight: 700; color: var(--bay-ink);
-    }
-    .draft-right {
-      position: absolute; left: calc(50% + 171px); top: 50%; transform: translateY(-50%);
-      display: flex; flex-direction: column; gap: 6px; font-size: 38px; font-weight: 500;
-    }
+    .draft-left { position: absolute; right: calc(50% + 168px); top: 50%; transform: translateY(-50%); font-size: 84px; font-weight: 700; }
+    .draft-right { position: absolute; left: calc(50% + 168px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 6px; font-size: 38px; font-weight: 500; }
 
-    /* SHOT 2: search pill on warm paper */
+    /* 2. SEARCH BAR (#fff9ef) */
     .shot-search { background: var(--bay-paper); }
     .search-pill {
-      position: absolute; left: calc(50% - 135px); top: 50%; transform: translateY(-50%);
-      width: 999px; height: 216px; border-radius: 109px;
-      background: #fff; border: 2px solid rgba(16,15,16,0.17);
-      box-shadow: 0 7px 18px rgba(16,15,16,0.12);
-      display: flex; align-items: center; justify-content: space-between; padding: 0 32px 0 250px;
+      position: absolute; left: calc(50% - 132px); top: 50%; transform: translateY(-50%);
+      width: 980px; height: 214px; border-radius: 108px;
+      background: #fff; border: 2px solid rgba(16,15,16,0.16);
+      box-shadow: 0 18px 40px rgba(16,15,16,0.1);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 30px 0 248px;
     }
-    .search-pill span { font-size: 54px; color: rgba(16,15,16,0.56); }
-    .search-go {
-      width: 156px; height: 156px; border-radius: 999px; background: var(--bay-orange);
-      display: grid; place-items: center;
-    }
+    .search-pill span { font-size: 52px; color: rgba(16,15,16,0.54); }
+    .search-go { width: 152px; height: 152px; border-radius: 999px; background: var(--bay-orange); display: grid; place-items: center; }
 
-    /* SHOT 3: coral wireframe globe on #100f10 ink */
+    /* 3. WIREFRAME GLOBE (#100f10) */
     .shot-globe { background: var(--bay-ink); }
     .shot-globe svg { width: 100%; height: 100%; }
 
-    /* SHOT 4: dark mechanical ⌘T keys on dusk sunset */
+    /* 4. DARK MECHANICAL ⌘K SHORTCUT ON SUNSET */
     .shot-shortcut { background: var(--bay-plate-sky); }
-    .shot-shortcut::after {
-      content: ""; position: absolute; inset: 0;
-      background-image: radial-gradient(rgba(16,15,16,0.28) 1.5px, transparent 1.5px);
-      background-size: 8px 8px;
-    }
     .kb-chassis {
-      position: absolute; left: calc(50% - 572px); top: 50%; transform: translateY(-50%);
-      width: 694px; height: 252px; border-radius: 52px;
-      background: var(--bay-chassis); border: 2px solid rgba(255,255,255,0.22);
-      box-shadow: 0 13px 22px rgba(16,15,16,0.35);
+      position: absolute; left: calc(50% - 568px); top: 50%; transform: translateY(-50%);
+      width: 690px; height: 252px; border-radius: 52px;
+      background: var(--bay-chassis); border: 2px solid rgba(255,255,255,0.2);
+      box-shadow: 0 28px 56px rgba(16,15,16,0.45);
       display: flex; align-items: center; gap: 28px; padding-left: 28px; z-index: 5;
     }
-    .kb-well {
-      width: 197px; height: 196px; border-radius: 29px; background: var(--bay-key-well);
-      position: relative;
-    }
+    .kb-well { width: 196px; height: 196px; border-radius: 29px; background: var(--bay-key-well); position: relative; }
     .kb-cap {
-      position: absolute; left: 2px; top: -6px; width: 193px; height: 184px; border-radius: 28px;
+      position: absolute; left: 2px; top: -6px; width: 192px; height: 184px; border-radius: 28px;
       background: var(--bay-key-top); border: 2px solid rgba(255,255,255,0.22);
-      display: grid; place-items: center; color: #fff; font-size: 104px; font-weight: 500;
+      display: grid; place-items: center; color: #fff; font-size: 100px; font-weight: 500;
     }
 
-    /* SHOT 5: vertical fading stack on #f65225 coral orange */
-    .shot-stack { background: var(--bay-orange); }
-    .stack-col {
-      position: absolute; left: calc(50% - 63px); top: 50%; transform: translateY(-50%);
-      display: flex; flex-direction: column; gap: 28px;
-      font-size: 79px; font-weight: 500; color: var(--bay-paper); line-height: 1.05;
-    }
-
-    /* SHOT 6: giant Arial Black marquee on #f65225 orange */
+    /* 5. ARIAL BLACK MARQUEE (#f65225) */
     .shot-type { background: var(--bay-orange); overflow: hidden; }
     .marquee-line {
-      position: absolute; left: -400px; white-space: nowrap;
-      font-family: var(--bay-font-display); font-weight: 900; font-size: 277px;
-      letter-spacing: var(--bay-tracking-display); color: var(--bay-type-dark);
-      line-height: 1;
+      position: absolute; left: -360px; white-space: nowrap;
+      font-family: "Arial Black", "Helvetica Neue", Impact, sans-serif;
+      font-weight: 900; font-size: 270px; letter-spacing: -0.043em;
+      color: var(--bay-type-dark); line-height: 1;
     }
-    .marquee-top { top: -30px; }
-    .marquee-bot { bottom: -30px; }
+    .marquee-top { top: -22px; } .marquee-bot { bottom: -22px; }
 
-    /* SHOT 7: kinetic glitch blocks (orange + cream) */
-    .shot-bits { background: var(--bay-ink); display: flex; flex-direction: column; justify-content: space-between; padding: 6px 0; }
-    .bit-row { display: flex; gap: 6px; height: 210px; }
-    .bit-cell {
-      flex: 1; display: grid; place-items: center;
-      font-size: 140px; font-weight: 700; color: var(--bay-ink);
-    }
-
-    /* SHOT 8: command-bar tabs on #100f10 ink */
+    /* 6. COMMAND TABS (#100f10) */
     .shot-tabs { background: var(--bay-ink); }
-    .tab-list {
-      position: absolute; left: calc(50% - 105px); top: 50%; transform: translateY(-50%);
-      width: 881px; display: flex; flex-direction: column; gap: 24px;
-    }
-    .tab-row {
-      height: 168px; border-radius: 38px; padding: 0 42px 0 230px;
-      display: flex; flex-direction: column; justify-content: center;
-    }
+    .tab-list { position: absolute; left: calc(50% - 102px); top: 50%; transform: translateY(-50%); width: 880px; display: flex; flex-direction: column; gap: 22px; }
+    .tab-row { height: 164px; border-radius: 36px; padding: 0 40px 0 228px; display: flex; flex-direction: column; justify-content: center; }
     .tab-row.is-active { background: var(--bay-row-active); }
-    .tab-row strong { font-size: 55px; font-weight: 500; color: var(--bay-paper); line-height: 1.1; }
-    .tab-row span { font-size: 41px; font-weight: 400; color: var(--bay-muted); }
+    .tab-row strong { font-size: 54px; font-weight: 500; color: var(--bay-paper); line-height: 1.1; }
+    .tab-row span { font-size: 38px; color: var(--bay-muted); }
 
-    /* SHOT 9: end card (#100f10 ink + centered sun mark + Bay wordmark) */
+    /* 7. END CARD (#100f10) */
     .shot-end { background: var(--bay-ink); }
     .end-wordmark {
-      position: absolute; left: 50%; top: calc(50% + 150px); transform: translate(-50%, 0);
-      font-size: 104px; font-weight: 600; color: var(--bay-paper); opacity: 0;
+      position: absolute; left: 50%; top: calc(50% + 148px); transform: translate(-50%, 0);
+      font-size: 104px; font-weight: 700; color: var(--bay-paper); opacity: 0;
     }
   </style>
 </head>
 <body>
-  <div id="stage" data-composition-id="baystyle-intro" data-width="1920" data-height="1080" data-duration="7">
-    <!-- Persistent Center Anchor Mark -->
-    <div class="center-mark is-sun" id="center-mark">
-      <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
-        <path d="M22 68C32 42 46 30 60 30C74 30 88 42 98 68" stroke="#fff9ef" stroke-width="10" stroke-linecap="round"/>
-        <path d="M16 82H104" stroke="#fff9ef" stroke-width="10" stroke-linecap="round"/>
-        <path d="M30 96H90" stroke="#fff9ef" stroke-width="9" stroke-linecap="round" opacity="0.82"/>
+  <div id="stage" data-composition-id="baystyle-intro" data-width="1920" data-height="1080" data-duration="5.5">
+    <!-- Persistent Original Geometric Split-Prism Anchor -->
+    <div class="center-mark" id="center-mark">
+      <svg width="108" height="108" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M6 31L17 9H24.5L13.5 31H6Z" fill="#fff9ef"/>
+        <path d="M20.5 31L27.5 17H34L27 31H20.5Z" fill="#f65225"/>
       </svg>
     </div>
 
-    <!-- 1. DRAFT (0.0s - 0.8s) -->
     <section class="shot shot-draft" id="s-draft" data-start="0" data-duration="0.8">
       <div class="draft-v1"></div><div class="draft-v2"></div>
       <div class="draft-h1"></div><div class="draft-h2"></div>
       <div class="draft-box"></div>
-      <div class="draft-left">Bay</div>
+      <div class="draft-left">baystyle</div>
       <div class="draft-right">
-        <span>Browser</span>
-        <span style="opacity:0.67">Spaces</span>
-        <span style="opacity:0.34">Tabs</span>
+        <span>Tokens</span>
+        <span style="opacity:0.65">Landing</span>
+        <span style="opacity:0.35">HyperFrames</span>
       </div>
     </section>
 
-    <!-- 2. SEARCH (0.8s - 1.5s) -->
-    <section class="shot shot-search" id="s-search" data-start="0.8" data-duration="0.7">
+    <section class="shot shot-search" id="s-search" data-start="0.8" data-duration="0.75">
       <div class="search-pill">
-        <span>Search or type a URL</span>
+        <span>Search tokens or scenes</span>
         <div class="search-go">
           <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
             <path d="M14 32H50M50 32L34 16M50 32L34 48" stroke="#fff9ef" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -201,154 +138,66 @@
       </div>
     </section>
 
-    <!-- 3. GLOBE (1.5s - 2.3s) -->
-    <section class="shot shot-globe" id="s-globe" data-start="1.5" data-duration="0.8">
+    <section class="shot shot-globe" id="s-globe" data-start="1.55" data-duration="0.75">
       <svg viewBox="0 0 1920 1080" fill="none" id="globe-svg"></svg>
     </section>
 
-    <!-- 4. SHORTCUT ⌘T (2.3s - 3.3s) -->
-    <section class="shot shot-shortcut" id="s-shortcut" data-start="2.3" data-duration="1.0">
+    <section class="shot shot-shortcut" id="s-shortcut" data-start="2.3" data-duration="0.9">
       <div class="kb-chassis">
         <div class="kb-well"><div class="kb-cap" id="cap-cmd">⌘</div></div>
-        <div class="kb-well"><div class="kb-cap" id="cap-t">T</div></div>
+        <div class="kb-well"><div class="kb-cap" id="cap-k">K</div></div>
       </div>
     </section>
 
-    <!-- 5. STACK (3.3s - 4.1s) -->
-    <section class="shot shot-stack" id="s-stack" data-start="3.3" data-duration="0.8">
-      <div class="stack-col" id="stack-col">
-        <span style="opacity:0.21">History</span>
-        <span style="opacity:0.47">Bookmarks</span>
-        <span style="opacity:0.73">Folders</span>
-        <span style="opacity:1">Spaces</span>
-        <span style="height:180px"></span>
-        <span style="opacity:1">Peek</span>
-        <span style="opacity:0.73">Split View</span>
-        <span style="opacity:0.47">Downloads</span>
-      </div>
+    <section class="shot shot-type" id="s-type" data-start="3.2" data-duration="0.8">
+      <div class="marquee-line marquee-top" id="mq-top">BAYSTYLE &nbsp; WEB + FILM &nbsp; BAYSTYLE</div>
+      <div class="marquee-line marquee-bot" id="mq-bot">BAYSTYLE &nbsp; WEB + FILM &nbsp; BAYSTYLE</div>
     </section>
 
-    <!-- 6. TYPE MARQUEE (4.1s - 4.9s) -->
-    <section class="shot shot-type" id="s-type" data-start="4.1" data-duration="0.8">
-      <div class="marquee-line marquee-top" id="mq-top">BAYSTYLE.DEV &nbsp; BAYSTYLE.DEV &nbsp; BAYSTYLE.DEV</div>
-      <div class="marquee-line marquee-bot" id="mq-bot">BAYSTYLE.DEV &nbsp; BAYSTYLE.DEV &nbsp; BAYSTYLE.DEV</div>
-    </section>
-
-    <!-- 7. BITS GLITCH (4.9s - 5.5s) -->
-    <section class="shot shot-bits" id="s-bits" data-start="4.9" data-duration="0.6">
-      <div class="bit-row">
-        <div class="bit-cell" style="background:#fff9ef">B</div>
-        <div class="bit-cell" style="background:#fff9ef">A</div>
-        <div class="bit-cell" style="background:#f65225">Y</div>
-        <div class="bit-cell" style="background:#fff9ef">S</div>
-        <div class="bit-cell" style="background:#fff9ef">T</div>
-        <div class="bit-cell" style="background:#fff9ef">Y</div>
-        <div class="bit-cell" style="background:#f65225">L</div>
-        <div class="bit-cell" style="background:#fff9ef">E</div>
-      </div>
-      <div class="bit-row">
-        <div class="bit-cell" style="background:#fff9ef">F</div>
-        <div class="bit-cell" style="background:#f65225">O</div>
-        <div class="bit-cell" style="background:#fff9ef">L</div>
-        <div class="bit-cell" style="background:#fff9ef">D</div>
-        <div class="bit-cell" style="background:#fff9ef">E</div>
-        <div class="bit-cell" style="background:#fff9ef">R</div>
-        <div class="bit-cell" style="background:#fff9ef">S</div>
-      </div>
-      <div class="bit-row">
-        <div class="bit-cell" style="background:#f65225">S</div>
-        <div class="bit-cell" style="background:#f65225">P</div>
-        <div class="bit-cell" style="background:transparent"></div>
-        <div class="bit-cell" style="background:#f65225">C</div>
-        <div class="bit-cell" style="background:#f65225">E</div>
-        <div class="bit-cell" style="background:#f65225">S</div>
-      </div>
-      <div class="bit-row">
-        <div class="bit-cell" style="background:#fff9ef">S</div>
-        <div class="bit-cell" style="background:#fff9ef">P</div>
-        <div class="bit-cell" style="background:#fff9ef">L</div>
-        <div class="bit-cell" style="background:#f65225">I</div>
-        <div class="bit-cell" style="background:#fff9ef">T</div>
-        <div class="bit-cell" style="background:#fff9ef">V</div>
-        <div class="bit-cell" style="background:#fff9ef">I</div>
-        <div class="bit-cell" style="background:#fff9ef">E</div>
-        <div class="bit-cell" style="background:#fff9ef">W</div>
-      </div>
-      <div class="bit-row">
-        <div class="bit-cell" style="background:#fff9ef">L</div>
-        <div class="bit-cell" style="background:#fff9ef">A</div>
-        <div class="bit-cell" style="background:#fff9ef">U</div>
-        <div class="bit-cell" style="background:#f65225">N</div>
-        <div class="bit-cell" style="background:#fff9ef">C</div>
-        <div class="bit-cell" style="background:#fff9ef">H</div>
-      </div>
-    </section>
-
-    <!-- 8. TABS (5.5s - 6.2s) -->
-    <section class="shot shot-tabs" id="s-tabs" data-start="5.5" data-duration="0.7">
+    <section class="shot shot-tabs" id="s-tabs" data-start="4.0" data-duration="0.7">
       <div class="tab-list">
-        <div class="tab-row"><strong>Inbox</strong><span>Mail</span></div>
-        <div class="tab-row"><strong>Discover Weekly</strong><span>Spotify</span></div>
-        <div class="tab-row is-active"><strong>Bay</strong><span>baybrowser.in</span></div>
-        <div class="tab-row"><strong>Weekend plans</strong><span>Notes</span></div>
+        <div class="tab-row"><strong>tokens.css</strong><span>Design System</span></div>
+        <div class="tab-row is-active"><strong>baystyle</strong><span>Landing + HyperFrames</span></div>
+        <div class="tab-row"><strong>dist/index.js</strong><span>9 React Primitives</span></div>
       </div>
     </section>
 
-    <!-- 9. END (6.2s - 7.0s) -->
-    <section class="shot shot-end" id="s-end" data-start="6.2" data-duration="0.8">
+    <section class="shot shot-end" id="s-end" data-start="4.7" data-duration="0.8">
       <div class="end-wordmark" id="end-wordmark">baystyle</div>
     </section>
   </div>
 
   <script>
     (function () {
-      // Build coral wireframe globe meridians (exact scenes.ts geometry)
       const svg = document.getElementById("globe-svg");
       let paths = "";
-      for (let j = -18; j <= 18; j++) {
-        const y0 = 540 + j * 18;
-        const cy = 540 + j * 54;
-        paths += `<path d="M -200 ${y0} Q 960 ${cy} 2120 ${y0}" stroke="rgba(255,149,103,0.5)" stroke-width="2.4" fill="none"/>`;
+      for (let j = -16; j <= 16; j++) {
+        const y0 = 540 + j * 20;
+        const cy = 540 + j * 58;
+        paths += `<path d="M -200 ${y0} Q 960 ${cy} 2120 ${y0}" stroke="rgba(255,149,103,0.48)" stroke-width="2.4" fill="none"/>`;
       }
       svg.innerHTML = paths;
 
       const tl = gsap.timeline({ paused: true });
       const show = (id, t) => tl.set(".shot", { opacity: 0 }, t).set(id, { opacity: 1 }, t);
 
-      // 0.0s draft
       show("#s-draft", 0);
-      // 0.8s search
       show("#s-search", 0.8);
-      // 1.5s globe
-      show("#s-globe", 1.5);
-      tl.fromTo("#globe-svg", { scale: 0.96 }, { scale: 1.06, duration: 0.8, ease: "none" }, 1.5);
-      // 2.3s shortcut
+      show("#s-globe", 1.55);
+      tl.fromTo("#globe-svg", { scale: 0.96 }, { scale: 1.05, duration: 0.75, ease: "none" }, 1.55);
       show("#s-shortcut", 2.3);
-      tl.to("#cap-cmd", { y: 10, backgroundColor: "#232227", duration: 0.14, yoyo: true, repeat: 1 }, 2.48);
-      tl.to("#cap-t", { y: 10, backgroundColor: "#232227", duration: 0.14, yoyo: true, repeat: 1 }, 2.74);
-      // 3.3s stack
-      show("#s-stack", 3.3);
-      tl.fromTo("#stack-col", { y: 36 }, { y: 0, duration: 0.65, ease: "power3.out" }, 3.3);
-      // 4.1s type marquee
-      show("#s-type", 4.1);
-      tl.fromTo("#mq-top", { x: 120 }, { x: -240, duration: 0.8, ease: "none" }, 4.1);
-      tl.fromTo("#mq-bot", { x: -240 }, { x: 120, duration: 0.8, ease: "none" }, 4.1);
-      // 4.9s bits
-      show("#s-bits", 4.9);
-      tl.fromTo(".bit-row:nth-child(odd)", { x: -40 }, { x: 40, duration: 0.6, ease: "none" }, 4.9);
-      tl.fromTo(".bit-row:nth-child(even)", { x: 40 }, { x: -40, duration: 0.6, ease: "none" }, 4.9);
-      // 5.5s tabs
-      show("#s-tabs", 5.5);
-      // 6.2s end
-      show("#s-end", 6.2);
-      tl.to("#end-wordmark", { opacity: 1, y: -12, duration: 0.45, ease: "power3.out" }, 6.35);
+      tl.to("#cap-cmd", { y: 10, backgroundColor: "#232227", duration: 0.12, yoyo: true, repeat: 1 }, 2.48);
+      tl.to("#cap-k", { y: 10, backgroundColor: "#232227", duration: 0.12, yoyo: true, repeat: 1 }, 2.7);
+      show("#s-type", 3.2);
+      tl.fromTo("#mq-top", { x: 80 }, { x: -200, duration: 0.8, ease: "none" }, 3.2);
+      tl.fromTo("#mq-bot", { x: -200 }, { x: 80, duration: 0.8, ease: "none" }, 3.2);
+      show("#s-tabs", 4.0);
+      show("#s-end", 4.7);
+      tl.to("#end-wordmark", { opacity: 1, y: -12, duration: 0.4, ease: "power3.out" }, 4.82);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["baystyle-intro"] = tl;
-
-      if (!window.__HYPERFRAMES__) {
-        tl.play(0);
-      }
+      if (!window.__HYPERFRAMES__) tl.play(0);
     })();
   </script>
 </body>

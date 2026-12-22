@@ -3,193 +3,686 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>baystyle — Center-Cut Launch Design System</title>
+  <title>baystyle — Full-Page Editorial Landing Sample</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../tokens/tokens.css" />
   <style>
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0; padding: 0;
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
       background: var(--bay-ink);
       color: var(--bay-paper);
-      font-family: var(--bay-font-sans);
-      letter-spacing: var(--bay-tracking-ui);
+      font-family: "Helvetica Neue", "Inter", Arial, sans-serif;
+      letter-spacing: -0.025em;
       -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
     }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
-    header {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 24px 0; border-bottom: 1px solid rgba(255,249,239,0.1);
+    .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+    .mono { font-family: "SF Mono", "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: "SF Mono", "JetBrains Mono", monospace;
+      font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
     }
-    .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; color: var(--bay-paper); text-decoration: none; }
-    .brand-tile { width: 28px; height: 28px; border-radius: 7px; background: var(--bay-plate-sky); }
-    nav { display: flex; gap: 24px; font-size: 14px; color: var(--bay-muted); }
-    nav a { color: inherit; text-decoration: none; }
-    nav a:hover { color: var(--bay-paper); }
 
-    /* Hero: Architectural Draft Grid on Warm Cream Paper (#fff9ef) */
-    .draft-hero {
+    /* 01. Sticky Nav */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255, 249, 239, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(16, 15, 16, 0.1);
+      color: var(--bay-ink);
+    }
+    .topbar__inner {
+      height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; color: inherit; font-weight: 800; font-size: 17px; letter-spacing: -0.03em;
+    }
+    .nav { display: flex; align-items: center; gap: 28px; font-size: 14px; font-weight: 500; color: rgba(16,15,16,0.68); }
+    .nav a { color: inherit; text-decoration: none; transition: color 140ms ease; }
+    .nav a:hover { color: var(--bay-ink); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 13px;
+      border-radius: 999px; border: 1px solid rgba(16,15,16,0.16); background: rgba(255,255,255,0.75);
+      color: var(--bay-ink); font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+    }
+    .btn-solid {
+      display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px;
+      border-radius: 999px; border: 0; background: var(--bay-ink);
+      color: var(--bay-paper); font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+      transition: transform 140ms ease, background 140ms ease;
+    }
+    .btn-solid:hover { background: var(--bay-orange); }
+    .btn-solid:active { transform: scale(0.97); }
+
+    /* 02. Architectural Draft Hero (#fff9ef) */
+    .hero {
       position: relative;
       background: var(--bay-paper);
       color: var(--bay-ink);
-      padding: 92px 0 88px;
+      padding: 84px 0 96px;
       overflow: hidden;
     }
-    .draft-grid-lines {
+    .hero-grid {
       position: absolute; inset: 0; pointer-events: none;
       background-image:
-        linear-gradient(to right, rgba(16,15,16,0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(16,15,16,0.08) 1px, transparent 1px);
+        linear-gradient(to right, rgba(16,15,16,0.065) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(16,15,16,0.065) 1px, transparent 1px);
       background-size: 113px 113px;
-      background-position: center center;
+      background-position: center top;
     }
-    .hero-inner { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; }
-    .sun-anchor {
-      width: 96px; height: 96px; border-radius: 24px; background: var(--bay-plate-sky);
-      display: grid; place-items: center; margin-bottom: 28px;
-      box-shadow: 0 22px 44px -16px rgba(246,82,37,0.45);
+    .hero__content { position: relative; z-index: 2; text-align: center; }
+    .hero__mark {
+      width: 72px; height: 72px; margin: 0 auto 24px; border-radius: 18px;
+      background: var(--bay-ink); color: var(--bay-paper);
+      display: grid; place-items: center;
+      box-shadow: 0 20px 44px -14px rgba(16,15,16,0.35);
     }
-    .draft-hero h1 { font-size: clamp(48px, 6.5vw, 84px); line-height: 0.98; margin: 0 0 20px; font-weight: 700; letter-spacing: -0.045em; }
-    .draft-hero p { max-width: 580px; margin: 0 0 32px; font-size: 19px; line-height: 1.5; color: rgba(16,15,16,0.68); }
-    .search-cta {
+    .hero h1 {
+      margin: 0 auto 20px; max-width: 15ch;
+      font-size: clamp(52px, 6.8vw, 88px); font-weight: 800;
+      line-height: 0.96; letter-spacing: -0.048em;
+    }
+    .hero h1 em { font-style: normal; color: var(--bay-orange); }
+    .hero__sub {
+      margin: 0 auto 34px; max-width: 560px;
+      font-size: 19px; line-height: 1.55; color: rgba(16,15,16,0.68);
+    }
+    .command-pill {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      width: min(580px, 100%); height: 66px; margin: 0 auto 56px;
+      padding: 0 9px 0 26px; border-radius: 999px;
+      background: #ffffff; border: 1.5px solid rgba(16,15,16,0.16);
+      box-shadow: 0 18px 36px -20px rgba(16,15,16,0.28);
+    }
+    .command-pill input {
+      flex: 1; border: 0; outline: 0; background: transparent;
+      font-family: inherit; font-size: 17px; color: var(--bay-ink);
+    }
+    .command-pill input::placeholder { color: rgba(16,15,16,0.44); }
+    .command-pill__go {
+      width: 48px; height: 48px; border-radius: 999px; border: 0;
+      background: var(--bay-orange); color: var(--bay-paper);
+      display: grid; place-items: center; cursor: pointer;
+    }
+
+    /* Hero App Window Mockup */
+    .app-stage {
+      max-width: 1020px; margin: 0 auto; border-radius: 22px; overflow: hidden;
+      background: var(--bay-chassis); color: var(--bay-paper); text-align: left;
+      border: 1px solid rgba(255,249,239,0.12);
+      box-shadow: 0 50px 96px -34px rgba(16,15,16,0.48), 0 18px 36px -20px rgba(16,15,16,0.3);
+    }
+    .app-bar {
+      height: 46px; padding: 0 18px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid rgba(255,249,239,0.08); background: #121116;
+    }
+    .traffic { display: flex; gap: 8px; }
+    .traffic span { width: 11px; height: 11px; border-radius: 999px; }
+    .app-url {
+      padding: 5px 16px; border-radius: 8px; background: rgba(255,249,239,0.06);
+      font-size: 12px; color: var(--bay-muted);
+    }
+    .app-body { display: grid; grid-template-columns: 240px 1fr; min-height: 410px; }
+    .app-side {
+      padding: 18px 14px; border-right: 1px solid rgba(255,249,239,0.08);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .app-side__lbl { font-size: 11px; color: var(--bay-muted); padding: 8px 10px 4px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .side-item {
+      padding: 9px 12px; border-radius: 10px; font-size: 13.5px; color: rgba(255,249,239,0.72);
       display: flex; align-items: center; justify-content: space-between;
-      width: min(560px, 100%); height: 68px; border-radius: 999px;
-      background: #fff; border: 2px solid rgba(16,15,16,0.16);
-      padding: 0 10px 0 28px; box-shadow: 0 10px 24px rgba(16,15,16,0.1);
     }
-    .search-cta span { font-size: 18px; color: rgba(16,15,16,0.52); }
-    .search-cta a {
-      width: 48px; height: 48px; border-radius: 999px; background: var(--bay-orange);
-      display: grid; place-items: center; color: var(--bay-paper); text-decoration: none; font-weight: 700;
+    .side-item.is-active { background: var(--bay-row-active); color: var(--bay-paper); font-weight: 600; }
+    .app-main { padding: 28px 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+    .app-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .kpi {
+      padding: 18px; border-radius: 14px; background: rgba(255,249,239,0.04);
+      border: 1px solid rgba(255,249,239,0.08);
     }
-
-    /* Kinetic Orange Marquee Band (#f65225 + #360f0c Arial Black) */
-    .marquee-band {
-      background: var(--bay-orange);
-      color: var(--bay-type-dark);
-      padding: 26px 0;
-      overflow: hidden;
-      white-space: nowrap;
-      font-family: var(--bay-font-display);
-      font-weight: 900;
-      font-size: 72px;
-      letter-spacing: var(--bay-tracking-display);
-      line-height: 1;
+    .kpi strong { display: block; font-size: 28px; font-weight: 700; margin-top: 6px; color: var(--bay-paper); }
+    .kpi span { font-size: 12px; color: var(--bay-muted); }
+    .app-dusk-preview {
+      height: 168px; border-radius: 16px; position: relative; overflow: hidden;
+      background: var(--bay-plate-sky); padding: 20px 24px;
+      display: flex; align-items: flex-end; justify-content: space-between;
     }
-
-    /* Dark Ink Showcase: Hardware Keycaps + Command Rows */
-    .dark-band { background: var(--bay-ink); padding: 84px 0; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: stretch; }
-    .panel {
-      background: var(--bay-chassis);
-      border: 1px solid rgba(255,249,239,0.14);
-      border-radius: 28px;
-      padding: 32px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
-    }
-    .eyebrow { font-family: var(--bay-font-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bay-orange); }
-    .panel h2 { margin: 8px 0 0; font-size: 32px; font-weight: 600; color: var(--bay-paper); }
-    .kb-row { display: flex; gap: 16px; align-items: center; }
-    .dark-key {
-      width: 88px; height: 88px; border-radius: 18px; background: var(--bay-key-top);
-      border: 2px solid rgba(255,255,255,0.2); box-shadow: 0 8px 0 var(--bay-key-well);
-      display: grid; place-items: center; font-size: 40px; color: #fff; cursor: pointer;
-    }
-    .dark-key:active { transform: translateY(5px); box-shadow: 0 3px 0 var(--bay-key-well); background: var(--bay-key-pressed); }
-    .orange-tile { width: 88px; height: 88px; border-radius: 18px; background: var(--bay-orange); }
-
-    .cmd-list { display: flex; flex-direction: column; gap: 10px; }
-    .cmd-item { padding: 14px 20px; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; }
-    .cmd-item.is-active { background: var(--bay-row-active); }
-    .cmd-item strong { font-size: 18px; font-weight: 500; color: var(--bay-paper); }
-    .cmd-item span { font-size: 14px; color: var(--bay-muted); }
-
-    /* Center-Cut Sunset Plates */
-    .plates-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 48px; }
-    .plate {
-      position: relative; height: 150px; border-radius: 18px; overflow: hidden; padding: 14px;
-      display: flex; flex-direction: column; justify-content: space-between;
-      border: 1px solid rgba(255,249,239,0.14);
-    }
-    .plate::after {
+    .app-dusk-preview::after {
       content: ""; position: absolute; inset: 0; pointer-events: none;
-      background-image: radial-gradient(rgba(16,15,16,0.28) 1.25px, transparent 1.25px);
+      background-image: radial-gradient(rgba(16,15,16,0.26) 1.25px, transparent 1.25px);
       background-size: 6px 6px;
     }
-    .plate span { position: relative; z-index: 2; font-family: var(--bay-font-mono); font-size: 11px; background: rgba(16,15,16,0.58); color: #fff; padding: 3px 8px; border-radius: 6px; width: fit-content; }
-    footer { padding: 36px 0 56px; text-align: center; font-size: 13px; color: var(--bay-muted); border-top: 1px solid rgba(255,249,239,0.1); }
-    @media (max-width: 820px) { .grid-2, .plates-row { grid-template-columns: 1fr; } }
+    .app-dusk-preview > * { position: relative; z-index: 2; }
+
+    /* 03. Kinetic Orange Marquee */
+    .marquee {
+      background: var(--bay-orange); color: var(--bay-type-dark);
+      padding: 22px 0; overflow: hidden; white-space: nowrap;
+      font-family: "Arial Black", "Helvetica Neue", Impact, sans-serif;
+      font-weight: 900; font-size: 64px; letter-spacing: -0.043em; line-height: 1;
+    }
+
+    /* 04. Dark Bento Grid */
+    .section-dark { background: var(--bay-ink); color: var(--bay-paper); padding: 104px 0; }
+    .section-light { background: var(--bay-paper); color: var(--bay-ink); padding: 104px 0; }
+    .sec-head { max-width: 680px; margin-bottom: 48px; }
+    .sec-head h2 { margin: 12px 0 14px; font-size: clamp(34px, 4.4vw, 54px); font-weight: 700; line-height: 1.03; letter-spacing: -0.04em; }
+    .sec-head p { margin: 0; font-size: 17px; line-height: 1.55; opacity: 0.72; }
+
+    .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; }
+    .b-card {
+      background: var(--bay-chassis); border: 1px solid rgba(255,249,239,0.1);
+      border-radius: 24px; padding: 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+    }
+    .col-7 { grid-column: span 7; }
+    .col-5 { grid-column: span 5; }
+    .col-6 { grid-column: span 6; }
+    .b-card h3 { margin: 8px 0 8px; font-size: 24px; font-weight: 600; letter-spacing: -0.03em; }
+    .b-card p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--bay-muted); }
+
+    .kb-rack { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .mech-key {
+      width: 78px; height: 78px; border-radius: 16px; border: 1.5px solid rgba(255,255,255,0.2);
+      background: var(--bay-key-top); color: #fff; font-size: 32px; font-weight: 500;
+      box-shadow: 0 7px 0 var(--bay-key-well); cursor: pointer;
+      display: grid; place-items: center; transition: transform 90ms ease, box-shadow 90ms ease;
+    }
+    .mech-key:active, .mech-key.is-down { transform: translateY(5px); box-shadow: 0 2px 0 var(--bay-key-well); background: var(--bay-key-pressed); }
+    .orange-block {
+      width: 78px; height: 78px; border-radius: 16px; background: var(--bay-orange);
+      display: grid; place-items: center; color: var(--bay-paper);
+    }
+
+    .cmd-rows { display: flex; flex-direction: column; gap: 8px; }
+    .cmd-row {
+      padding: 13px 16px; border-radius: 14px; display: flex; align-items: center; justify-content: space-between;
+      cursor: pointer; transition: background 140ms ease;
+    }
+    .cmd-row:hover { background: rgba(255,249,239,0.05); }
+    .cmd-row.is-active { background: var(--bay-row-active); }
+    .cmd-row strong { font-size: 16px; font-weight: 500; }
+    .cmd-row span { font-size: 13px; color: var(--bay-muted); }
+
+    .globe-box {
+      height: 170px; border-radius: 16px; overflow: hidden; background: #0c0b0c;
+      border: 1px solid rgba(255,149,103,0.18);
+    }
+    .plate-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .mini-plate {
+      height: 120px; border-radius: 14px; position: relative; overflow: hidden; padding: 10px;
+      display: flex; align-items: flex-end; border: 1px solid rgba(255,249,239,0.14);
+    }
+    .mini-plate::after {
+      content: ""; position: absolute; inset: 0;
+      background-image: radial-gradient(rgba(16,15,16,0.28) 1.2px, transparent 1.2px);
+      background-size: 5px 5px;
+    }
+    .mini-plate span { position: relative; z-index: 2; font-size: 10.5px; background: rgba(16,15,16,0.62); color: #fff; padding: 2px 6px; border-radius: 5px; }
+
+    /* 05. Editorial Split + Dual Mobile Preview */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    .steps { display: flex; flex-direction: column; gap: 22px; margin-top: 32px; }
+    .step { padding-top: 20px; border-top: 1px solid rgba(16,15,16,0.14); }
+    .step h4 { margin: 6px 0 6px; font-size: 20px; font-weight: 700; }
+    .step p { margin: 0; font-size: 15px; line-height: 1.55; color: rgba(16,15,16,0.68); }
+
+    .phones { display: flex; gap: 20px; justify-content: center; }
+    .phone {
+      width: 248px; border-radius: 38px; padding: 10px; background: #0b0b0d;
+      box-shadow: 0 32px 64px -24px rgba(16,15,16,0.45);
+    }
+    .phone__screen {
+      border-radius: 30px; overflow: hidden; height: 460px; display: flex; flex-direction: column;
+    }
+    .phone__top {
+      height: 160px; padding: 14px 18px; display: flex; flex-direction: column; justify-content: space-between;
+      position: relative;
+    }
+    .island { width: 74px; height: 22px; border-radius: 999px; background: #060608; margin: 0 auto; }
+    .phone__body { padding: 18px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+
+    /* 06. Spec Comparison Table */
+    .spec-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+    .spec-table th, .spec-table td {
+      padding: 18px 16px; text-align: left; border-bottom: 1px solid rgba(255,249,239,0.1);
+      font-size: 15px;
+    }
+    .spec-table th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--bay-muted); }
+
+    /* 07. Editions / Pricing */
+    .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .tier {
+      border-radius: 24px; padding: 32px; border: 1px solid rgba(16,15,16,0.14);
+      background: #ffffff; display: flex; flex-direction: column; justify-content: space-between; gap: 28px;
+    }
+    .tier.is-featured { background: var(--bay-ink); color: var(--bay-paper); border-color: var(--bay-ink); }
+    .tier__price { font-size: 46px; font-weight: 800; letter-spacing: -0.04em; margin: 10px 0 6px; }
+    .tier ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 14.5px; }
+    .tier li { display: flex; align-items: center; gap: 10px; }
+
+    /* 08. Full-Bleed Sunset CTA */
+    .sunset-cta {
+      position: relative; overflow: hidden; padding: 96px 0; text-align: center;
+      background: var(--bay-plate-sky); color: var(--bay-paper);
+    }
+    .sunset-cta::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(16,15,16,0.25) 1.4px, transparent 1.4px);
+      background-size: 7px 7px;
+    }
+    .sunset-cta__inner { position: relative; z-index: 2; }
+    .sunset-cta h2 { margin: 0 auto 16px; max-width: 14ch; font-size: clamp(40px, 5.5vw, 68px); font-weight: 800; line-height: 0.98; letter-spacing: -0.045em; text-shadow: 0 8px 28px rgba(16,15,16,0.35); }
+    .sunset-cta p { margin: 0 auto 30px; max-width: 520px; font-size: 18px; color: rgba(255,249,239,0.92); }
+
+    /* 09. Dark Editorial Footer */
+    footer { background: var(--bay-ink); color: var(--bay-muted); padding: 64px 0 48px; border-top: 1px solid rgba(255,249,239,0.08); }
+    .foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; margin-bottom: 44px; }
+    .foot-col h5 { margin: 0 0 14px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--bay-paper); }
+    .foot-col a { display: block; margin-bottom: 10px; font-size: 14px; color: var(--bay-muted); text-decoration: none; }
+    .foot-col a:hover { color: var(--bay-paper); }
+    .foot-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 24px; border-top: 1px solid rgba(255,249,239,0.08); font-size: 13px; }
+
+    @media (max-width: 900px) {
+      .app-body, .split, .pricing, .foot-grid { grid-template-columns: 1fr; }
+      .col-7, .col-5, .col-6 { grid-column: span 12; }
+      .plate-strip { grid-template-columns: repeat(2, 1fr); }
+      .nav { display: none; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <a class="brand" href="#"><span class="brand-tile"></span>baystyle</a>
-      <nav>
-        <a href="#primitives">Hardware UI</a>
-        <a href="#plates">Sunset Plates</a>
-        <a href="../hyperframes-intro/index.html">HyperFrames Film</a>
+  <!-- 01. Sticky Navigation -->
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="#top">
+        <!-- Original Geometric Split-Prism Logo -->
+        <svg width="26" height="26" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#100f10"/>
+          <path d="M10 29L18.5 11H24.5L16 29H10Z" fill="#fff9ef"/>
+          <path d="M21 29L26.5 17.5H31.5L26 29H21Z" fill="#f65225"/>
+        </svg>
+        baystyle
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#system">System</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#specs">Specs</a>
+        <a href="#editions">Editions</a>
       </nav>
-    </header>
-  </div>
+      <div class="nav-actions">
+        <a class="btn-ghost mono" href="#system">⌘K</a>
+        <a class="btn-solid" href="../hyperframes-intro/index.html">Watch Film</a>
+      </div>
+    </div>
+  </header>
 
-  <section class="draft-hero">
-    <div class="draft-grid-lines"></div>
-    <div class="wrap hero-inner">
-      <div class="sun-anchor">
-        <svg width="58" height="58" viewBox="0 0 120 120" fill="none">
-          <path d="M22 68C32 42 46 30 60 30C74 30 88 42 98 68" stroke="#fff9ef" stroke-width="10" stroke-linecap="round"/>
-          <path d="M16 82H104" stroke="#fff9ef" stroke-width="10" stroke-linecap="round"/>
-          <path d="M30 96H90" stroke="#fff9ef" stroke-width="9" stroke-linecap="round" opacity="0.82"/>
+  <!-- 02. Architectural Draft Hero -->
+  <section id="top" class="hero">
+    <div class="hero-grid"></div>
+    <div class="wrap hero__content">
+      <div class="hero__mark">
+        <svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M6 31L17 9H24.5L13.5 31H6Z" fill="#fff9ef"/>
+          <path d="M20.5 31L27.5 17H34L27 31H20.5Z" fill="#f65225"/>
         </svg>
       </div>
-      <h1>Bay center-cut.<br />Web + HyperFrames.</h1>
-      <p>Warm cream paper (#fff9ef), deep ink (#100f10), vermilion orange (#f65225), dark mechanical keycaps, and procedural dusk halftone plates.</p>
-      <div class="search-cta">
-        <span>Search or type a URL</span>
-        <a href="../hyperframes-intro/index.html">→</a>
+      <h1>Design once.<br />Ship <em>web &amp; film.</em></h1>
+      <p class="hero__sub">An editorial design system built on warm cream paper, deep ink, vermilion orange, tactile hardware primitives, and procedural dusk plates — shared 1:1 between landing pages and HyperFrames videos.</p>
+
+      <form class="command-pill" onsubmit="event.preventDefault()">
+        <input type="text" placeholder="Search tokens, components, or HyperFrames scenes..." aria-label="Search design system" />
+        <button class="command-pill__go" type="submit" aria-label="Go">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+      </form>
+
+      <!-- Full-Width Elevated App Workspace Mockup -->
+      <div class="app-stage">
+        <div class="app-bar">
+          <div class="traffic">
+            <span style="background:#ff5f57"></span>
+            <span style="background:#febc2e"></span>
+            <span style="background:#28c840"></span>
+          </div>
+          <div class="app-url mono">baystyle.dev / workspace / launch-kit</div>
+          <span class="mono" style="font-size:11px;color:var(--bay-muted)">60 FPS · SYNCED</span>
+        </div>
+        <div class="app-body">
+          <aside class="app-side">
+            <div class="app-side__lbl mono">Spaces</div>
+            <div class="side-item is-active"><span>Launch Landing</span><span class="mono" style="font-size:11px;opacity:.6">⌘1</span></div>
+            <div class="side-item"><span>HyperFrames Cut</span><span class="mono" style="font-size:11px;opacity:.6">⌘2</span></div>
+            <div class="side-item"><span>Token Matrix</span><span class="mono" style="font-size:11px;opacity:.6">⌘3</span></div>
+            <div class="app-side__lbl mono" style="margin-top:12px">Outputs</div>
+            <div class="side-item"><span>tokens.css</span><span class="mono" style="font-size:11px;color:var(--bay-orange)">LIVE</span></div>
+            <div class="side-item"><span>tailwind.preset</span><span class="mono" style="font-size:11px;opacity:.6">ESM</span></div>
+            <div class="side-item"><span>dist/index.js</span><span class="mono" style="font-size:11px;opacity:.6">SSR</span></div>
+          </aside>
+          <div class="app-main">
+            <div class="app-kpis">
+              <div class="kpi"><span class="mono">CORE TOKENS</span><strong>15</strong></div>
+              <div class="kpi"><span class="mono">DUSK PLATES</span><strong>5</strong></div>
+              <div class="kpi"><span class="mono">RENDER CLOCK</span><strong>30 / 60</strong></div>
+            </div>
+            <div class="app-dusk-preview">
+              <div>
+                <div class="eyebrow" style="color:#fff9ef">SKY PLATE · 6 STOPS · HALFTONE SCREEN</div>
+                <div style="font-size:26px;font-weight:700;margin-top:6px;letter-spacing:-0.03em">Zero drift between HTML page &amp; MP4 film.</div>
+              </div>
+              <span class="mono" style="font-size:12px;background:rgba(16,15,16,0.62);padding:6px 12px;border-radius:8px">#22182e → #fff3c7</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <div class="marquee-band">BAYSTYLE &nbsp; CENTER-CUT &nbsp; BAYBROWSER.IN &nbsp; HYPERFRAMES &nbsp; BAYSTYLE</div>
+  <!-- 03. Kinetic Orange Marquee -->
+  <div class="marquee" aria-hidden="true">BAYSTYLE &nbsp; TOKENS.CSS &nbsp; HYPERFRAMES &nbsp; EDITORIAL UI &nbsp; BAYSTYLE</div>
 
-  <section id="primitives" class="dark-band">
+  <!-- 04. Dark Ink Bento System -->
+  <section id="system" class="section-dark">
     <div class="wrap">
-      <div class="grid-2">
-        <div class="panel">
-          <div>
-            <span class="eyebrow">Shortcut Chassis · #151419</span>
-            <h2>Dark mechanical ⌘T keys.</h2>
-          </div>
-          <div class="kb-row">
-            <button class="dark-key" type="button">⌘</button>
-            <button class="dark-key" type="button">T</button>
-            <div class="orange-tile"></div>
-          </div>
-        </div>
-        <div class="panel">
-          <div>
-            <span class="eyebrow">Command Rows · #302d2d Active</span>
-            <h2>Instant tab switching.</h2>
-          </div>
-          <div class="cmd-list">
-            <div class="cmd-item"><strong>Inbox</strong><span>Mail</span></div>
-            <div class="cmd-item is-active"><strong>Bay</strong><span>baybrowser.in</span></div>
-            <div class="cmd-item"><strong>Weekend plans</strong><span>Notes</span></div>
-          </div>
-        </div>
+      <div class="sec-head">
+        <span class="eyebrow" style="color:var(--bay-orange)">01 · Hardware &amp; Editorial Primitives</span>
+        <h2>Built for tactile speed, not generic SaaS templates.</h2>
+        <p>Every surface derives from a strict 3-value palette (`#100f10`, `#fff9ef`, `#f65225`) paired with hardware chassis depth and halftone dusk gradients.</p>
       </div>
 
-      <div id="plates" class="plates-row">
-        <div class="plate" style="background:var(--bay-plate-sky)"><span>SKY · 6 STOPS</span><span>#22182e → #fff3c7</span></div>
-        <div class="plate" style="background:var(--bay-plate-water)"><span>WATER · 6 STOPS</span><span>#130f21 → #fff0b1</span></div>
-        <div class="plate" style="background:var(--bay-plate-print)"><span>PRINT · 5 STOPS</span><span>#2c1215 → #fff2cc</span></div>
-        <div class="plate" style="background:var(--bay-plate-mesh)"><span>MESH · 5 STOPS</span><span>#1b1023 → #ffeebd</span></div>
-        <div class="plate" style="background:var(--bay-plate-dots)"><span>DOTS · 4 STOPS</span><span>#100f10 → #49241b</span></div>
+      <div class="bento">
+        <div class="b-card col-7">
+          <div>
+            <span class="eyebrow" style="color:var(--bay-orange)">Tactile Chassis · #151419</span>
+            <h3>Mechanical Shortcut Keycaps</h3>
+            <p>Layered `#37363b` keycaps sitting in `#080809` wells with physical 5px press travel. Click any key below to test press feedback.</p>
+          </div>
+          <div class="kb-rack">
+            <button class="mech-key" type="button">⌘</button>
+            <button class="mech-key" type="button">K</button>
+            <button class="mech-key" type="button">T</button>
+            <div class="orange-block">
+              <svg width="36" height="36" viewBox="0 0 40 40" fill="none">
+                <path d="M6 31L17 9H24.5L13.5 31H6Z" fill="#fff9ef"/>
+                <path d="M20.5 31L27.5 17H34L27 31H20.5Z" fill="#100f10"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="b-card col-5">
+          <div>
+            <span class="eyebrow" style="color:var(--bay-orange)">Command Rows · #302d2d</span>
+            <h3>Instant Switching</h3>
+            <p>Pure tonal wash selection with zero neon outline borders.</p>
+          </div>
+          <div class="cmd-rows" id="cmd-rows">
+            <div class="cmd-row"><strong>Tokens CSS</strong><span class="mono">tokens/tokens.css</span></div>
+            <div class="cmd-row is-active"><strong>Landing Template</strong><span class="mono">examples/landing-page</span></div>
+            <div class="cmd-row"><strong>HyperFrames Cut</strong><span class="mono">examples/hyperframes-intro</span></div>
+          </div>
+        </div>
+
+        <div class="b-card col-5">
+          <div>
+            <span class="eyebrow" style="color:var(--bay-orange)">Wireframe Meridian</span>
+            <h3>Coral Arc Geometry</h3>
+            <p>Quadratic meridian strokes in `rgba(255,149,103,0.5)` on deep ink.</p>
+          </div>
+          <div class="globe-box">
+            <svg viewBox="0 0 480 170" width="100%" height="100%" fill="none" id="mini-globe"></svg>
+          </div>
+        </div>
+
+        <div class="b-card col-7">
+          <div>
+            <span class="eyebrow" style="color:var(--bay-orange)">Procedural Dusk Plates</span>
+            <h3>5 Halftone Sunset Palettes</h3>
+            <p>Drop-in CSS linear &amp; radial gradients layered under a 5px halftone dot screen.</p>
+          </div>
+          <div class="plate-strip">
+            <div class="mini-plate" style="background:var(--bay-plate-sky)"><span class="mono">SKY</span></div>
+            <div class="mini-plate" style="background:var(--bay-plate-water)"><span class="mono">WATER</span></div>
+            <div class="mini-plate" style="background:var(--bay-plate-print)"><span class="mono">PRINT</span></div>
+            <div class="mini-plate" style="background:var(--bay-plate-mesh)"><span class="mono">MESH</span></div>
+            <div class="mini-plate" style="background:var(--bay-plate-dots)"><span class="mono">DOTS</span></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <footer>baystyle v2.0 — Extracted from krishkalaria12/bay (apps/videos/src/center-cut) · Apache-2.0</footer>
+  <!-- 05. Editorial Split-Screen Workflow + Dual Phone Preview -->
+  <section id="workflow" class="section-light">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow" style="color:var(--bay-orange)">02 · One Source of Truth</span>
+        <h2 style="margin:12px 0 14px;font-size:clamp(34px,4.2vw,52px);line-height:1.03;letter-spacing:-0.04em">Web, mobile, and MP4 from the same CSS file.</h2>
+        <p style="font-size:17px;line-height:1.55;color:rgba(16,15,16,0.7);margin:0">Update a single hex value in `tokens.css` and your landing page, Tailwind theme, React components, and HyperFrames video composition stay locked together.</p>
+        <div class="steps">
+          <div class="step">
+            <span class="mono" style="font-size:12px;color:var(--bay-orange)">STEP 01</span>
+            <h4>Drop in tokens.css or Tailwind preset</h4>
+            <p>Works in plain HTML, Astro, Next.js, or Vite with zero runtime CSS-in-JS overhead.</p>
+          </div>
+          <div class="step">
+            <span class="mono" style="font-size:12px;color:var(--bay-orange)">STEP 02</span>
+            <h4>Compose sections with React or HTML primitives</h4>
+            <p>9 compiled TypeScript components ship with `.d.ts` declarations and Node SSR verification.</p>
+          </div>
+          <div class="step">
+            <span class="mono" style="font-size:12px;color:var(--bay-orange)">STEP 03</span>
+            <h4>Export 60fps MP4 with HyperFrames</h4>
+            <p>Run `npm run hyperframes:render` to capture deterministic GSAP timelines directly to MP4.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="phones">
+        <div class="phone">
+          <div class="phone__screen" style="background:#fffcf6;color:#100f10">
+            <div class="phone__top" style="background:var(--bay-plate-sky);color:#fff">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700"><span>9:41</span><div class="island"></div><span>5G</span></div>
+              <span class="mono" style="font-size:11px;background:rgba(16,15,16,0.5);padding:3px 8px;border-radius:6px;width:fit-content">LIGHT MODE</span>
+            </div>
+            <div class="phone__body">
+              <div>
+                <strong style="font-size:22px;display:block;letter-spacing:-0.03em">baystyle</strong>
+                <span style="font-size:13px;color:rgba(16,15,16,0.58)">baystyle.dev</span>
+                <p style="font-size:14px;line-height:1.45;margin:14px 0 0">Warm cream paper, tight Helvetica tracking, and vermilion accents.</p>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span class="mono" style="font-size:11px;color:rgba(16,15,16,0.5)">#fffcf6</span>
+                <span style="background:#100f10;color:#fff9ef;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:700">Follow</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="phone" style="margin-top:36px">
+          <div class="phone__screen" style="background:#181719;color:#fff9ef">
+            <div class="phone__top" style="background:var(--bay-plate-print);color:#fff">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700"><span>9:41</span><div class="island"></div><span>5G</span></div>
+              <span class="mono" style="font-size:11px;background:rgba(16,15,16,0.5);padding:3px 8px;border-radius:6px;width:fit-content">DARK MODE</span>
+            </div>
+            <div class="phone__body">
+              <div>
+                <strong style="font-size:22px;display:block;letter-spacing:-0.03em">Studio Kit</strong>
+                <span style="font-size:13px;color:#aaa5a3">HyperFrames + Web</span>
+                <p style="font-size:14px;line-height:1.45;margin:14px 0 0;color:rgba(255,249,239,0.8)">Deep ink chassis with procedural halftone dusk plates.</p>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <span class="mono" style="font-size:11px;color:#aaa5a3">#181719</span>
+                <span style="background:#fff9ef;color:#100f10;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:700">Join</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. Technical Spec Table -->
+  <section id="specs" class="section-dark">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow" style="color:var(--bay-orange)">03 · Architecture &amp; Deliverables</span>
+        <h2>Every artifact compiled and verified.</h2>
+      </div>
+      <table class="spec-table">
+        <thead>
+          <tr><th>Layer</th><th>Entry File</th><th>Format</th><th>Target</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Design Tokens</strong></td><td class="mono">tokens/tokens.css</td><td>CSS Custom Properties + JSON</td><td>Any Web Stack &amp; HyperFrames</td></tr>
+          <tr><td><strong>Tailwind Preset</strong></td><td class="mono">tokens/tailwind.preset.mjs</td><td>ESM + CommonJS</td><td>Tailwind CSS v3 / v4</td></tr>
+          <tr><td><strong>React Primitives</strong></td><td class="mono">dist/index.js</td><td>Compiled ESM + `.d.ts`</td><td>React 18+ / Next.js / Vite</td></tr>
+          <tr><td><strong>Landing Template</strong></td><td class="mono">examples/landing-page/index.html</td><td>Zero-Dependency HTML/CSS</td><td>Static / Edge Deploy</td></tr>
+          <tr><td><strong>Video Composition</strong></td><td class="mono">examples/hyperframes-intro/index.html</td><td>1920×1080 GSAP Timeline</td><td>HyperFrames CLI / MP4 60fps</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 07. Editions -->
+  <section id="editions" class="section-light">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow" style="color:var(--bay-orange)">04 · Open Distribution</span>
+        <h2>Built to clone, fork, and ship today.</h2>
+      </div>
+      <div class="pricing">
+        <div class="tier">
+          <div>
+            <span class="eyebrow">Core Tokens</span>
+            <div class="tier__price mono">$0</div>
+            <p style="font-size:14.5px;color:rgba(16,15,16,0.65);margin:0">Apache-2.0 open source kit for personal and commercial sites.</p>
+          </div>
+          <ul>
+            <li>✓ Full `tokens.css` &amp; `tokens.json`</li>
+            <li>✓ Tailwind CJS &amp; ESM presets</li>
+            <li>✓ 5 halftone dusk plate gradients</li>
+          </ul>
+          <a class="btn-solid" style="justify-content:center;height:44px" href="https://github.com/Indosaram/baystyle">Clone Repo</a>
+        </div>
+
+        <div class="tier is-featured">
+          <div>
+            <span class="eyebrow" style="color:var(--bay-orange)">Web + HyperFrames Bundle</span>
+            <div class="tier__price mono">$0</div>
+            <p style="font-size:14.5px;color:var(--bay-muted);margin:0">Complete landing page template, React library, and 60fps video scene.</p>
+          </div>
+          <ul>
+            <li>✓ 9-section full landing page sample</li>
+            <li>✓ 1920×1080 HyperFrames GSAP composition</li>
+            <li>✓ 9 compiled &amp; SSR-verified React components</li>
+          </ul>
+          <a class="btn-solid" style="justify-content:center;height:44px;background:var(--bay-orange);color:var(--bay-paper)" href="../hyperframes-intro/index.html">Open Video Scene</a>
+        </div>
+
+        <div class="tier">
+          <div>
+            <span class="eyebrow">Custom Brand Kit</span>
+            <div class="tier__price mono">Fork</div>
+            <p style="font-size:14.5px;color:rgba(16,15,16,0.65);margin:0">Swap `--bay-orange` and `--bay-paper` to re-skin web and video at once.</p>
+          </div>
+          <ul>
+            <li>✓ Single-file CSS theme override</li>
+            <li>✓ Headless Chrome + FFmpeg render script</li>
+            <li>✓ `DESIGN.md` contract included</li>
+          </ul>
+          <a class="btn-ghost" style="justify-content:center;height:44px" href="../../DESIGN.md">Read DESIGN.md</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08. Full-Bleed Sunset CTA -->
+  <section class="sunset-cta">
+    <div class="wrap sunset-cta__inner">
+      <h2>Ship your next launch in one system.</h2>
+      <p>Clone baystyle, swap your copy, and publish both your landing page and your HyperFrames intro film in minutes.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a class="btn-solid" style="height:46px;padding:0 24px;font-size:15px" href="https://github.com/Indosaram/baystyle">View on GitHub</a>
+        <a class="btn-ghost" style="height:46px;padding:0 24px;font-size:15px;background:rgba(255,249,239,0.92)" href="../hyperframes-intro/index.html">Preview HyperFrames</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09. Dark Editorial Footer -->
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a class="brand" href="#top" style="color:var(--bay-paper);margin-bottom:14px">
+            <svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <rect width="40" height="40" rx="10" fill="#fff9ef"/>
+              <path d="M10 29L18.5 11H24.5L16 29H10Z" fill="#100f10"/>
+              <path d="M21 29L26.5 17.5H31.5L26 29H21Z" fill="#f65225"/>
+            </svg>
+            baystyle
+          </a>
+          <p style="max-width:320px;font-size:14px;line-height:1.55;margin:10px 0 0">Open-source design system for landing pages and HyperFrames HTML-to-MP4 launch films.</p>
+        </div>
+        <div class="foot-col">
+          <h5>System</h5>
+          <a href="#system">Primitives</a>
+          <a href="#workflow">Workflow</a>
+          <a href="#specs">Specs</a>
+        </div>
+        <div class="foot-col">
+          <h5>Examples</h5>
+          <a href="#top">Landing Page</a>
+          <a href="../hyperframes-intro/index.html">HyperFrames Film</a>
+          <a href="../showcase/index.html">Token Showcase</a>
+        </div>
+        <div class="foot-col">
+          <h5>Resources</h5>
+          <a href="../../DESIGN.md">DESIGN.md</a>
+          <a href="../../tokens/tokens.css">tokens.css</a>
+          <a href="https://github.com/Indosaram/baystyle">GitHub</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>baystyle · Apache-2.0 License</span>
+        <span class="mono">#100f10 · #fff9ef · #f65225</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // Build coral wireframe globe in Bento card
+      const g = document.getElementById("mini-globe");
+      let d = "";
+      for (let j = -7; j <= 7; j++) {
+        const y0 = 85 + j * 11;
+        const cy = 85 + j * 28;
+        d += `<path d="M -20 ${y0} Q 240 ${cy} 500 ${y0}" stroke="rgba(255,149,103,0.48)" stroke-width="1.4" fill="none"/>`;
+      }
+      g.innerHTML = d;
+
+      // Interactive command row selection
+      document.querySelectorAll("#cmd-rows .cmd-row").forEach((row) => {
+        row.addEventListener("click", () => {
+          document.querySelectorAll("#cmd-rows .cmd-row").forEach((r) => r.classList.remove("is-active"));
+          row.classList.add("is-active");
+        });
+      });
+
+      // Interactive mechanical key feedback
+      document.querySelectorAll(".mech-key").forEach((key) => {
+        key.addEventListener("click", () => {
+          key.classList.add("is-down");
+          setTimeout(() => key.classList.remove("is-down"), 140);
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

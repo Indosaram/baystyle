@@ -2,104 +2,78 @@
 
 # baystyle
 
-**Authentic Bay Center-Cut Launch Film Design System (`#100f10` deep ink, `#fff9ef` warm cream paper, `#f65225` vermilion orange, dark mechanical `⌘T` hardware, and halftone dusk plates) — built for both Web Landing Pages and HyperFrames HTML-to-MP4 intro videos.**
+**Editorial design system (`#100f10` deep ink · `#fff9ef` warm cream paper · `#f65225` vermilion orange · halftone dusk plates) built for both full-page Web Landing Pages and HyperFrames HTML-to-MP4 intro films — with an original geometric Split-Prism brand mark.**
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-100f10.svg?style=flat-square)](./package.json)
-[![Center-Cut Palette](https://img.shields.io/badge/Center--Cut-%23f65225%20%7C%20%23fff9ef%20%7C%20%23100f10-f65225.svg?style=flat-square&labelColor=100f10)](#design-token-reference)
-[![HyperFrames Ready](https://img.shields.io/badge/HyperFrames-7s%20Center--Cut%20GSAP-fff9ef.svg?style=flat-square&labelColor=100f10)](#hyperframes-intro-video-pipeline)
-[![React Primitives](https://img.shields.io/badge/React%20Primitives-9%20Compiled-302d2d.svg?style=flat-square&labelColor=100f10)](#react-component-library)
+[![Palette](https://img.shields.io/badge/Palette-%23100f10%20%7C%20%23fff9ef%20%7C%20%23f65225-f65225.svg?style=flat-square&labelColor=100f10)](#design-tokens)
+[![Full-Page Template](https://img.shields.io/badge/Full--Page%20Sample-9%20Sections-fff9ef.svg?style=flat-square&labelColor=100f10)](#full-page-landing-sample)
+[![HyperFrames](https://img.shields.io/badge/HyperFrames-1920x1080%20MP4-302d2d.svg?style=flat-square&labelColor=100f10)](#hyperframes-intro-composition)
 
 <br />
 
-<img src="./assets/hyperframes-intro-demo.gif" alt="Baystyle Center-Cut HyperFrames Launch Film Demo" width="800" />
-
-*7-second `center-cut` kinetic match-cut film rendered directly from [`examples/hyperframes-intro/index.html`](./examples/hyperframes-intro/index.html) using the exact same `tokens/tokens.css` as the landing page.*  
-[Download MP4 Demo (`assets/hyperframes-intro-demo.mp4`)](./assets/hyperframes-intro-demo.mp4)
+<img src="./assets/landing-page-hero.png" alt="baystyle Full-Page Landing Hero Preview" width="100%" />
 
 </div>
 
 ---
 
-## Storyboard — Center-Cut HyperFrames Composition
+## Full-Page Landing Sample
 
-Faithfully modeled on `krishkalaria12/bay/apps/videos/src/center-cut` (`scenes.ts`, `plates.ts`, `timeline.ts`): rapid kinetic cuts anchored around a fixed center sunset mark (`198×198`, `border-radius: 31px`).
+[`examples/landing-page/index.html`](./examples/landing-page/index.html) is a complete **9-section production landing page** built with zero external JS frameworks: sticky glass nav, architectural draft grid hero + elevated dark app workspace, kinetic `Arial Black` marquee, 4-card dark hardware Bento grid (`⌘K` mechanical keys, `#302d2d` command palette rows, coral meridian wireframe, 5 halftone dusk plates), light/dark dual iPhone preview, architecture spec table, 3-tier editions grid, full-bleed sunset CTA, and editorial dark footer.
 
-| `draft` · Warm Cream Grid (`0.0s`) | `shortcut` · Dark `⌘T` Hardware (`2.3s`) | `type` · `Arial Black` Marquee (`4.1s`) | `end` · Deep Ink Wordmark (`6.2s`) |
+<details open>
+<summary><strong>Full-Page 1440px Render (All 9 Sections)</strong></summary>
+<br />
+<img src="./assets/landing-page-full.png" alt="baystyle Full 9-Section Landing Page Sample" width="100%" />
+</details>
+
+---
+
+## HyperFrames Intro Composition (`1920×1080` → MP4)
+
+[`examples/hyperframes-intro/index.html`](./examples/hyperframes-intro/index.html) uses the exact same `tokens/tokens.css` and original geometric Split-Prism mark to drive a seekable GSAP timeline (`window.__timelines["baystyle-intro"]`) ready for `npx hyperframes render`:
+
+| `draft` · Warm Cream Grid (`0.0s`) | `shortcut` · Dark `⌘K` Hardware (`2.3s`) | `type` · `Arial Black` Marquee (`3.2s`) | `end` · Deep Ink Wordmark (`4.7s`) |
 | :---: | :---: | :---: | :---: |
 | ![Draft Grid](./assets/scene-1-draft.png) | ![Dark Shortcut Keys](./assets/scene-2-shortcut.png) | ![Arial Black Marquee](./assets/scene-3-type.png) | ![End Card](./assets/scene-4-end.png) |
-| `#fff9ef` paper + architectural crosshairs | `#151419` chassis + halftone dusk sky | `#f65225` orange + `#360f0c` kinetic type | `#100f10` ink + rising wordmark |
+
+- **720p H.264 Sample Video**: [`assets/hyperframes-intro-demo.mp4`](./assets/hyperframes-intro-demo.mp4)
 
 ---
 
-## Landing Page Preview
+## Design Tokens (`tokens/tokens.css`)
 
-Built with the exact same `center-cut` tokens ([`examples/landing-page/index.html`](./examples/landing-page/index.html)): warm cream architectural draft hero, `#f65225` `Arial Black` marquee band, dark `#151419` mechanical `⌘T` keycaps, `#302d2d` command-bar rows, and 5 halftone sunset plates.
-
-<img src="./assets/landing-page-preview.png" alt="Baystyle Center-Cut Landing Page Preview" width="100%" />
-
----
-
-## Design Token Reference (`tokens/tokens.css`)
-
-### Core Center-Cut Palette (`scenes.ts`)
+Full contract documented in [`DESIGN.md`](./DESIGN.md).
 
 | Token | CSS Variable | Value | Role |
 | :--- | :--- | :--- | :--- |
-| **Deep Ink** | `--bay-ink` | `#100f10` | Primary dark canvas & text on paper |
+| **Deep Ink** | `--bay-ink` | `#100f10` | Primary dark canvas & ink on cream paper |
 | **Warm Cream Paper** | `--bay-paper` | `#fff9ef` | Architectural draft canvas & light ink |
-| **Sunset Orange** | `--bay-orange` | `#f65225` | Signature vermilion accent, marquee & center tile |
-| **Dark Display Ink** | `--bay-type-dark` | `#360f0c` | Giant `Arial Black` kinetic marquee on orange |
-| **Keyboard Chassis** | `--bay-chassis` | `#151419` | Mechanical `⌘T` hardware body |
-| **Keycap Top / Pressed** | `--bay-key-top` / `--bay-key-pressed` | `#37363b` / `#232227` | Tactile dark mechanical key surfaces |
-| **macOS Dock** | `--bay-dock` | `rgba(33, 25, 30, 0.83)` | Frosted dock bar around center mark |
-| **Active Command Row** | `--bay-row-active` | `#302d2d` | Highlighted tab row in command palette |
-| **Globe Meridians** | `--bay-globe-line` | `rgba(255, 149, 103, 0.5)` | Coral wireframe curves on `#100f10` ink |
-
-### 5 Procedural Dusk & Halftone Plates (`plates.ts`)
-
-| Plate | Stops | Gradient Range |
-| :--- | :---: | :--- |
-| `sky` | 6 | `#22182e → #66314c → #d45344 → #ff884b → #ffce83 → #fff3c7` |
-| `water` | 6 | `#130f21 → #462239 → #9a4145 → #f56838 → #ffa660 → #fff0b1` |
-| `print` | 5 | `#2c1215 → #8f201c → #f94a21 → #ff9051 → #fff2cc` |
-| `mesh` | 5 | `#1b1023 → #5c1817 → #f3431d → #ff9361 → #ffeebd` |
-| `dots` | 4 | `#100f10 → #171314 → #251816 → #49241b` |
-
-### Typography & Cut Timing
-- **UI Sans**: `"Helvetica Neue", "Inter", Arial, sans-serif` (tracking `-0.037em`)
-- **Kinetic Display**: `"Arial Black", "Helvetica Neue", Impact, sans-serif` (weight `900`, tracking `-0.043em`)
-- **Key Symbols**: `"Apple Symbols", "Helvetica Neue", sans-serif`
-- **Clock**: `30fps` reference cut grid (`7s` = `210` frames, rapid match-cuts around fixed center anchor)
+| **Vermilion Orange** | `--bay-orange` | `#f65225` | Primary action accent & kinetic marquee surface |
+| **Display Dark** | `--bay-type-dark` | `#360f0c` | Giant `Arial Black` marquee ink on orange |
+| **Hardware Chassis** | `--bay-chassis` | `#151419` | App window & mechanical keyboard body |
+| **Keycap Top / Pressed** | `--bay-key-top` / `--bay-key-pressed` | `#37363b` / `#232227` | Tactile mechanical key surfaces |
+| **Active Command Row** | `--bay-row-active` | `#302d2d` | Tonal wash selection (no neon borders) |
+| **5 Dusk Plates** | `--bay-plate-{sky,water,print,mesh,dots}` | 4–6 stop gradients | Procedural sunset backdrops + halftone dot screen |
 
 ---
 
 ## Quick Start
 
-### 1. Landing Page (HTML / CSS / Tailwind)
-```html
-<link rel="stylesheet" href="./tokens/tokens.css" />
-```
-Open [`examples/landing-page/index.html`](./examples/landing-page/index.html) directly, or load [`tokens/tailwind.preset.mjs`](./tokens/tailwind.preset.mjs) in Tailwind.
-
-### 2. HyperFrames Intro Video Pipeline (HTML → MP4)
-Requires **Node.js 22+** and **FFmpeg** (`brew install ffmpeg`):
 ```bash
+# 1. Open the full 9-section landing page sample
+open examples/landing-page/index.html
+
+# 2. Preview or render the HyperFrames 1920x1080 intro video (Node 22+ & FFmpeg)
 npm run hyperframes:preview
 npm run hyperframes:render
-npm run hyperframes:lint
-```
-Regenerate all README previews, storyboard stills, GIF, and MP4 locally:
-```bash
-node scripts/render-assets.mjs
-```
 
-### 3. React Component Library (`dist/`)
-Also includes the 9 pre-compiled & SSR-verified React/TS primitives (`PaperCanvas`, `Caption`, `Marker`, `Keycap`, `StickyNote`, `WindowFrame`, `Pointer`, `HandNote`, `HalftonePlate`) from Bay's release films (`bay-1.5.4/ui.tsx`) + interactive showcase (`examples/showcase/index.html`).
-```bash
+# 3. Regenerate all screenshots & MP4 locally via headless Chrome + FFmpeg
+node scripts/render-assets.mjs
+
+# 4. Typecheck, build & SSR-test the 9 React/TS primitives
 npm install && npm run typecheck && npm run build && npm test
 ```
 
----
-
 ## License
-Apache-2.0 — derived from [krishkalaria12/bay](https://github.com/krishkalaria12/bay) (`apps/videos/src/center-cut` & `apps/videos/src/bay-1.5.4`).
+Apache-2.0
