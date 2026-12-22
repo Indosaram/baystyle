@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bay X Launch Design System — Tokens &amp; Component Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --launch-paper: #edeef1;
+      --launch-ink: #1c1e23;
+      --launch-muted: #5c616d;
+      --launch-faint: #8b909b;
+      --launch-line: #dfe1e6;
+      --launch-frame: #1d1f24;
+
+      --launch-yellow: #ffd84d;
+      --launch-pink: #ffb3c8;
+      --launch-green: #b8e6a0;
+      --launch-blue: #a8d5fb;
+      --launch-pen: #1f5fe0;
+
+      --launch-font-sans: "SF Pro Display", "Inter", system-ui, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --launch-font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, monospace;
+      --launch-font-hand: "Caveat", "Bradley Hand", cursive;
+
+      --launch-ease-arrive: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+      --launch-shadow-frame: 0 50px 90px -40px rgba(20, 24, 40, 0.55), 0 18px 36px -24px rgba(20, 24, 40, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.08);
+      --launch-shadow-sticky: 0 18px 30px -14px rgba(40, 30, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.06);
+      --launch-shadow-keycap: 0 6px 14px -8px rgba(28, 30, 35, 0.35);
+
+      --launch-plate-sky: linear-gradient(180deg, #22182e 0%, #66314c 22%, #d45344 48%, #ff884b 70%, #ffce83 88%, #fff3c7 100%);
+      --launch-plate-water: linear-gradient(180deg, #130f21 0%, #462239 24%, #9a4145 50%, #f56838 72%, #ffa660 88%, #fff0b1 100%);
+      --launch-plate-print: linear-gradient(135deg, #2c1215 0%, #8f201c 28%, #f94a21 56%, #ff9051 80%, #fff2cc 100%);
+      --launch-plate-mesh: radial-gradient(circle at 20% 20%, #ffeebd 0%, #ff9361 28%, #f3431d 55%, #5c1817 78%, #1b1023 100%);
+      --launch-plate-dots: linear-gradient(180deg, #100f10 0%, #171314 35%, #251816 70%, #49241b 100%);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--launch-paper);
+      color: var(--launch-ink);
+      font-family: var(--launch-font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    .paper-stage {
+      position: relative;
+      min-height: 100vh;
+      isolation: isolate;
+    }
+    .paper-stage::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background: radial-gradient(ellipse 70% 55% at 50% 0%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0) 70%);
+    }
+    .paper-stage::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background: radial-gradient(ellipse 90% 60% at 50% 110%, rgba(28, 30, 35, 0.07), rgba(28, 30, 35, 0) 70%);
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1160px;
+      margin-inline: auto;
+      padding-inline: clamp(16px, 4vw, 40px);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(237, 238, 241, 0.82);
+      border-bottom: 1px solid var(--launch-line);
+    }
+    .topbar__inner {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15.5px;
+      letter-spacing: -0.02em;
+      color: var(--launch-ink);
+      text-decoration: none;
+    }
+    .nav { display: flex; flex-wrap: wrap; gap: 4px; }
+    .nav a {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--launch-muted);
+      text-decoration: none;
+      transition: background 180ms ease, color 180ms ease;
+    }
+    .nav a:hover { background: rgba(28, 30, 35, 0.06); color: var(--launch-ink); }
+
+    .hero {
+      padding: clamp(56px, 8vw, 96px) 0 64px;
+      text-align: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--launch-line);
+      font-family: var(--launch-font-mono);
+      font-size: 11.5px;
+      color: var(--launch-muted);
+      box-shadow: var(--launch-shadow-keycap);
+    }
+    .caption-hero {
+      margin: 22px auto 0;
+      max-width: 18ch;
+      font-size: clamp(2.5rem, 6vw, 4.4rem);
+      font-weight: 700;
+      letter-spacing: -0.038em;
+      line-height: 1.04;
+      color: var(--launch-ink);
+    }
+    .sub {
+      margin: 20px auto 0;
+      max-width: 56ch;
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--launch-muted);
+    }
+
+    .launch-marker {
+      position: relative;
+      display: inline-block;
+      white-space: nowrap;
+      isolation: isolate;
+      margin: 0 0.06em;
+    }
+    .launch-marker__stroke {
+      position: absolute;
+      z-index: -1;
+      left: -0.06em;
+      right: -0.06em;
+      bottom: 0.04em;
+      height: 0.36em;
+      border-radius: 0.08em;
+      background: var(--marker-color, var(--launch-yellow));
+      transform: rotate(-0.6deg) scaleX(var(--p, 1));
+      transform-origin: left center;
+      transition: transform 540ms var(--launch-ease-arrive), background-color 220ms ease;
+    }
+
+    .launch-keycap {
+      display: inline-grid;
+      place-items: center;
+      min-width: 2.1em;
+      height: 2.05em;
+      padding: 0 0.55em;
+      border-radius: 0.42em;
+      background: #ffffff;
+      border: 1px solid var(--launch-line);
+      border-bottom-width: 3px;
+      box-shadow: var(--launch-shadow-keycap);
+      font-family: var(--launch-font-sans);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--launch-ink);
+      cursor: pointer;
+      transition: transform 140ms var(--launch-ease-arrive), border-bottom-width 140ms var(--launch-ease-arrive);
+    }
+    .launch-keycap:active,
+    .launch-keycap.is-pressed {
+      border-bottom-width: 1px;
+      transform: translateY(2px);
+    }
+
+    .launch-sticky {
+      background: var(--sticky-color, var(--launch-yellow));
+      font-family: var(--launch-font-hand);
+      font-weight: 600;
+      font-size: 26px;
+      color: var(--launch-ink);
+      padding: 20px 22px 24px;
+      box-shadow: var(--launch-shadow-sticky);
+      transform: rotate(var(--tilt, -3deg));
+      line-height: 1.1;
+      transition: transform 240ms var(--launch-ease-arrive);
+    }
+    .launch-sticky:hover { transform: rotate(0deg) translateY(-3px); }
+
+    .launch-frame {
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--launch-frame);
+      color: #edeef1;
+      box-shadow: var(--launch-shadow-frame);
+    }
+
+    .hand-note {
+      font-family: var(--launch-font-hand);
+      font-weight: 600;
+      font-size: 28px;
+      color: var(--launch-pen);
+      line-height: 1.05;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    section.block {
+      padding: 56px 0;
+      border-top: 1px solid var(--launch-line);
+      scroll-margin-top: 72px;
+    }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .sec-title {
+      margin: 8px 0 0;
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.032em;
+      line-height: 1.08;
+    }
+    .eyebrow {
+      font-family: var(--launch-font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--launch-muted);
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--launch-line);
+      border-radius: 18px;
+      padding: clamp(18px, 3vw, 28px);
+      min-width: 0;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    @media (min-width: 820px) { .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+      gap: 12px;
+    }
+    .swatch {
+      background: #ffffff;
+      border: 1px solid var(--launch-line);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 160ms var(--launch-ease-arrive), border-color 160ms ease;
+    }
+    .swatch:hover { transform: translateY(-2px); border-color: var(--launch-ink); }
+    .swatch__chip {
+      height: 58px;
+      border-radius: 9px;
+      border: 1px solid rgba(28, 30, 35, 0.08);
+      margin-bottom: 8px;
+    }
+
+    .sticky-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      padding: 12px 4px;
+    }
+
+    .plate-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+    }
+    .plate {
+      position: relative;
+      height: 156px;
+      border-radius: 16px;
+      overflow: hidden;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #ffffff;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .plate--sky { background: var(--launch-plate-sky); }
+    .plate--water { background: var(--launch-plate-water); }
+    .plate--print { background: var(--launch-plate-print); }
+    .plate--mesh { background: var(--launch-plate-mesh); }
+    .plate--dots { background: var(--launch-plate-dots); }
+    .plate > span { position: relative; z-index: 2; }
+    .plate .eyebrow {
+      width: fit-content;
+      color: #ffffff !important;
+      background: rgba(16, 15, 16, 0.52);
+      backdrop-filter: blur(4px);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .plate.is-halftone::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(16, 15, 16, 0.28) 1.25px, transparent 1.25px);
+      background-size: 6px 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--launch-line);
+      background: #ffffff;
+      color: var(--launch-ink);
+      font-family: var(--launch-font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 140ms var(--launch-ease-arrive), border-color 160ms ease;
+    }
+    .btn:hover { border-color: var(--launch-ink); }
+    .btn:active { transform: scale(0.97); }
+    .btn--dark { background: var(--launch-ink); color: #ffffff; border-color: var(--launch-ink); }
+
+    .code-pre {
+      margin: 0;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: var(--launch-frame);
+      color: #edeef1;
+      font-family: var(--launch-font-mono);
+      font-size: 12.5px;
+      line-height: 1.7;
+      overflow-x: auto;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translate(-50%, 16px);
+      opacity: 0;
+      pointer-events: none;
+      background: var(--launch-ink);
+      color: #ffffff;
+      font-family: var(--launch-font-mono);
+      font-size: 12px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      transition: opacity 200ms ease, transform 240ms var(--launch-ease-arrive);
+      z-index: 60;
+    }
+    .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+  </style>
+</head>
+<body>
+  <div class="paper-stage">
+    <header class="topbar">
+      <div class="wrap topbar__inner">
+        <a href="#top" class="brand">
+          <span style="width:10px;height:10px;border-radius:99px;background:var(--launch-yellow);border:1px solid rgba(28,30,35,0.2)"></span>
+          Bay X Launch DS
+        </a>
+        <nav class="nav" aria-label="Sections">
+          <a href="#tokens">Tokens</a>
+          <a href="#primitives">Primitives</a>
+          <a href="#plates">Center-Cut Plates</a>
+          <a href="#code">Library Code</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="wrap">
+      <section class="hero">
+        <span class="pill">Extracted from krishkalaria12/bay · apps/videos (bay-1.5.4/ui.tsx + center-cut)</span>
+        <h1 class="caption-hero">
+          Desk paper,
+          <span class="launch-marker" id="hero-marker">
+            <span class="launch-marker__stroke" id="hero-marker-stroke" style="--marker-color:var(--launch-yellow)"></span>
+            highlighter marks,
+          </span>
+          and tactile keycaps.
+        </h1>
+        <p class="sub">
+          Pure design system library extracted from Bay Browser's X launch films — lit <code>#edeef1</code> desk paper, crooked marker strokes, <code>Caveat 600</code> sticky notes &amp; pen-blue callouts, 3D mechanical keycaps, elevated dark window frames, and 5 center-cut halftone sunset palettes.
+        </p>
+
+        <div style="margin-top:24px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px">
+          <button type="button" class="btn" data-marker-color="#ffd84d">Yellow</button>
+          <button type="button" class="btn" data-marker-color="#ffb3c8">Pink</button>
+          <button type="button" class="btn" data-marker-color="#b8e6a0">Green</button>
+          <button type="button" class="btn" data-marker-color="#a8d5fb">Blue</button>
+          <button type="button" class="btn btn--dark" id="replay-marker">Replay Stroke</button>
+        </div>
+
+        <div style="margin-top:20px">
+          <span class="hand-note">
+            <span>slightly crooked (-0.6deg), drawn left to right</span>
+            <svg width="32" height="18" viewBox="0 0 36 20" fill="none" aria-hidden="true">
+              <path d="M2 14C12 4 24 4 33 12M27 5l6 7-8 2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+        </div>
+      </section>
+
+      <section id="tokens" class="block">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow">01 · Color &amp; Surface Tokens (ui.tsx C)</span>
+            <h2 class="sec-title">Paper, ink, 4 markers &amp; pen blue.</h2>
+          </div>
+          <span class="eyebrow">Click any swatch to copy CSS var</span>
+        </div>
+        <div class="swatch-grid" id="swatch-grid"></div>
+      </section>
+
+      <section id="primitives" class="block">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow">02 · Launch Design System Primitives</span>
+            <h2 class="sec-title">Keycap, StickyNote, WindowFrame &amp; Pointer.</h2>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card" style="display:flex;flex-direction:column;gap:18px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+              <div>
+                <span class="eyebrow">Keycap · border-bottom 3px → 1px</span>
+                <h3 style="margin:6px 0 0;font-size:20px;letter-spacing:-0.02em">Tactile 3D Shortcuts</h3>
+              </div>
+              <span class="hand-note" style="font-size:22px">click any key</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+              <button type="button" class="launch-keycap" data-keycap="⌘T">⌘T</button>
+              <button type="button" class="launch-keycap" data-keycap="⌘L">⌘L</button>
+              <button type="button" class="launch-keycap" data-keycap="⇧⌘2">⇧⌘2</button>
+              <button type="button" class="launch-keycap" data-keycap="⌃Tab">⌃Tab</button>
+              <button type="button" class="launch-keycap" data-keycap="⌘S">⌘S</button>
+              <button type="button" class="launch-keycap" data-keycap="⌘Z">⌘Z</button>
+            </div>
+            <div style="border-top:1px solid var(--launch-line);padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+              <div>
+                <span class="eyebrow">Pointer · scale(1 → 0.88)</span>
+                <p style="margin:4px 0 0;font-size:14px;color:var(--launch-muted)">Vector cursor with crisp white stroke &amp; press shrink.</p>
+              </div>
+              <button type="button" class="btn" id="pointer-test-btn" style="gap:10px">
+                <svg id="demo-pointer" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="filter:drop-shadow(0 2px 3px rgba(0,0,0,0.3));transition:transform 140ms var(--launch-ease-arrive)">
+                  <path d="M5 2.5v17.2l4.6-4.4 3 6.8 3-1.3-3-6.6h6.3z" fill="#000" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" />
+                </svg>
+                Toggle Press
+              </button>
+            </div>
+          </div>
+
+          <div class="card" style="display:flex;flex-direction:column;gap:14px;background:var(--launch-paper)">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="eyebrow">WindowFrame · 18px radius + deep soft shadow</span>
+              <span class="hand-note" style="font-size:21px">#1d1f24</span>
+            </div>
+            <div class="launch-frame" style="padding:18px;min-height:176px;display:flex;flex-direction:column;justify-content:space-between">
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <div style="display:flex;gap:6px" aria-hidden="true">
+                  <span style="width:10px;height:10px;border-radius:99px;background:#ff5f57"></span>
+                  <span style="width:10px;height:10px;border-radius:99px;background:#febc2e"></span>
+                  <span style="width:10px;height:10px;border-radius:99px;background:#28c840"></span>
+                </div>
+                <span style="font-family:var(--launch-font-mono);font-size:11px;color:#8b909b">ARRIVE: cubic-bezier(0.2, 0.8, 0.2, 1)</span>
+              </div>
+              <div>
+                <p style="margin:0;font-size:22px;font-weight:700;letter-spacing:-0.03em">Elevated showcase frame on desk paper.</p>
+                <p style="margin:6px 0 0;font-size:13.5px;color:#a5aab6">Two-layer cool navy ambient drop shadow (<code>rgba(20,24,40,0.55)</code> + <code>0.35</code>) + 1px hairline ring.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:24px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px">
+            <span class="eyebrow">StickyNote · Caveat 600 · Warm Desk Shadow</span>
+            <input id="sticky-input" type="text" value="Tabs tidy themselves after 12h!" aria-label="Edit yellow sticky note text" style="padding:7px 12px;border-radius:10px;border:1px solid var(--launch-line);background:#fff;font-family:var(--launch-font-sans);font-size:13.5px;width:min(280px,100%)" />
+          </div>
+          <div class="sticky-grid">
+            <div class="launch-sticky" id="sticky-live" style="--sticky-color:var(--launch-yellow);--tilt:-3deg">Tabs tidy themselves after 12h!</div>
+            <div class="launch-sticky" style="--sticky-color:var(--launch-pink);--tilt:2.4deg">⌘T searches open + put-away tabs</div>
+            <div class="launch-sticky" style="--sticky-color:var(--launch-green);--tilt:-1.8deg">Adblock-rust built in from page 1</div>
+            <div class="launch-sticky" style="--sticky-color:var(--launch-blue);--tilt:2.8deg">Spring: damping 14, mass 0.8</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="plates" class="block">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow">03 · Center-Cut Sunset &amp; Halftone Plates (plates.ts)</span>
+            <h2 class="sec-title">5 procedural dusk palettes.</h2>
+          </div>
+          <button type="button" class="btn btn--dark" id="halftone-toggle">Halftone Dots: ON</button>
+        </div>
+        <div class="plate-grid" id="plate-grid">
+          <div class="plate plate--sky is-halftone">
+            <span class="eyebrow" style="color:rgba(255,255,255,0.85)">sky · 6 stops</span>
+            <span style="font-family:var(--launch-font-mono);font-size:11px;color:#1c1e23;background:rgba(255,255,255,0.82);padding:3px 7px;border-radius:6px;width:fit-content">#22182e → #fff3c7</span>
+          </div>
+          <div class="plate plate--water is-halftone">
+            <span class="eyebrow" style="color:rgba(255,255,255,0.85)">water · 6 stops</span>
+            <span style="font-family:var(--launch-font-mono);font-size:11px;color:#1c1e23;background:rgba(255,255,255,0.82);padding:3px 7px;border-radius:6px;width:fit-content">#130f21 → #fff0b1</span>
+          </div>
+          <div class="plate plate--print is-halftone">
+            <span class="eyebrow" style="color:rgba(255,255,255,0.85)">print · 5 stops</span>
+            <span style="font-family:var(--launch-font-mono);font-size:11px;color:#1c1e23;background:rgba(255,255,255,0.82);padding:3px 7px;border-radius:6px;width:fit-content">#2c1215 → #fff2cc</span>
+          </div>
+          <div class="plate plate--mesh is-halftone">
+            <span class="eyebrow" style="color:rgba(255,255,255,0.85)">mesh · 5 stops</span>
+            <span style="font-family:var(--launch-font-mono);font-size:11px;color:#1c1e23;background:rgba(255,255,255,0.82);padding:3px 7px;border-radius:6px;width:fit-content">#1b1023 → #ffeebd</span>
+          </div>
+          <div class="plate plate--dots is-halftone">
+            <span class="eyebrow" style="color:rgba(255,255,255,0.85)">dots · 4 stops</span>
+            <span style="font-family:var(--launch-font-mono);font-size:11px;color:#edeef1;background:rgba(255,255,255,0.14);padding:3px 7px;border-radius:6px;width:fit-content">#100f10 → #49241b</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="code" class="block">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow">04 · Installable Library (baystyle)</span>
+            <h2 class="sec-title">Drop-in CSS, Tailwind &amp; React.</h2>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <button type="button" class="btn btn--dark" data-code-tab="css">tokens.css</button>
+            <button type="button" class="btn" data-code-tab="tailwind">tailwind.preset</button>
+            <button type="button" class="btn" data-code-tab="react">React TSX</button>
+            <button type="button" class="btn" id="copy-code">Copy Snippet</button>
+          </div>
+        </div>
+        <pre class="code-pre" tabindex="0" aria-label="Library code snippet"><code id="code-view"></code></pre>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('is-show'), 1800);
+      }
+
+      function copyText(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(label)).catch(() => fallbackCopy(text, label));
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+      function fallbackCopy(text, label) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta);
+        showToast(ok ? label : 'Copy failed');
+      }
+
+      const stroke = document.getElementById('hero-marker-stroke');
+      document.querySelectorAll('[data-marker-color]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stroke.style.setProperty('--marker-color', btn.getAttribute('data-marker-color'));
+        });
+      });
+      document.getElementById('replay-marker').addEventListener('click', () => {
+        stroke.style.transition = 'none';
+        stroke.style.setProperty('--p', '0');
+        void stroke.offsetWidth;
+        stroke.style.transition = '';
+        stroke.style.setProperty('--p', '1');
+      });
+
+      const swatches = [
+        ['Paper', '--launch-paper', '#edeef1'],
+        ['Ink', '--launch-ink', '#1c1e23'],
+        ['Muted', '--launch-muted', '#5c616d'],
+        ['Faint', '--launch-faint', '#8b909b'],
+        ['Line', '--launch-line', '#dfe1e6'],
+        ['Frame Dark', '--launch-frame', '#1d1f24'],
+        ['Marker Yellow', '--launch-yellow', '#ffd84d'],
+        ['Marker Pink', '--launch-pink', '#ffb3c8'],
+        ['Marker Green', '--launch-green', '#b8e6a0'],
+        ['Marker Blue', '--launch-blue', '#a8d5fb'],
+        ['Pen Blue', '--launch-pen', '#1f5fe0'],
+      ];
+      const grid = document.getElementById('swatch-grid');
+      swatches.forEach(([name, cssVar, hex]) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'swatch';
+        b.innerHTML =
+          '<div class="swatch__chip" style="background:' + hex + '"></div>' +
+          '<div style="font-size:14px;font-weight:600">' + name + '</div>' +
+          '<div style="font-family:var(--launch-font-mono);font-size:11px;color:var(--launch-muted);margin-top:2px">' + hex + ' · ' + cssVar + '</div>';
+        b.addEventListener('click', () => copyText('var(' + cssVar + ') /* ' + hex + ' */', 'Copied ' + cssVar));
+        grid.appendChild(b);
+      });
+
+      document.querySelectorAll('[data-keycap]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          btn.classList.add('is-pressed');
+          setTimeout(() => btn.classList.remove('is-pressed'), 180);
+          showToast('Pressed ' + btn.getAttribute('data-keycap'));
+        });
+      });
+
+      let ptrPressed = false;
+      const demoPtr = document.getElementById('demo-pointer');
+      document.getElementById('pointer-test-btn').addEventListener('click', () => {
+        ptrPressed = !ptrPressed;
+        demoPtr.style.transform = ptrPressed ? 'scale(0.84)' : 'scale(1)';
+      });
+
+      const stickyLive = document.getElementById('sticky-live');
+      document.getElementById('sticky-input').addEventListener('input', (e) => {
+        stickyLive.textContent = e.target.value.trim() || 'Tabs tidy themselves after 12h!';
+      });
+
+      let halftoneOn = true;
+      const htBtn = document.getElementById('halftone-toggle');
+      htBtn.addEventListener('click', () => {
+        halftoneOn = !halftoneOn;
+        document.querySelectorAll('.plate').forEach((p) => p.classList.toggle('is-halftone', halftoneOn));
+        htBtn.textContent = halftoneOn ? 'Halftone Dots: ON' : 'Halftone Dots: OFF';
+      });
+
+      const snippets = {
+        css: `:root {\n  --launch-paper: #edeef1;\n  --launch-ink: #1c1e23;\n  --launch-muted: #5c616d;\n  --launch-line: #dfe1e6;\n  --launch-frame: #1d1f24;\n  --launch-yellow: #ffd84d;\n  --launch-pink: #ffb3c8;\n  --launch-green: #b8e6a0;\n  --launch-blue: #a8d5fb;\n  --launch-pen: #1f5fe0;\n  --launch-ease-arrive: cubic-bezier(0.2, 0.8, 0.2, 1);\n}`,
+        tailwind: `// tailwind.config.mjs\nimport bayLaunchPreset from 'baystyle/tokens/tailwind.preset.mjs';\n\nexport default {\n  presets: [bayLaunchPreset],\n};`,
+        react: `import 'baystyle/tokens/tokens.css';\nimport 'baystyle/styles/launch-components.css';\nimport {\n  PaperCanvas, Caption, Marker, Keycap,\n  StickyNote, WindowFrame, Pointer, HandNote, HalftonePlate,\n} from 'baystyle';\n\nexport function FeatureHighlight() {\n  return (\n    <PaperCanvas>\n      <Caption>Your tabs, <Marker color="yellow">finally in order.</Marker></Caption>\n      <Keycap>⌘T</Keycap>\n      <StickyNote color="pink" tilt={-3}>Shipped in baystyle!</StickyNote>\n      <HandNote>drawn in Caveat 600</HandNote>\n    </PaperCanvas>\n  );\n}`,
+      };
+      let activeTab = 'css';
+      const codeView = document.getElementById('code-view');
+      codeView.textContent = snippets.css;
+      document.querySelectorAll('[data-code-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeTab = btn.getAttribute('data-code-tab');
+          codeView.textContent = snippets[activeTab];
+          document.querySelectorAll('[data-code-tab]').forEach((b) => b.classList.toggle('btn--dark', b === btn));
+        });
+      });
+      document.getElementById('copy-code').addEventListener('click', () => {
+        copyText(snippets[activeTab], 'Copied ' + activeTab + ' snippet');
+      });
+    })();
+  </script>
+</body>
+</html>
