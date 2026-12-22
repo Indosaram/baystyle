@@ -29,3 +29,10 @@
 - **Zero colored accent borders** on cards or active rows; encode state with tonal surface washes (`#302d2d`, alpha hairlines `rgba(255,249,239,0.12)`).
 - **Zero emoji icons**; crisp stroke SVG icons only.
 - **GPU-composited motion only** (`transform`, `opacity`) with `prefers-reduced-motion` support.
+
+## 5. Reference Site (`site/`)
+- **Job**: look up a token, plate, or component and copy it. Primary action: install.
+- **Source of truth**: `scripts/build-site.mjs` reads `tokens/`, `styles/`, and `dist/`; never hand-copy a value into `site/index.html`.
+- **Layout**: document scroll, sticky top bar, full-width bands alternating paper and ink. Only the variables table scrolls on its own.
+- **Signature**: the hero is a live canvas plate, switched with the hardware key deck and pausable.
+- **Theme**: one fixed theme; the paper and ink bands are the brand, so there is no light/dark switch.

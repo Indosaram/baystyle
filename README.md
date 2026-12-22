@@ -9,6 +9,8 @@
 [![Full-Page Template](https://img.shields.io/badge/Full--Page%20Sample-7%20Chapters-fff9ef.svg?style=flat-square&labelColor=100f10)](#full-page-center-cut-editorial-landing-sample)
 [![HyperFrames](https://img.shields.io/badge/HyperFrames-1920x1080%20MP4-302d2d.svg?style=flat-square&labelColor=100f10)](#hyperframes-intro-composition)
 
+**[Open the reference site](https://indosaram.github.io/baystyle/)**
+
 <br />
 
 <img src="./assets/hyperframes-intro-demo.gif" alt="baystyle HyperFrames Center-Cut Intro Film Demo" width="100%" />
@@ -87,6 +89,9 @@ node scripts/render-assets.mjs
 
 # 4. Typecheck, build & SSR-test the 9 React/TS primitives
 npm install && npm run typecheck && npm run build && npm test
+
+# 5. Build the reference site into _site/ (deployed to GitHub Pages on push to main)
+npm run build:site
 ```
 
 ## License
