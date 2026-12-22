@@ -5,13 +5,16 @@ import React from 'react';
 import ReactDOMServer from 'react-dom/server';
 import * as ds from '../dist/index.js';
 
-test('tokens.json matches official Bay X launch palette', () => {
+test('tokens.json matches authentic Bay center-cut launch film palette & 5 procedural plates', () => {
   const t = JSON.parse(fs.readFileSync(new URL('../tokens/tokens.json', import.meta.url), 'utf8'));
-  assert.equal(t.color.paper.$value, '#edeef1');
-  assert.equal(t.color.ink.$value, '#1c1e23');
-  assert.equal(t.color.marker.yellow.$value, '#ffd84d');
-  assert.equal(t.color.pen.$value, '#1f5fe0');
-  assert.equal(Object.keys(t.color.plates).length, 5);
+  assert.equal(t.colors.ink, '#100f10');
+  assert.equal(t.colors.paper, '#fff9ef');
+  assert.equal(t.colors.orange, '#f65225');
+  assert.equal(t.colors.typeDark, '#360f0c');
+  assert.equal(t.colors.chassis, '#151419');
+  assert.equal(t.colors.rowActive, '#302d2d');
+  assert.equal(Object.keys(t.plates).length, 5);
+  assert.ok(fs.existsSync(new URL('../tokens/plates.js', import.meta.url)), 'tokens/plates.js missing');
 });
 
 test('all 9 compiled launch components SSR-render cleanly from dist/index.js', () => {

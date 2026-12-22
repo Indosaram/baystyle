@@ -6,40 +6,50 @@
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-100f10.svg?style=flat-square)](./package.json)
 [![Palette](https://img.shields.io/badge/Palette-%23100f10%20%7C%20%23fff9ef%20%7C%20%23f65225-f65225.svg?style=flat-square&labelColor=100f10)](#design-tokens)
-[![Full-Page Template](https://img.shields.io/badge/Full--Page%20Sample-9%20Sections-fff9ef.svg?style=flat-square&labelColor=100f10)](#full-page-landing-sample)
+[![Full-Page Template](https://img.shields.io/badge/Full--Page%20Sample-7%20Chapters-fff9ef.svg?style=flat-square&labelColor=100f10)](#full-page-center-cut-editorial-landing-sample)
 [![HyperFrames](https://img.shields.io/badge/HyperFrames-1920x1080%20MP4-302d2d.svg?style=flat-square&labelColor=100f10)](#hyperframes-intro-composition)
 
 <br />
 
 <img src="./assets/hyperframes-intro-demo.gif" alt="baystyle HyperFrames Center-Cut Intro Film Demo" width="100%" />
 
-<sub><code>960×540</code> · <code>20fps</code> · per-frame 256-color palette · <a href="./assets/hyperframes-intro-demo.mp4">Download 720p H.264 MP4</a></sub>
+<sub><code>720×405</code> · <code>15fps</code> · per-frame 256-color palette (lossless GIF) · 11 center-cut shots + procedural canvas plates · <a href="./assets/hyperframes-intro-demo.mp4">Download 720p 20fps H.264 MP4</a></sub>
 
 </div>
 
 ---
 
-## Full-Page Landing Sample
+## Full-Page Center-Cut Editorial Landing Sample
 
-[`examples/landing-page/index.html`](./examples/landing-page/index.html) is a complete **9-section production landing page** built with zero external JS frameworks: sticky glass nav, architectural draft grid hero + elevated dark app workspace, kinetic `Arial Black` marquee, 4-card dark hardware Bento grid (`⌘K` mechanical keys, `#302d2d` command palette rows, coral meridian wireframe, 5 halftone dusk plates), light/dark dual iPhone preview, architecture spec table, 3-tier editions grid, full-bleed sunset CTA, and editorial dark footer.
+[`examples/landing-page/index.html`](./examples/landing-page/index.html) is a **7-chapter full-bleed art-directed landing page** built directly from the launch film's visual grammar — zero generic SaaS templates, zero external UI frameworks, and 100% original Split-Prism brand mark:
 
-<img src="./assets/landing-page-hero.png" alt="baystyle Full-Page Landing Hero Preview" width="100%" />
+1. **Architectural Draft Grid Hero + Giant Search Pill** (`#fff9ef`)
+2. **Full-Bleed `surf` Halftone Print Coastline Canvas + Floating `#21191e` Glass Dock**
+3. **Vermilion `Arial Black` Marquee (`#f65225`/`#360f0c`) + `bits` Brutalist Kinetic Tile Wall**
+4. **Dark Hardware Cut**: live `dusk` mechanical `⌘K` keyboard chassis + 49-meridian coral wireframe + `#302d2d` tonal command rows
+5. **Full-Bleed `raster` Woven Interference Mesh + `stack` Opacity-Falloff Rail**
+6. **Dual Edge-Clipped Mobile Hardware Showcase**: Light (`coast`) vs Dark (`raster`)
+7. **Live `signature` Radial Dot-Ripple Spec Sheet + Monumental End-Card Footer**
+
+<img src="./assets/landing-page-hero.png" alt="baystyle Center-Cut Editorial Hero Preview" width="100%" />
 
 <details open>
-<summary><strong>Full-Page 1440px Render (All 9 Sections)</strong></summary>
+<summary><strong>Full-Page 1440px Render (All 7 Full-Bleed Editorial Chapters)</strong></summary>
 <br />
-<img src="./assets/landing-page-full.png" alt="baystyle Full 9-Section Landing Page Sample" width="100%" />
+<img src="./assets/landing-page-full.png" alt="baystyle Full Center-Cut Editorial Landing Page" width="100%" />
 </details>
 
 ---
 
-## HyperFrames Intro Composition (`1920×1080` → MP4)
+## HyperFrames Intro Composition (`1920×1080` → MP4 & GIF)
 
-[`examples/hyperframes-intro/index.html`](./examples/hyperframes-intro/index.html) uses the exact same `tokens/tokens.css` and original geometric Split-Prism mark to drive a seekable GSAP timeline (`window.__timelines["baystyle-intro"]`) ready for `npx hyperframes render`:
+[`examples/hyperframes-intro/index.html`](./examples/hyperframes-intro/index.html) pairs `tokens/tokens.css` and `tokens/plates.js` with a deterministic seekable GSAP timeline (`window.__timelines["baystyle-intro"]`, 11 rapid center-locked shots over 6.0s):
 
-| `draft` · Warm Cream Grid (`0.0s`) | `shortcut` · Dark `⌘K` Hardware (`2.3s`) | `type` · `Arial Black` Marquee (`3.2s`) | `end` · Deep Ink Wordmark (`4.7s`) |
-| :---: | :---: | :---: | :---: |
-| ![Draft Grid](./assets/scene-1-draft.png) | ![Dark Shortcut Keys](./assets/scene-2-shortcut.png) | ![Arial Black Marquee](./assets/scene-3-type.png) | ![End Card](./assets/scene-4-end.png) |
+| `draft` · Warm Cream Grid | `surf` · Halftone Coastline | `shortcut` · `⌘K` Hardware |
+| :---: | :---: | :---: |
+| ![Draft Grid](./assets/scene-1-draft.png) | ![Halftone Surf Coastline](./assets/scene-2-surf.png) | ![Dark Shortcut Keys](./assets/scene-2-shortcut.png) |
+| **`type` · `Arial Black` Marquee** | **`bits` · Kinetic Tile Wall** | **`end` · Split-Prism Wordmark** |
+| ![Arial Black Marquee](./assets/scene-3-type.png) | ![Bits Tile Wall](./assets/scene-3-bits.png) | ![End Card](./assets/scene-4-end.png) |
 
 - **720p H.264 Sample Video**: [`assets/hyperframes-intro-demo.mp4`](./assets/hyperframes-intro-demo.mp4)
 
@@ -65,7 +75,7 @@ Full contract documented in [`DESIGN.md`](./DESIGN.md).
 ## Quick Start
 
 ```bash
-# 1. Open the full 9-section landing page sample
+# 1. Open the full 7-chapter center-cut editorial landing page sample
 open examples/landing-page/index.html
 
 # 2. Preview or render the HyperFrames 1920x1080 intro video (Node 22+ & FFmpeg)

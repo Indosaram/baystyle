@@ -6,6 +6,7 @@
   <title>baystyle — Center-Cut HyperFrames Launch Film (1920x1080)</title>
   <link rel="stylesheet" href="../../tokens/tokens.css" />
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="../../tokens/plates.js"></script>
   <style>
     * { box-sizing: border-box; }
     html, body {
@@ -15,189 +16,354 @@
     #stage {
       position: relative;
       width: 1920px; height: 1080px; overflow: hidden;
-      background: var(--bay-ink);
+      background: #100f10;
       font-family: "Helvetica Neue", Arial, sans-serif;
       letter-spacing: -0.037em;
       -webkit-font-smoothing: antialiased;
     }
-
-    /* Original Geometric Split-Prism Center Anchor Mark */
-    .center-mark {
-      position: absolute; left: 50%; top: 50%;
-      width: 198px; height: 198px; transform: translate(-50%, -50%);
-      border-radius: 34px; z-index: 40; display: grid; place-items: center;
-      background: var(--bay-ink);
-      box-shadow: 0 28px 64px rgba(16, 15, 16, 0.36);
-    }
-    .center-mark.is-orange { background: var(--bay-orange); }
-    .center-mark.is-paper { background: var(--bay-paper); }
-
-    .shot { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
-
-    /* 1. DRAFT GRID (#fff9ef) */
-    .shot-draft { background: var(--bay-paper); color: var(--bay-ink); }
-    .draft-v1, .draft-v2 { position: absolute; top: 180px; bottom: 180px; width: 2px; background: rgba(16,15,16,0.12); }
-    .draft-v1 { left: calc(50% - 113px); } .draft-v2 { left: calc(50% + 113px); }
-    .draft-h1, .draft-h2 { position: absolute; left: 360px; right: 360px; height: 2px; background: rgba(16,15,16,0.12); }
-    .draft-h1 { top: calc(50% - 113px); } .draft-h2 { top: calc(50% + 113px); }
-    .draft-box {
-      position: absolute; left: 50%; top: 50%; width: 226px; height: 226px;
-      transform: translate(-50%, -50%); border-radius: 56px; border: 2px solid rgba(16,15,16,0.16);
-    }
-    .draft-left { position: absolute; right: calc(50% + 168px); top: 50%; transform: translateY(-50%); font-size: 84px; font-weight: 700; }
-    .draft-right { position: absolute; left: calc(50% + 168px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 6px; font-size: 38px; font-weight: 500; }
-
-    /* 2. SEARCH BAR (#fff9ef) */
-    .shot-search { background: var(--bay-paper); }
-    .search-pill {
-      position: absolute; left: calc(50% - 132px); top: 50%; transform: translateY(-50%);
-      width: 980px; height: 214px; border-radius: 108px;
-      background: #fff; border: 2px solid rgba(16,15,16,0.16);
-      box-shadow: 0 18px 40px rgba(16,15,16,0.1);
-      display: flex; align-items: center; justify-content: space-between; padding: 0 30px 0 248px;
-    }
-    .search-pill span { font-size: 52px; color: rgba(16,15,16,0.54); }
-    .search-go { width: 152px; height: 152px; border-radius: 999px; background: var(--bay-orange); display: grid; place-items: center; }
-
-    /* 3. WIREFRAME GLOBE (#100f10) */
-    .shot-globe { background: var(--bay-ink); }
-    .shot-globe svg { width: 100%; height: 100%; }
-
-    /* 4. DARK MECHANICAL ⌘K SHORTCUT ON SUNSET */
-    .shot-shortcut { background: var(--bay-plate-sky); }
-    .kb-chassis {
-      position: absolute; left: calc(50% - 568px); top: 50%; transform: translateY(-50%);
-      width: 690px; height: 252px; border-radius: 52px;
-      background: var(--bay-chassis); border: 2px solid rgba(255,255,255,0.2);
-      box-shadow: 0 28px 56px rgba(16,15,16,0.45);
-      display: flex; align-items: center; gap: 28px; padding-left: 28px; z-index: 5;
-    }
-    .kb-well { width: 196px; height: 196px; border-radius: 29px; background: var(--bay-key-well); position: relative; }
-    .kb-cap {
-      position: absolute; left: 2px; top: -6px; width: 192px; height: 184px; border-radius: 28px;
-      background: var(--bay-key-top); border: 2px solid rgba(255,255,255,0.22);
-      display: grid; place-items: center; color: #fff; font-size: 100px; font-weight: 500;
-    }
-
-    /* 5. ARIAL BLACK MARQUEE (#f65225) */
-    .shot-type { background: var(--bay-orange); overflow: hidden; }
-    .marquee-line {
-      position: absolute; left: -360px; white-space: nowrap;
-      font-family: "Arial Black", "Helvetica Neue", Impact, sans-serif;
-      font-weight: 900; font-size: 270px; letter-spacing: -0.043em;
-      color: var(--bay-type-dark); line-height: 1;
-    }
-    .marquee-top { top: -22px; } .marquee-bot { bottom: -22px; }
-
-    /* 6. COMMAND TABS (#100f10) */
-    .shot-tabs { background: var(--bay-ink); }
-    .tab-list { position: absolute; left: calc(50% - 102px); top: 50%; transform: translateY(-50%); width: 880px; display: flex; flex-direction: column; gap: 22px; }
-    .tab-row { height: 164px; border-radius: 36px; padding: 0 40px 0 228px; display: flex; flex-direction: column; justify-content: center; }
-    .tab-row.is-active { background: var(--bay-row-active); }
-    .tab-row strong { font-size: 54px; font-weight: 500; color: var(--bay-paper); line-height: 1.1; }
-    .tab-row span { font-size: 38px; color: var(--bay-muted); }
-
-    /* 7. END CARD (#100f10) */
-    .shot-end { background: var(--bay-ink); }
-    .end-wordmark {
-      position: absolute; left: 50%; top: calc(50% + 148px); transform: translate(-50%, 0);
-      font-size: 104px; font-weight: 700; color: var(--bay-paper); opacity: 0;
+    canvas#film {
+      position: absolute; inset: 0; width: 1920px; height: 1080px; display: block;
     }
   </style>
 </head>
 <body>
-  <div id="stage" data-composition-id="baystyle-intro" data-width="1920" data-height="1080" data-duration="5.5">
-    <!-- Persistent Original Geometric Split-Prism Anchor -->
-    <div class="center-mark" id="center-mark">
-      <svg width="108" height="108" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <path d="M6 31L17 9H24.5L13.5 31H6Z" fill="#fff9ef"/>
-        <path d="M20.5 31L27.5 17H34L27 31H20.5Z" fill="#f65225"/>
-      </svg>
-    </div>
-
-    <section class="shot shot-draft" id="s-draft" data-start="0" data-duration="0.8">
-      <div class="draft-v1"></div><div class="draft-v2"></div>
-      <div class="draft-h1"></div><div class="draft-h2"></div>
-      <div class="draft-box"></div>
-      <div class="draft-left">baystyle</div>
-      <div class="draft-right">
-        <span>Tokens</span>
-        <span style="opacity:0.65">Landing</span>
-        <span style="opacity:0.35">HyperFrames</span>
-      </div>
-    </section>
-
-    <section class="shot shot-search" id="s-search" data-start="0.8" data-duration="0.75">
-      <div class="search-pill">
-        <span>Search tokens or scenes</span>
-        <div class="search-go">
-          <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
-            <path d="M14 32H50M50 32L34 16M50 32L34 48" stroke="#fff9ef" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
-      </div>
-    </section>
-
-    <section class="shot shot-globe" id="s-globe" data-start="1.55" data-duration="0.75">
-      <svg viewBox="0 0 1920 1080" fill="none" id="globe-svg"></svg>
-    </section>
-
-    <section class="shot shot-shortcut" id="s-shortcut" data-start="2.3" data-duration="0.9">
-      <div class="kb-chassis">
-        <div class="kb-well"><div class="kb-cap" id="cap-cmd">⌘</div></div>
-        <div class="kb-well"><div class="kb-cap" id="cap-k">K</div></div>
-      </div>
-    </section>
-
-    <section class="shot shot-type" id="s-type" data-start="3.2" data-duration="0.8">
-      <div class="marquee-line marquee-top" id="mq-top">BAYSTYLE &nbsp; WEB + FILM &nbsp; BAYSTYLE</div>
-      <div class="marquee-line marquee-bot" id="mq-bot">BAYSTYLE &nbsp; WEB + FILM &nbsp; BAYSTYLE</div>
-    </section>
-
-    <section class="shot shot-tabs" id="s-tabs" data-start="4.0" data-duration="0.7">
-      <div class="tab-list">
-        <div class="tab-row"><strong>tokens.css</strong><span>Design System</span></div>
-        <div class="tab-row is-active"><strong>baystyle</strong><span>Landing + HyperFrames</span></div>
-        <div class="tab-row"><strong>dist/index.js</strong><span>9 React Primitives</span></div>
-      </div>
-    </section>
-
-    <section class="shot shot-end" id="s-end" data-start="4.7" data-duration="0.8">
-      <div class="end-wordmark" id="end-wordmark">baystyle</div>
-    </section>
+  <div id="stage" data-composition-id="baystyle-intro" data-width="1920" data-height="1080" data-duration="6.0">
+    <canvas id="film" width="1920" height="1080"></canvas>
   </div>
 
   <script>
     (function () {
-      const svg = document.getElementById("globe-svg");
-      let paths = "";
-      for (let j = -16; j <= 16; j++) {
-        const y0 = 540 + j * 20;
-        const cy = 540 + j * 58;
-        paths += `<path d="M -200 ${y0} Q 960 ${cy} 2120 ${y0}" stroke="rgba(255,149,103,0.48)" stroke-width="2.4" fill="none"/>`;
+      const canvas = document.getElementById("film");
+      const c = canvas.getContext("2d");
+      const { drawPlate, drawDusk, randomStream, clamp } = window.BaystylePlates;
+      const { sin, cos, abs, exp, PI } = Math;
+
+      const INK = "#100f10";
+      const PAPER = "#fff9ef";
+      const ORANGE = "#f65225";
+      const WHITE = "#ffffff";
+
+      // Offscreen plate canvas (960x540 internal resolution for fast, authentic procedural rendering)
+      const plateBuf = document.createElement("canvas");
+      plateBuf.width = 960;
+      plateBuf.height = 540;
+
+      // 11 rapid-cut center-locked shots totaling 6.00 seconds
+      const SHOTS = [
+        { start: 0.00, end: 0.60, name: "draft" },
+        { start: 0.60, end: 1.15, name: "search" },
+        { start: 1.15, end: 1.75, name: "dock" },
+        { start: 1.75, end: 2.35, name: "surf" },
+        { start: 2.35, end: 3.05, name: "shortcut" },
+        { start: 3.05, end: 3.60, name: "globe" },
+        { start: 3.60, end: 4.15, name: "type" },
+        { start: 4.15, end: 4.70, name: "bits" },
+        { start: 4.70, end: 5.15, name: "raster" },
+        { start: 5.15, end: 5.55, name: "tabs" },
+        { start: 5.55, end: 6.00, name: "end" },
+      ];
+
+      function rectPath(x, y, w, h, r) {
+        c.beginPath();
+        c.roundRect(x - w / 2, y - h / 2, w, h, r);
       }
-      svg.innerHTML = paths;
 
+      function box(x, y, w, h, r, col, alpha = 1, stroke = 0, blur = 0) {
+        c.save();
+        rectPath(x, y, w, h, r);
+        c.globalAlpha = alpha;
+        if (blur) c.filter = `blur(${blur}px)`;
+        if (stroke) {
+          c.strokeStyle = col;
+          c.lineWidth = stroke;
+          c.stroke();
+        } else {
+          c.fillStyle = col;
+          c.fill();
+        }
+        c.restore();
+      }
+
+      function dot(x, y, r, col, a = 1) {
+        box(x, y, r * 2, r * 2, r, col, a);
+      }
+
+      function line(x1, y1, x2, y2, w, col, a = 1) {
+        c.save();
+        c.beginPath();
+        c.moveTo(x1, y1);
+        c.lineTo(x2, y2);
+        c.lineWidth = w;
+        c.strokeStyle = col;
+        c.globalAlpha = a;
+        c.stroke();
+        c.restore();
+      }
+
+      function label(s, x, y, size, col, weight = 500, align = "center", alpha = 1, font = "Helvetica Neue", spacing = -0.037) {
+        c.save();
+        c.font = `${weight} ${size}px "${font}", Arial, sans-serif`;
+        c.letterSpacing = `${spacing * size}px`;
+        c.textAlign = align;
+        c.fillStyle = col;
+        c.globalAlpha = clamp(alpha);
+        const m = c.measureText(s);
+        c.fillText(s, x, y + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
+        c.restore();
+      }
+
+      // Original Geometric Split-Prism Anchor Mark (zero Bay wave/sun)
+      function drawSplitPrism(cx, cy, size, variant) {
+        c.save();
+        c.translate(cx, cy);
+        const tileBg = variant === "orange" ? ORANGE : variant === "paper" ? PAPER : INK;
+        const leftFill = variant === "paper" ? INK : PAPER;
+        const rightFill = variant === "orange" ? INK : ORANGE;
+
+        // Soft grounding shadow
+        box(0, 12, size, size, size * 0.19, INK, 0.34, 0, 22);
+        box(0, 0, size, size, size * 0.19, tileBg, 1);
+        box(0, 0, size, size, size * 0.19, variant === "paper" ? INK : WHITE, 0.18, 2);
+
+        // Scale 40x40 geometric Split-Prism monogram inside tile
+        const s = (size * 0.56) / 40;
+        c.save();
+        c.scale(s, s);
+        c.translate(-20, -20);
+        // Left prism blade
+        c.fillStyle = leftFill;
+        c.beginPath();
+        c.moveTo(6, 31); c.lineTo(17, 9); c.lineTo(24.5, 9); c.lineTo(13.5, 31); c.closePath();
+        c.fill();
+        // Right prism blade
+        c.fillStyle = rightFill;
+        c.beginPath();
+        c.moveTo(20.5, 31); c.lineTo(27.5, 17); c.lineTo(34, 17); c.lineTo(27, 31); c.closePath();
+        c.fill();
+        c.restore();
+        c.restore();
+      }
+
+      // Abstract geometric dock icons (original, non-trademarked)
+      function drawDockGlyph(id, x, y, size) {
+        const bg = ["#2a282c", "#1d1c22", "#35221d", "#242830", "#2f2724", "#22242a", "#302320", "#262529"][id % 8];
+        const accent = [PAPER, ORANGE, "#ff9567", PAPER, "#ffce83", PAPER, ORANGE, PAPER][id % 8];
+        box(x, y, size, size, size * 0.24, bg, 1);
+        box(x, y, size, size, size * 0.24, WHITE, 0.16, 2);
+        c.save();
+        c.translate(x, y);
+        c.strokeStyle = accent;
+        c.fillStyle = accent;
+        c.lineWidth = size * 0.065;
+        if (id % 4 === 0) {
+          c.beginPath(); c.arc(0, 0, size * 0.22, 0, PI * 2); c.stroke();
+        } else if (id % 4 === 1) {
+          c.fillRect(-size * 0.2, -size * 0.2, size * 0.4, size * 0.4);
+        } else if (id % 4 === 2) {
+          c.beginPath(); c.moveTo(-size * 0.22, size * 0.18); c.lineTo(0, -size * 0.22); c.lineTo(size * 0.22, size * 0.18); c.closePath(); c.stroke();
+        } else {
+          c.beginPath(); c.moveTo(-size * 0.2, -size * 0.12); c.lineTo(size * 0.2, -size * 0.12); c.moveTo(-size * 0.2, size * 0.12); c.lineTo(size * 0.12, size * 0.12); c.stroke();
+        }
+        c.restore();
+      }
+
+      function renderFrame(t) {
+        const clampedT = Math.max(0, Math.min(5.999, t));
+        const shot = SHOTS.find((s) => clampedT >= s.start && clampedT < s.end) || SHOTS[SHOTS.length - 1];
+        const p = clamp((clampedT - shot.start) / (shot.end - shot.start));
+
+        c.setTransform(1, 0, 0, 1, 0, 0);
+        c.clearRect(0, 0, 1920, 1080);
+        c.lineCap = "round";
+
+        let markVariant = "ink";
+
+        // Background plate
+        if (shot.name === "draft" || shot.name === "search") {
+          c.fillStyle = PAPER;
+          c.fillRect(0, 0, 1920, 1080);
+        } else if (shot.name === "dock" || shot.name === "shortcut") {
+          drawDusk(c, 1920, 1080, p * 0.29);
+        } else if (shot.name === "surf") {
+          drawPlate(plateBuf, "surf", 0.14 + p * 0.36);
+          const zoom = 1920 + 52 * p;
+          const zh = (zoom * 9) / 16;
+          c.drawImage(plateBuf, (1920 - zoom) / 2, (1080 - zh) / 2, zoom, zh);
+          markVariant = "ink";
+        } else if (shot.name === "raster") {
+          drawPlate(plateBuf, "raster", 0.08 + p * 0.3);
+          c.drawImage(plateBuf, 0, 0, 1920, 1080);
+          markVariant = "ink";
+        } else if (shot.name === "type") {
+          c.fillStyle = ORANGE;
+          c.fillRect(0, 0, 1920, 1080);
+          markVariant = "ink";
+        } else {
+          c.fillStyle = INK;
+          c.fillRect(0, 0, 1920, 1080);
+        }
+
+        // Switch to center-origin (960, 540)
+        c.setTransform(1, 0, 0, 1, 960, 540);
+
+        switch (shot.name) {
+          case "draft": {
+            for (const s of [-1, 1]) {
+              line(s * 113, -340, s * 113, 340, 2, INK, 0.14);
+              line(-560, s * 113, 560, s * 113, 2, INK, 0.14);
+            }
+            box(0, 0, 226, 226, 54, INK, 0.18, 2);
+            label("baystyle", -170, 0, 82, INK, 700, "right");
+            ["Tokens", "Landing", "HyperFrames"].forEach((txt, j) =>
+              label(txt, 170, j * 50 - 50, 38, INK, 500, "left", 1 - 0.32 * j)
+            );
+            markVariant = "ink";
+            break;
+          }
+          case "search": {
+            box(364, 7, 999, 216, 109, INK, 0.12, 0, 18);
+            box(364, 0, 999, 216, 109, WHITE);
+            box(364, 0, 999, 216, 109, INK, 0.17, 2);
+            label("Search tokens or scenes", 122, 0, 52, INK, 400, "left", 0.56);
+            dot(751, 0, 78, ORANGE);
+            line(720, 0, 782, 0, 6, PAPER);
+            for (const j of [-1, 1]) line(782, 0, 756, j * 26, 6, PAPER);
+            markVariant = "ink";
+            break;
+          }
+          case "dock": {
+            box(0, 18, 1648, 278, 66, INK, 0.38, 0, 32);
+            box(0, 0, 1650, 274, 66, "#21191e", 0.84);
+            box(0, 0, 1650, 274, 66, PAPER, 0.34, 2);
+            [0, 1, 2, 3, 4, 5, 6, 7].forEach((id, i) => {
+              const j = i < 4 ? i - 4 : i - 3;
+              const z = exp(-abs(j) * 0.72) * (1 - p) ** 3;
+              drawDockGlyph(id, j * 176 + Math.sign(j) * (48 - 10 * z), 1 + z * 30, 174 + z * 10);
+            });
+            box(0, -9, 232, 238, 48, WHITE, 0.14);
+            dot(0, 119, 5, WHITE);
+            markVariant = "ink";
+            break;
+          }
+          case "surf": {
+            markVariant = "ink";
+            break;
+          }
+          case "shortcut": {
+            box(-225, 13, 694, 252, 52, INK, 0.35, 0, 22);
+            box(-225, 0, 694, 252, 52, "#151419");
+            box(-225, -1, 691, 249, 51, WHITE, 0.22, 2);
+            ["⌘", "K"].forEach((s, j) => {
+              const x = j ? -227 : -448;
+              const down = sin(PI * clamp((p - j * 0.26) * 1.55)) ** 2;
+              box(x, 3, 197, 196, 29, "#080809");
+              box(x, -8 + down * 10, 193, 184, 28, down < 0.45 ? "#37363b" : "#232227");
+              box(x, -8 + down * 10, 192, 183, 28, WHITE, 0.22, 2);
+              label(s, x, -9 + down * 10, j ? 97 : 128, WHITE, 500, "center", 1, j ? "Helvetica Neue" : "Apple Symbols");
+            });
+            markVariant = "orange";
+            break;
+          }
+          case "globe": {
+            c.strokeStyle = "rgba(255,149,103,0.52)";
+            c.lineWidth = 2.4;
+            for (let j = -24; j <= 24; j++) {
+              c.beginPath();
+              c.moveTo(-1200, j * 14);
+              c.quadraticCurveTo(0, j * (44 + p * 8), 1200, j * 14);
+              c.stroke();
+            }
+            markVariant = "ink";
+            break;
+          }
+          case "type": {
+            for (const j of [-1, 1]) {
+              label("BAYSTYLE   WEB + FILM   ".repeat(3), j * (140 - 340 * p), j * 458, 268, "#360f0c", 900, "center", 1, "Arial Black", -0.043);
+            }
+            markVariant = "ink";
+            break;
+          }
+          case "bits": {
+            const rng = randomStream(210);
+            const words = ["BAYSTYLE.UI  ", "PLATES  TOKENS", "CENTER  CUT  ", "HYPERFRAMES  ", "BAYSTYLE.UI  "];
+            words.forEach((text, j) => {
+              let x = -1070;
+              for (const ch of text + "   ") {
+                const w = 84 + 142 * rng();
+                const d = clamp((p + 0.22 - 0.92 * rng()) * 3);
+                const y = (j - 2) * 220;
+                const xx = x + w / 2 + (-1) ** j * p * 185;
+                const col = j === 2 || rng() < 0.18 ? ORANGE : PAPER;
+                if (d < 1 && (j !== 2 || abs(xx) > w / 2 + 115)) {
+                  box(xx, y, w - 4, 214, 0, col, (1 - d) ** 0.8);
+                  if (ch !== " ") label(ch, xx, y, Math.min(w * 1.05, 184), INK, 700);
+                }
+                x += w;
+              }
+            });
+            markVariant = "ink";
+            break;
+          }
+          case "raster": {
+            const items = ["Tokens", "Plates", "Primitives", "Landing", "", "HyperFrames", "Shortcuts", "Motion", "Spec"];
+            items.forEach((s, i) => {
+              if (s) {
+                label(s, 148, (i - 4) * 124 + (1 - p) ** 3 * 28, 74, PAPER, 600, "left", Math.max(0.16, 1.22 - abs(i - 4) * 0.25));
+              }
+            });
+            markVariant = "ink";
+            break;
+          }
+          case "tabs": {
+            const tabs = [
+              ["tokens.css", "Design System"],
+              ["plates.js", "5 Procedural Shaders"],
+              ["baystyle", "Landing + HyperFrames"],
+              ["index.html", "Editorial Launch Page"],
+              ["dist/index.js", "9 React Primitives"],
+            ];
+            tabs.forEach(([title, desc], j) => {
+              const y = (j - 2) * 204;
+              if (j === 2) box(335, 0, 881, 184, 38, "#302d2d");
+              else drawDockGlyph(j + 1, 0, y, 152);
+              label(title, 138, y - 28, 54, PAPER, 500, "left");
+              label(desc, 138, y + 36, 38, "#aaa5a3", 400, "left");
+            });
+            markVariant = "orange";
+            break;
+          }
+          case "end": {
+            const q = clamp(p * 2.2);
+            const ease = 1 - (1 - q) ** 3;
+            label("baystyle", 0, 156 + 18 * (1 - ease), 104, PAPER, 700, "center", ease);
+            markVariant = "ink";
+            break;
+          }
+        }
+
+        // Persistent Center-Locked Original Split-Prism Anchor Mark (NEVER moves)
+        drawSplitPrism(0, 0, 198, markVariant);
+      }
+
+      // Seekable GSAP timeline adapter for HyperFrames
+      const state = { t: 0 };
       const tl = gsap.timeline({ paused: true });
-      const show = (id, t) => tl.set(".shot", { opacity: 0 }, t).set(id, { opacity: 1 }, t);
+      tl.to(state, {
+        t: 6.0,
+        duration: 6.0,
+        ease: "none",
+        onUpdate: () => renderFrame(state.t),
+      });
 
-      show("#s-draft", 0);
-      show("#s-search", 0.8);
-      show("#s-globe", 1.55);
-      tl.fromTo("#globe-svg", { scale: 0.96 }, { scale: 1.05, duration: 0.75, ease: "none" }, 1.55);
-      show("#s-shortcut", 2.3);
-      tl.to("#cap-cmd", { y: 10, backgroundColor: "#232227", duration: 0.12, yoyo: true, repeat: 1 }, 2.48);
-      tl.to("#cap-k", { y: 10, backgroundColor: "#232227", duration: 0.12, yoyo: true, repeat: 1 }, 2.7);
-      show("#s-type", 3.2);
-      tl.fromTo("#mq-top", { x: 80 }, { x: -200, duration: 0.8, ease: "none" }, 3.2);
-      tl.fromTo("#mq-bot", { x: -200 }, { x: 80, duration: 0.8, ease: "none" }, 3.2);
-      show("#s-tabs", 4.0);
-      show("#s-end", 4.7);
-      tl.to("#end-wordmark", { opacity: 1, y: -12, duration: 0.4, ease: "power3.out" }, 4.82);
-
+      // Also expose direct deterministic render for headless capture
+      window.__renderBaystyleFrame = renderFrame;
       window.__timelines = window.__timelines || {};
       window.__timelines["baystyle-intro"] = tl;
-      if (!window.__HYPERFRAMES__) tl.play(0);
+
+      renderFrame(0);
+      if (!window.__HYPERFRAMES__) {
+        tl.repeat(-1).play(0);
+      }
     })();
   </script>
 </body>
