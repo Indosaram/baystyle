@@ -11,7 +11,9 @@
 
 <br />
 
-<img src="./assets/landing-page-hero.png" alt="baystyle Full-Page Landing Hero Preview" width="100%" />
+<img src="./assets/hyperframes-intro-demo.gif" alt="baystyle HyperFrames Center-Cut Intro Film Demo" width="100%" />
+
+<sub><code>960×540</code> · <code>20fps</code> · per-frame 256-color palette · <a href="./assets/hyperframes-intro-demo.mp4">Download 720p H.264 MP4</a></sub>
 
 </div>
 
@@ -20,6 +22,8 @@
 ## Full-Page Landing Sample
 
 [`examples/landing-page/index.html`](./examples/landing-page/index.html) is a complete **9-section production landing page** built with zero external JS frameworks: sticky glass nav, architectural draft grid hero + elevated dark app workspace, kinetic `Arial Black` marquee, 4-card dark hardware Bento grid (`⌘K` mechanical keys, `#302d2d` command palette rows, coral meridian wireframe, 5 halftone dusk plates), light/dark dual iPhone preview, architecture spec table, 3-tier editions grid, full-bleed sunset CTA, and editorial dark footer.
+
+<img src="./assets/landing-page-hero.png" alt="baystyle Full-Page Landing Hero Preview" width="100%" />
 
 <details open>
 <summary><strong>Full-Page 1440px Render (All 9 Sections)</strong></summary>

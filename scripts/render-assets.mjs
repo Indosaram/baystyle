@@ -130,6 +130,16 @@ try {
     path.join(ASSETS, "hyperframes-intro-demo.mp4"),
   ], { stdio: "ignore" });
 
+  // Per-frame 256-color palette (no cross-scene dithering slop) + gifsicle -O3 optimization
+  const rawGif = "/tmp/baystyle-raw.gif";
+  execFileSync("/opt/homebrew/bin/ffmpeg", [
+    "-y", "-i", path.join(ASSETS, "hyperframes-intro-demo.mp4"),
+    "-filter_complex", "fps=20,scale=960:540:flags=lanczos,split[s0][s1];[s0]palettegen=stats_mode=single:max_colors=256:reserve_transparent=0[p];[s1][p]paletteuse=new=1:dither=none:diff_mode=rectangle",
+    "-loop", "0", rawGif,
+  ], { stdio: "ignore" });
+  execFileSync("/opt/homebrew/bin/gifsicle", ["-O3", "--lossy=30", rawGif, "-o", path.join(ASSETS, "hyperframes-intro-demo.gif")], { stdio: "ignore" });
+  fs.rmSync(rawGif, { force: true });
+
   console.log("ALL CRISP ASSETS RENDERED");
 } finally {
   chrome.kill("SIGTERM");
