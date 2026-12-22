@@ -1,13 +1,13 @@
-/* Bay Browser X Launch Design System Components */
+/* baystyle Launch Design System Components */
 .bay-launch-root, .bay-launch-root *, .bay-launch-root *::before, .bay-launch-root *::after {
   box-sizing: border-box;
 }
 
 .launch-paper {
   position: relative;
-  background: var(--launch-paper);
-  color: var(--launch-ink);
-  font-family: var(--launch-font-sans);
+  background: var(--bay-paper);
+  color: var(--bay-ink);
+  font-family: var(--bay-font-sans);
   overflow: hidden;
   isolation: isolate;
 }
@@ -25,7 +25,7 @@
   inset: 0;
   pointer-events: none;
   z-index: -1;
-  background: radial-gradient(ellipse 90% 60% at 50% 110%, rgba(28, 30, 35, 0.07), rgba(28, 30, 35, 0) 70%);
+  background: radial-gradient(ellipse 90% 60% at 50% 110%, rgba(16, 15, 16, 0.07), rgba(16, 15, 16, 0) 70%);
 }
 
 .launch-marker {
@@ -46,7 +46,7 @@
   background: var(--marker-color, var(--launch-yellow));
   transform: rotate(-0.6deg) scaleX(var(--marker-progress, 1));
   transform-origin: left center;
-  transition: transform 520ms var(--launch-ease-arrive);
+  transition: transform 520ms var(--bay-ease-snap);
 }
 
 .launch-keycap {
@@ -56,17 +56,21 @@
   height: 1.5em;
   padding: 0 0.36em;
   border-radius: 0.32em;
-  background: #ffffff;
-  border: 1px solid var(--launch-line);
+  background: var(--bay-white);
+  border: 1px solid var(--bay-line);
   border-bottom-width: 3px;
-  box-shadow: var(--launch-shadow-keycap);
-  font-family: var(--launch-font-sans);
+  box-shadow: var(--bay-shadow-keycap);
+  font-family: var(--bay-font-sans);
   font-size: 0.68em;
   font-weight: 600;
-  color: var(--launch-ink);
+  color: var(--bay-ink);
   vertical-align: 0.14em;
-  transition: transform 140ms var(--launch-ease-arrive), border-bottom-width 140ms var(--launch-ease-arrive);
+  transition: transform 140ms var(--bay-ease-snap), border-bottom-width 140ms var(--bay-ease-snap);
   cursor: pointer;
+}
+.launch-keycap:focus-visible {
+  outline: 2px solid var(--bay-focus-ring);
+  outline-offset: 2px;
 }
 .launch-keycap:active,
 .launch-keycap[data-pressed="true"] {
@@ -76,36 +80,36 @@
 
 .launch-sticky {
   background: var(--sticky-color, var(--launch-yellow));
-  font-family: var(--launch-font-hand);
+  font-family: var(--bay-font-hand);
   font-weight: 600;
-  color: var(--launch-ink);
+  color: var(--bay-ink);
   padding: 20px 24px 24px;
-  box-shadow: var(--launch-shadow-sticky);
+  box-shadow: var(--bay-shadow-sticky);
   transform: rotate(var(--sticky-tilt, -3deg));
   line-height: 1.12;
-  transition: transform 240ms var(--launch-ease-arrive);
+  transition: transform 240ms var(--bay-ease-snap);
 }
 .launch-sticky:hover { transform: rotate(0deg) translateY(-2px); }
 
 .launch-caption {
-  font-family: var(--launch-font-sans);
+  font-family: var(--bay-font-sans);
   font-size: clamp(2rem, 4.4vw, 3.6rem);
   font-weight: 700;
-  letter-spacing: -0.035em;
+  letter-spacing: var(--bay-tracking-ui);
   line-height: 1.05;
-  color: var(--launch-ink);
+  color: var(--bay-ink);
   margin: 0;
 }
 
 .launch-frame {
   border-radius: 18px;
   overflow: hidden;
-  background: var(--launch-frame);
-  box-shadow: var(--launch-shadow-frame);
+  background: var(--bay-chassis);
+  box-shadow: var(--bay-shadow-frame);
 }
 
 .launch-hand {
-  font-family: var(--launch-font-hand);
+  font-family: var(--bay-font-hand);
   font-weight: 600;
   color: var(--launch-pen);
   line-height: 1.1;
@@ -116,11 +120,11 @@
   border-radius: 18px;
   overflow: hidden;
 }
-.launch-plate--sky { background: var(--launch-plate-sky); }
-.launch-plate--water { background: var(--launch-plate-water); }
-.launch-plate--print { background: var(--launch-plate-print); }
-.launch-plate--mesh { background: var(--launch-plate-mesh); }
-.launch-plate--dots { background: var(--launch-plate-dots); }
+.launch-plate--sky { background: var(--bay-plate-sky); }
+.launch-plate--water { background: var(--bay-plate-water); }
+.launch-plate--print { background: var(--bay-plate-print); }
+.launch-plate--mesh { background: var(--bay-plate-mesh); }
+.launch-plate--dots { background: var(--bay-plate-dots); }
 .launch-plate--halftone::after {
   content: "";
   position: absolute;
@@ -128,4 +132,12 @@
   pointer-events: none;
   background-image: radial-gradient(rgba(16, 15, 16, 0.24) 1.2px, transparent 1.2px);
   background-size: 6px 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .launch-marker__stroke,
+  .launch-keycap,
+  .launch-sticky {
+    transition-duration: 0.01ms !important;
+  }
 }

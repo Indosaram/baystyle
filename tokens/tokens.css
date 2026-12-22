@@ -8,6 +8,9 @@
   --bay-ink: #100f10;
   --bay-paper: #fff9ef;
   --bay-orange: #f65225;
+  --bay-orange-contrast: #d13d14;
+  --bay-orange-contrast-hover: #b8330f;
+  --bay-focus-ring: #f65225;
   --bay-white: #ffffff;
   --bay-muted: #aaa5a3;
   --bay-type-dark: #360f0c;
@@ -23,6 +26,7 @@
   --bay-phone-light: #fffcf6;
   --bay-globe-line: rgba(255, 149, 103, 0.5);
   --bay-grid-line: rgba(16, 15, 16, 0.12);
+  --bay-line: rgba(16, 15, 16, 0.14);
 
   /* Avatar Ring Pastels */
   --bay-avatar-1: #ff9766;
@@ -37,9 +41,15 @@
   --bay-font-display: "Arial Black", "Helvetica Neue", Impact, sans-serif;
   --bay-font-symbol: "Apple Symbols", "Helvetica Neue", sans-serif;
   --bay-font-mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --bay-font-hand: "Caveat", "Bradley Hand", cursive;
 
   --bay-tracking-ui: -0.037em;
   --bay-tracking-display: -0.043em;
+
+  /* Elevation & Shadows */
+  --bay-shadow-frame: 0 50px 90px -40px rgba(16, 15, 16, 0.55), 0 18px 36px -24px rgba(16, 15, 16, 0.35), 0 0 0 1px rgba(16, 15, 16, 0.08);
+  --bay-shadow-sticky: 0 18px 30px -14px rgba(40, 30, 0, 0.4), 0 2px 4px rgba(16, 15, 16, 0.06);
+  --bay-shadow-keycap: 0 6px 14px -8px rgba(16, 15, 16, 0.35);
 
   /* Center-Cut Sunset & Halftone Plates (plates.ts) */
   --bay-plate-sky: linear-gradient(180deg, #22182e 0%, #66314c 22%, #d45344 48%, #ff884b 70%, #ffce83 88%, #fff3c7 100%);
@@ -57,10 +67,23 @@
   --launch-paper: var(--bay-paper);
   --launch-ink: var(--bay-ink);
   --launch-muted: var(--bay-muted);
+  --launch-line: var(--bay-line);
   --launch-frame: var(--bay-chassis);
   --launch-yellow: #ffd84d;
   --launch-pink: #ffb3c8;
   --launch-green: #b8e6a0;
   --launch-blue: #a8d5fb;
   --launch-pen: #1f5fe0;
+  --launch-font-sans: var(--bay-font-sans);
+  --launch-font-mono: var(--bay-font-mono);
+  --launch-font-hand: var(--bay-font-hand);
+  --launch-ease-arrive: var(--bay-ease-snap);
+  --launch-shadow-frame: var(--bay-shadow-frame);
+  --launch-shadow-sticky: var(--bay-shadow-sticky);
+  --launch-shadow-keycap: var(--bay-shadow-keycap);
+  --launch-plate-sky: var(--bay-plate-sky);
+  --launch-plate-water: var(--bay-plate-water);
+  --launch-plate-print: var(--bay-plate-print);
+  --launch-plate-mesh: var(--bay-plate-mesh);
+  --launch-plate-dots: var(--bay-plate-dots);
 }

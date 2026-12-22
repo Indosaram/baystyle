@@ -198,6 +198,17 @@
     ctx.fillRect(0, 0, w, h);
   }
 
+  function renderPlateBuffer(kind, w, h, t = 0.12) {
+    const buffer = new ArrayBuffer(w * h * 4);
+    const pixels = new Uint32Array(buffer);
+    if (kind === "coast" || kind === "surf") {
+      renderCoast(pixels, w, h, t, kind === "surf");
+    } else {
+      renderTexture(pixels, w, h, t, kind === "signature");
+    }
+    return buffer;
+  }
+
   function drawPlate(canvas, kind, t = 0.12) {
     const w = canvas.width;
     const h = canvas.height;
@@ -207,15 +218,9 @@
       drawDusk(ctx, w, h, t);
       return;
     }
-    const img = ctx.createImageData(w, h);
-    const pixels = new Uint32Array(img.data.buffer);
-    if (kind === "coast" || kind === "surf") {
-      renderCoast(pixels, w, h, t, kind === "surf");
-    } else {
-      renderTexture(pixels, w, h, t, kind === "signature");
-    }
-    ctx.putImageData(img, 0, 0);
+    const buffer = renderPlateBuffer(kind, w, h, t);
+    ctx.putImageData(new ImageData(new Uint8ClampedArray(buffer), w, h), 0, 0);
   }
 
-  root.BaystylePlates = { drawPlate, drawDusk, randomStream, clamp };
+  root.BaystylePlates = { drawPlate, drawDusk, renderPlateBuffer, randomStream, clamp };
 })(typeof window !== "undefined" ? window : globalThis);

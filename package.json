@@ -1,6 +1,6 @@
 {
   "name": "baystyle",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Bay Launch Design System for both Web Landing Pages (HTML/CSS/Tailwind/React) and HyperFrames HTML-to-MP4 intro videos.",
   "license": "Apache-2.0",
   "type": "module",
@@ -14,6 +14,7 @@
     "./tokens.css": "./tokens/tokens.css",
     "./tokens.json": "./tokens/tokens.json",
     "./components.css": "./styles/launch-components.css",
+    "./plates": "./tokens/plates.js",
     "./tailwind.preset": {
       "import": "./tokens/tailwind.preset.mjs",
       "require": "./tokens/tailwind.preset.cjs"

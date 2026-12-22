@@ -9,6 +9,8 @@
 - **Deep Ink** (`--bay-ink`): `#100f10` — primary dark canvas & ink on cream paper.
 - **Warm Cream Paper** (`--bay-paper`): `#fff9ef` — architectural draft canvas & primary ink on dark surfaces.
 - **Vermilion Orange** (`--bay-orange`): `#f65225` — primary action accent, kinetic marquee surface, focal hardware tile.
+- **Accessible Vermilion** (`--bay-orange-contrast` / `--bay-orange-contrast-hover`): `#d13d14` / `#b8330f` — WCAG AA contrast fill for white/cream text buttons & CTAs.
+- **Focus Ring** (`--bay-focus-ring`): `#f65225` — keyboard `:focus-visible` indicator (the only colored edge allowed).
 - **Display Dark** (`--bay-type-dark`): `#360f0c` — giant `Arial Black` typography on `#f65225`.
 - **Hardware Surfaces**:
   - Chassis (`--bay-chassis`): `#151419`

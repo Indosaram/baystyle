@@ -4,39 +4,22 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>baystyle — Center-Cut Editorial Design System (Web + HyperFrames)</title>
+  <meta name="description" content="Editorial design system (#100f10 deep ink, #fff9ef warm cream paper, #f65225 vermilion orange) with 5 procedural canvas plates for web landing pages and 1920x1080 HyperFrames launch films." />
+  <meta property="og:title" content="baystyle — Center-Cut Editorial Design System" />
+  <meta property="og:description" content="One center-cut visual system for editorial web pages and 1920x1080 HyperFrames launch films." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23100f10'/%3E%3Cpath d='M6 31L17 9H24.5L13.5 31H6Z' fill='%23fff9ef'/%3E%3Cpath d='M20.5 31L27.5 17H34L27 31H20.5Z' fill='%23f65225'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="../../tokens/tokens.css" />
-  <script src="../../tokens/plates.js"></script>
+  <script defer src="../../tokens/plates.js"></script>
   <style>
-    /* Standalone token defaults (overridden by ../../tokens/tokens.css when present) */
-    :root {
-      --bay-ink: #100f10;
-      --bay-paper: #fff9ef;
-      --bay-orange: #f65225;
-      --bay-white: #ffffff;
-      --bay-muted: #aaa5a3;
-      --bay-type-dark: #360f0c;
-      --bay-chassis: #151419;
-      --bay-key-top: #37363b;
-      --bay-key-pressed: #232227;
-      --bay-key-well: #080809;
-      --bay-dock: rgba(33, 25, 30, 0.83);
-      --bay-row-active: #302d2d;
-      --bay-phone-dark: #181719;
-      --bay-phone-light: #fffcf6;
-      --bay-avatar-1: #ff9766;
-      --bay-avatar-2: #9ab6fe;
-      --bay-avatar-3: #e4b6ff;
-      --bay-avatar-4: #ffdc81;
-      --bay-avatar-5: #a7d2ab;
-      --bay-avatar-6: #ffc2cc;
-    }
+    /* Core tokens come from ../../tokens/tokens.css */
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
       background: var(--bay-ink);
       color: var(--bay-paper);
-      font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      font-family: var(--bay-font-sans);
       letter-spacing: -0.032em;
       line-height: 1.35;
       overflow-x: hidden;
@@ -44,6 +27,22 @@
     }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; }
+    :is(a, button, input, [tabindex]):focus-visible {
+      outline: 2px solid var(--bay-focus-ring);
+      outline-offset: 3px;
+    }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .skip-link {
+      position: fixed; top: -48px; left: 16px; z-index: 200;
+      padding: 10px 16px; border-radius: 999px;
+      background: var(--bay-ink); color: var(--bay-paper);
+      font-size: 13px; font-weight: 600;
+      transition: top 140ms ease;
+    }
+    .skip-link:focus { top: 12px; }
     canvas.plate-bg {
       position: absolute; inset: 0; width: 100%; height: 100%;
       object-fit: cover; display: block; pointer-events: none;
@@ -169,22 +168,27 @@
     .search-pill {
       display: flex; align-items: center; justify-content: space-between; gap: 14px;
       height: 72px; padding: 8px 8px 8px 28px; border-radius: 999px;
-      background: #ffffff; border: 1.5px solid rgba(16, 15, 16, 0.18);
+      background: var(--bay-white); border: 1.5px solid rgba(16, 15, 16, 0.18);
       box-shadow: 0 18px 40px rgba(16, 15, 16, 0.08);
+    }
+    .search-pill:focus-within {
+      outline: 2px solid var(--bay-focus-ring);
+      outline-offset: 2px;
     }
     .search-pill input {
       flex: 1; min-width: 0; width: 100%; min-height: 44px;
-      border: none; outline: none; background: transparent;
+      border: none; background: transparent;
       font-size: 20px; font-weight: 400; letter-spacing: -0.025em; color: var(--bay-ink);
     }
+    .search-pill input:focus { outline: none; }
     .search-pill input::placeholder { color: #5c534d; }
     .search-go {
       width: 56px; height: 56px; border-radius: 999px; border: none;
-      background: #d13d14; color: var(--bay-paper);
+      background: var(--bay-orange-contrast); color: var(--bay-paper);
       display: grid; place-items: center; flex-shrink: 0;
       transition: transform 150ms ease, background-color 150ms ease;
     }
-    .search-go:hover { transform: scale(1.04); background: #b8330f; }
+    .search-go:hover { transform: scale(1.04); background: var(--bay-orange-contrast-hover); }
     .search-meta {
       margin-top: 12px; display: flex; justify-content: center; gap: 22px; flex-wrap: wrap;
       font-size: 13px; font-weight: 500; color: #524944;
@@ -478,11 +482,11 @@
     .btn-primary {
       display: inline-flex; align-items: center; justify-content: center;
       min-height: 48px; padding: 0 26px; border-radius: 999px;
-      background: #d13d14; color: var(--bay-paper);
+      background: var(--bay-orange-contrast); color: var(--bay-paper);
       font-size: 15px; font-weight: 600;
       transition: background-color 150ms ease;
     }
-    .btn-primary:hover { background: #b8330f; }
+    .btn-primary:hover { background: var(--bay-orange-contrast-hover); }
     .btn-secondary {
       display: inline-flex; align-items: center; justify-content: center;
       min-height: 48px; padding: 0 26px; border-radius: 999px;
@@ -539,6 +543,7 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="topbar">
     <a class="brand" href="#draft">
       <span class="brand-tile">
@@ -559,6 +564,7 @@
     <a class="nav-cta" href="https://github.com/Indosaram/baystyle">GitHub</a>
   </header>
 
+  <main id="main-content">
   <!-- CHAPTER 01: ARCHITECTURAL DRAFT GRID + GIANT SEARCH PILL -->
   <section class="ch-draft" id="draft">
     <div class="chapter-bar on-light">
@@ -576,7 +582,7 @@
         <p>One center-cut visual system for editorial web pages and 1920×1080 HyperFrames launch films.</p>
       </div>
 
-      <div class="hero-prism" aria-label="baystyle Split-Prism mark">
+      <div class="hero-prism" role="img" aria-label="baystyle Split-Prism mark">
         <svg width="82" height="82" viewBox="0 0 40 40" fill="none" aria-hidden="true">
           <path d="M6 31L17 9H24.5L13.5 31H6Z" fill="#fff9ef"/>
           <path d="M20.5 31L27.5 17H34L27 31H20.5Z" fill="#f65225"/>
@@ -591,10 +597,10 @@
     </div>
 
     <div class="search-pill-wrap">
-      <form class="search-pill" onsubmit="event.preventDefault(); document.getElementById('hardware').scrollIntoView({behavior:'smooth'});">
-        <input type="text" placeholder="Search tokens, plates, or HyperFrames scenes" aria-label="Search tokens or scenes" />
-        <button class="search-go" type="submit" aria-label="Jump to interactive hardware">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff9ef" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <form class="search-pill" id="bay-search-form" role="search">
+        <input id="bay-search-input" type="search" placeholder="Jump to tokens, plates, hardware, stack, or spec" aria-label="Jump to tokens, plates, hardware, stack, or spec" />
+        <button class="search-go" type="submit" aria-label="Jump to matching section">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff9ef" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M5 12h14M13 5l7 7-7 7"/>
           </svg>
         </button>
@@ -608,14 +614,14 @@
   </section>
 
   <!-- CHAPTER 02: FULL-BLEED COAST TWILIGHT HORIZON + FLOATING GLASS DOCK -->
-  <section class="ch-surf" id="surf">
-    <canvas class="plate-bg" data-plate="coast" width="960" height="460"></canvas>
+  <section class="ch-surf" id="surf" style="background: var(--bay-plate-water);">
+    <canvas class="plate-bg" data-plate="coast" width="480" height="230"></canvas>
     <div class="chapter-bar on-plate">
       <span class="chapter-tag">02 / Plate: Coast — Twilight Horizon + Glass Dock</span>
       <span class="chapter-meta">#130f21 → #462239 → #f56838 → #fff0b1</span>
     </div>
 
-    <div class="dock-bar" aria-label="Floating glass dock preview">
+    <div class="dock-bar" role="group" aria-label="Floating glass dock preview">
       <div class="dock-tile t-cobalt"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff9ef" stroke-width="2.1"><circle cx="12" cy="12" r="7"/></svg></div>
       <div class="dock-tile t-emerald"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff9ef" stroke-width="2.1"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></div>
       <div class="dock-tile t-plum"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff9ef" stroke-width="2.1"><path d="M12 4L20 19H4L12 4Z"/></svg></div>
@@ -728,19 +734,19 @@
       <svg class="globe-bg" id="globe-svg" viewBox="0 0 800 680" fill="none" preserveAspectRatio="none" aria-hidden="true"></svg>
 
       <div class="cmd-list" id="cmd-list">
-        <button class="cmd-row" type="button" data-idx="0">
+        <button class="cmd-row" type="button" data-idx="0" aria-pressed="false">
           <span><strong>tokens/tokens.css</strong><span class="cmd-sub">Semantic CSS variables &amp; 5 dusk plates</span></span>
           <span class="cmd-kbd">⌘ 1</span>
         </button>
-        <button class="cmd-row is-active" type="button" data-idx="1">
+        <button class="cmd-row is-active" type="button" data-idx="1" aria-pressed="true">
           <span><strong>tokens/plates.js</strong><span class="cmd-sub">Procedural surf, coast, raster &amp; signature shaders</span></span>
           <span class="cmd-kbd">⌘ K</span>
         </button>
-        <button class="cmd-row" type="button" data-idx="2">
+        <button class="cmd-row" type="button" data-idx="2" aria-pressed="false">
           <span><strong>examples/hyperframes-intro</strong><span class="cmd-sub">1920×1080 deterministic GSAP launch film</span></span>
           <span class="cmd-kbd">⌘ 3</span>
         </button>
-        <button class="cmd-row" type="button" data-idx="3">
+        <button class="cmd-row" type="button" data-idx="3" aria-pressed="false">
           <span><strong>dist/index.js</strong><span class="cmd-sub">9 typed React / TypeScript primitives</span></span>
           <span class="cmd-kbd">⌘ 4</span>
         </button>
@@ -776,7 +782,8 @@
   </section>
 
   <!-- CHAPTER 06: DUAL EDGE-CLIPPED MOBILE HARDWARE (COAST LIGHT vs RASTER DARK) -->
-  <section class="ch-phones">
+  <section class="ch-phones" aria-labelledby="phones-heading">
+    <h2 id="phones-heading" class="sr-only">Light and Dark Mobile Hardware Surfaces</h2>
     <div class="phone-side is-light">
       <div class="chapter-bar on-light">
         <span class="chapter-tag">07 / Light Surface · Plate: Coast</span>
@@ -829,6 +836,7 @@
       </div>
     </div>
   </section>
+  </main>
 
   <!-- CHAPTER 07: SIGNATURE DOT-RIPPLE SPEC SHEET + MONUMENTAL END CARD -->
   <footer class="ch-end" id="spec">
@@ -868,12 +876,70 @@
   </footer>
 
   <script>
-    (function () {
-      // 1. Render all procedural launch-film canvas plates immediately
+    window.addEventListener("DOMContentLoaded", function () {
+      // 1. Progressive off-main-thread procedural plate rendering:
+      //    Offload CPU pixel shaders to a Web Worker (zero-copy Transferable ArrayBuffer)
+      //    with IntersectionObserver lazy triggering and main-thread fallback for file://.
       const { drawPlate } = window.BaystylePlates;
-      document.querySelectorAll("canvas[data-plate]").forEach((cv) => {
-        drawPlate(cv, cv.dataset.plate, 0.18);
-      });
+      const canvases = Array.from(document.querySelectorAll("canvas[data-plate]"));
+      const rendered = new WeakSet();
+      let plateWorker = null;
+      const pending = new Map();
+      let reqId = 1;
+
+      if (typeof Worker !== "undefined" && location.protocol !== "file:") {
+        try {
+          const platesUrl = new URL("../../tokens/plates.js", location.href).href;
+          const workerSrc = `importScripts(${JSON.stringify(platesUrl)});self.onmessage=function(e){var d=e.data;var buf=self.BaystylePlates.renderPlateBuffer(d.kind,d.w,d.h,d.t);self.postMessage({id:d.id,w:d.w,h:d.h,buf:buf},[buf]);};`;
+          plateWorker = new Worker(URL.createObjectURL(new Blob([workerSrc], { type: "text/javascript" })));
+          plateWorker.onmessage = (e) => {
+            const { id, w, h, buf } = e.data;
+            const cv = pending.get(id);
+            pending.delete(id);
+            if (!cv) return;
+            const ctx = cv.getContext("2d");
+            if (ctx) ctx.putImageData(new ImageData(new Uint8ClampedArray(buf), w, h), 0, 0);
+          };
+          plateWorker.onerror = () => { plateWorker = null; };
+        } catch {
+          plateWorker = null;
+        }
+      }
+
+      const paintPlate = (cv, sync = false) => {
+        if (rendered.has(cv)) return;
+        rendered.add(cv);
+        const kind = cv.dataset.plate;
+        if (!sync && plateWorker && kind !== "dusk") {
+          const id = reqId++;
+          pending.set(id, cv);
+          plateWorker.postMessage({ id, kind, w: cv.width, h: cv.height, t: 0.18 });
+        } else {
+          drawPlate(cv, kind, 0.18);
+        }
+      };
+
+      const scheduleIdle = window.requestIdleCallback
+        ? (fn) => window.requestIdleCallback(fn, { timeout: 1200 })
+        : (fn) => setTimeout(fn, 32);
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              observer.unobserve(entry.target);
+              paintPlate(entry.target);
+            });
+          },
+          { rootMargin: "200px 0px" }
+        );
+        canvases.forEach((cv) => observer.observe(cv));
+      } else {
+        canvases.forEach((cv) => scheduleIdle(() => paintPlate(cv)));
+      }
+
+      window.__renderAllPlates = () => canvases.forEach((cv) => paintPlate(cv, true));
 
       // 2. Render 41 coral meridian wireframe curves inside hardware panel
       const globe = document.getElementById("globe-svg");
@@ -885,12 +951,16 @@
       }
       globe.innerHTML = paths;
 
-      // 3. Interactive mechanical keys + tonal command row switcher
+      // 3. Interactive mechanical keys + tonal command row switcher (with aria-pressed sync)
       const rows = Array.from(document.querySelectorAll(".cmd-row"));
       let activeIdx = 1;
       function setActive(i) {
         activeIdx = (i + rows.length) % rows.length;
-        rows.forEach((r, idx) => r.classList.toggle("is-active", idx === activeIdx));
+        rows.forEach((r, idx) => {
+          const isCurrent = idx === activeIdx;
+          r.classList.toggle("is-active", isCurrent);
+          r.setAttribute("aria-pressed", String(isCurrent));
+        });
       }
       rows.forEach((r, idx) => r.addEventListener("click", () => setActive(idx)));
 
@@ -910,7 +980,30 @@
           setActive(activeIdx + 1);
         }
       });
-    })();
+
+      // 4. Functional search pill: jumps to matching section or selects matching command row
+      const searchForm = document.getElementById("bay-search-form");
+      const searchInput = document.getElementById("bay-search-input");
+      if (searchForm && searchInput) {
+        searchForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const q = searchInput.value.trim().toLowerCase();
+          const routes = [
+            { keys: ["draft", "hero", "grid"], id: "draft" },
+            { keys: ["plate", "coast", "surf", "dock"], id: "surf", row: 1 },
+            { keys: ["hardware", "key", "shortcut", "cmd"], id: "hardware" },
+            { keys: ["hyperframe", "film", "video", "gsap"], id: "hardware", row: 2 },
+            { keys: ["react", "primitive", "component", "dist"], id: "hardware", row: 3 },
+            { keys: ["raster", "stack", "mesh"], id: "raster" },
+            { keys: ["spec", "token", "color", "swatch", "signature"], id: "spec", row: 0 },
+          ];
+          const hit = q ? routes.find((r) => r.keys.some((k) => q.includes(k))) : null;
+          if (hit && typeof hit.row === "number") setActive(hit.row);
+          const target = document.getElementById(hit ? hit.id : "hardware");
+          if (target) target.scrollIntoView({ behavior: "smooth" });
+        });
+      }
+    });
   </script>
 </body>
 </html>
