@@ -23,6 +23,7 @@
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
     "build": "tsc -p tsconfig.build.json",
+    "build:site": "node scripts/build-site.mjs",
     "test": "node --test tests/launch-ds.test.mjs",
     "hyperframes:preview": "npx hyperframes preview examples/hyperframes-intro/index.html",
     "hyperframes:render": "npx hyperframes render examples/hyperframes-intro/index.html --output out/baystyle-intro.mp4 --fps 60",
