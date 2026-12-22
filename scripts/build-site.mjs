@@ -20,7 +20,7 @@ fs.copyFileSync(
   path.join(OUT, 'styles', 'launch-components.css'),
 );
 
-// 2. Root sample product website (Keyline — built with baystyle tokens)
+// 2. Root flagship website (baystyle — built with baystyle tokens)
 fs.copyFileSync(path.join(ROOT, 'site/index.html'), path.join(OUT, 'index.html'));
 
 // 3. Keep the baystyle token/plate spec showcase available under /spec/

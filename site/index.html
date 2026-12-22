@@ -3,32 +3,31 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Keyline — Center-Cut Hardware &amp; Interface Review Studio</title>
-  <meta name="description" content="Keyboard-first CAD tolerance, redline annotation, and visual sign-off studio for hardware and product teams. Built on baystyle." />
-  <meta property="og:title" content="Keyline — Center-Cut Hardware &amp; Interface Review Studio" />
-  <meta property="og:description" content="Review every pixel and millimeter in one center-cut studio. Zero slide decks, zero lost redlines." />
+  <title>baystyle — Editorial Design System for Web &amp; Motion</title>
+  <meta name="description" content="Editorial, hardware-tactile design system built on deep ink (#100f10), warm cream paper (#fff9ef), and vermilion orange (#f65225). CSS tokens, Tailwind preset, and 9 SSR React primitives." />
+  <meta property="og:title" content="baystyle — Editorial Design System for Web &amp; Motion" />
+  <meta property="og:description" content="Color as structure, tonal washes over neon borders, and tight Swiss editorial typography. Zero runtime bloat." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://indosaram.github.io/baystyle/" />
   <link rel="canonical" href="https://indosaram.github.io/baystyle/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23100f10'/%3E%3Crect x='9' y='9' width='22' height='22' fill='none' stroke='%23fff9ef' stroke-width='2.4'/%3E%3Cpath d='M20 5v30M5 20h30' stroke='%23f65225' stroke-width='2.4'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23100f10'/%3E%3Cpolygon points='7,11 23,11 16,29 7,29' fill='%23fff9ef'/%3E%3Cpolygon points='26,11 33,11 33,29 19,29' fill='%23f65225'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./tokens/tokens.css" />
-  <script defer src="./tokens/plates.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: var(--bay-ink);
-      color: var(--bay-paper);
+      background: var(--bay-paper);
+      color: var(--bay-ink);
       font-family: var(--bay-font-sans);
-      letter-spacing: -0.032em;
-      line-height: 1.35;
+      letter-spacing: var(--bay-tracking-ui);
+      line-height: 1.45;
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
-    button { font-family: inherit; cursor: pointer; }
-    :is(a, button, input, [tabindex]):focus-visible {
+    button { font-family: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+    :is(a, button, [tabindex]):focus-visible {
       outline: 2px solid var(--bay-focus-ring);
       outline-offset: 3px;
     }
@@ -37,957 +36,1257 @@
       overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
     }
     .skip-link {
-      position: fixed; top: -48px; left: 16px; z-index: 200;
-      padding: 10px 16px; border-radius: 999px;
+      position: fixed; top: -52px; left: 16px; z-index: 200;
+      padding: 10px 18px; border-radius: 999px;
       background: var(--bay-ink); color: var(--bay-paper);
-      font-size: 13px; font-weight: 600;
-      transition: top 140ms var(--bay-ease-snap);
+      font-size: 13px; font-weight: 700;
+      transition: transform 140ms var(--bay-ease-snap), top 140ms var(--bay-ease-snap);
     }
     .skip-link:focus { top: 12px; }
-    canvas.plate-bg {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; display: block; pointer-events: none;
+
+    .wrap {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+    .mono {
+      font-family: var(--bay-font-mono);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
     }
 
-    /* Hairline Editorial Topbar */
+    /* ================================================================
+       STICKY ARCHITECTURAL TOPBAR (#fff9ef)
+       ================================================================ */
     .topbar {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      height: 60px; padding: 0 28px;
-      display: flex; align-items: center; justify-content: space-between;
-      background: rgba(255, 249, 239, 0.92);
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 249, 239, 0.94);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--bay-line);
-      color: var(--bay-ink);
+    }
+    .topbar-inner {
+      height: 64px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
     .brand {
-      display: inline-flex; align-items: center; gap: 10px;
+      display: inline-flex; align-items: center; gap: 11px;
       min-height: 44px; padding: 4px 2px;
-      font-weight: 700; font-size: 18px; letter-spacing: -0.04em;
+      font-weight: 800; font-size: 18px; letter-spacing: -0.04em;
       color: var(--bay-ink);
     }
-    .brand-tile {
-      width: 30px; height: 30px; border-radius: 8px; background: var(--bay-ink);
+    .brand-mark {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--bay-ink);
       display: grid; place-items: center; flex-shrink: 0;
     }
-    .nav-links { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
-    .nav-links a {
-      display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
-      color: #3f3834; border-radius: 999px;
-      transition: color 160ms ease, background-color 160ms ease;
+    .brand-ver {
+      font-family: var(--bay-font-mono);
+      font-size: 11px; font-weight: 600;
+      padding: 3px 8px; border-radius: 999px;
+      background: rgba(16, 15, 16, 0.07);
+      color: #4a4340;
+      letter-spacing: 0.01em;
     }
-    .nav-links a:hover { color: var(--bay-ink); background: rgba(16, 15, 16, 0.06); }
+    .nav {
+      display: flex; align-items: center; gap: 4px;
+      font-size: 14px; font-weight: 600;
+    }
+    .nav a {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+      border-radius: 999px; color: #453f3c;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+    .nav a:hover { background: rgba(16, 15, 16, 0.06); color: var(--bay-ink); }
     .nav-cta {
-      display: inline-flex; align-items: center; justify-content: center;
+      display: inline-flex; align-items: center; gap: 8px;
       min-height: 44px; padding: 0 18px; border-radius: 999px;
       background: var(--bay-ink); color: var(--bay-paper);
-      font-size: 13px; font-weight: 600; letter-spacing: -0.02em;
-      transition: background-color 160ms ease;
+      font-family: var(--bay-font-mono); font-size: 12.5px; font-weight: 600;
+      transition: background-color 150ms ease, transform 150ms var(--bay-ease-snap);
     }
     .nav-cta:hover { background: var(--bay-orange-contrast); color: var(--bay-paper); }
+    .nav-cta:active { transform: translateY(1px); }
 
-    /* Shared Editorial Chapter Bar */
-    .chapter-bar {
-      position: relative; z-index: 10;
-      width: 100%; max-width: 1280px; margin: 0 auto;
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 12px; flex-wrap: wrap;
-    }
-    .chapter-tag {
-      font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-    }
-    .chapter-meta {
-      font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
-    }
-    .chapter-bar.on-light .chapter-tag { color: #362f2b; }
-    .chapter-bar.on-light .chapter-meta { color: #544b45; }
-    .chapter-bar.on-plate .chapter-tag,
-    .chapter-bar.on-plate .chapter-meta {
-      background: rgba(16, 15, 16, 0.8);
-      color: var(--bay-paper);
-      padding: 6px 14px; border-radius: 999px;
-      border: 1px solid rgba(255, 249, 239, 0.16);
-    }
-
-    /* CHAPTER 01 — CENTER-CUT ARCHITECTURAL DRAFT HERO (#fff9ef) */
-    .ch-draft {
-      position: relative; padding: 78px 32px 38px;
-      background: var(--bay-paper); color: var(--bay-ink);
-      display: flex; flex-direction: column; align-items: center; gap: 18px;
-      overflow: hidden;
-    }
-    .draft-stage {
-      position: relative; width: min(1240px, 100%); height: 286px;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .draft-v1, .draft-v2 { position: absolute; top: 0; bottom: 0; width: 1.5px; background: var(--bay-line); }
-    .draft-v1 { left: calc(50% - 92px); }
-    .draft-v2 { left: calc(50% + 92px); }
-    .draft-h1, .draft-h2 { position: absolute; left: 4%; right: 4%; height: 1.5px; background: var(--bay-line); }
-    .draft-h1 { top: calc(50% - 92px); }
-    .draft-h2 { top: calc(50% + 92px); }
-    .draft-blueprint-box {
-      position: absolute; left: 50%; top: 50%; width: 184px; height: 184px;
-      transform: translate(-50%, -50%); border-radius: 42px;
-      border: 1.5px solid rgba(16, 15, 16, 0.22);
-    }
-    .hero-prism {
-      position: relative; z-index: 5; width: 148px; height: 148px; border-radius: 28px;
-      background: var(--bay-ink); display: grid; place-items: center;
-      box-shadow: 0 24px 52px rgba(16, 15, 16, 0.24);
-    }
-    .draft-left-col {
-      position: absolute; right: calc(50% + 132px); top: 50%; transform: translateY(-50%);
-      text-align: right; max-width: 440px;
-    }
-    .draft-left-col h1 {
-      margin: 0; font-size: clamp(54px, 5.8vw, 88px); font-weight: 700;
-      letter-spacing: -0.048em; line-height: 0.94; color: var(--bay-ink);
-    }
-    .draft-left-col p {
-      margin: 12px 0 0; font-size: 16px; line-height: 1.45; color: #4a423d;
-      letter-spacing: -0.015em;
-    }
-    .draft-right-col {
-      position: absolute; left: calc(50% + 132px); top: 50%; transform: translateY(-50%);
-      display: flex; flex-direction: column; gap: 4px;
-      font-size: clamp(22px, 2.2vw, 32px); font-weight: 600; letter-spacing: -0.038em;
-    }
-    .draft-right-col span:nth-child(1) { color: #100f10; }
-    .draft-right-col span:nth-child(2) { color: #4b433e; }
-    .draft-right-col span:nth-child(3) { color: #685e58; }
-
-    .search-pill-wrap { position: relative; z-index: 6; width: min(780px, 100%); }
-    .search-pill {
-      display: flex; align-items: center; justify-content: space-between; gap: 14px;
-      height: 72px; padding: 8px 8px 8px 28px; border-radius: 999px;
-      background: var(--bay-white); border: 1.5px solid rgba(16, 15, 16, 0.18);
-      box-shadow: 0 18px 40px rgba(16, 15, 16, 0.08);
-    }
-    .search-pill:focus-within {
-      outline: 2px solid var(--bay-focus-ring);
-      outline-offset: 2px;
-    }
-    .search-pill input {
-      flex: 1; min-width: 0; width: 100%; min-height: 44px;
-      border: none; background: transparent;
-      font-size: 20px; font-weight: 400; letter-spacing: -0.025em; color: var(--bay-ink);
-    }
-    .search-pill input:focus { outline: none; }
-    .search-pill input::placeholder { color: #5c534d; }
-    .search-go {
-      width: 56px; height: 56px; border-radius: 999px; border: none;
-      background: var(--bay-orange-contrast); color: var(--bay-paper);
-      display: grid; place-items: center; flex-shrink: 0;
-      transition: transform 150ms ease, background-color 150ms ease;
-    }
-    .search-go:hover { transform: scale(1.04); background: var(--bay-orange-contrast-hover); }
-    .search-meta {
-      margin-top: 12px; display: flex; justify-content: center; gap: 22px; flex-wrap: wrap;
-      font-size: 13px; font-weight: 500; color: #524944;
-    }
-
-    /* CHAPTER 02 — FULL-BLEED COAST TWILIGHT HORIZON + FLOATING GLASS TOOL DOCK */
-    .ch-surf {
-      position: relative; min-height: 440px; padding: 26px 32px 56px;
-      background: var(--bay-plate-water); color: var(--bay-paper);
-      overflow: hidden;
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 36px;
-    }
-    .dock-bar {
-      position: relative; z-index: 6; margin: auto 0;
-      width: min(1160px, 100%); height: 146px; padding: 0 26px;
-      border-radius: 40px;
-      background: rgba(33, 25, 30, 0.86);
-      border: 1.5px solid rgba(255, 249, 239, 0.34);
-      box-shadow: 0 32px 68px rgba(16, 15, 16, 0.48);
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      display: flex; align-items: center; justify-content: space-between; gap: 14px;
-    }
-    .dock-tile {
-      width: 92px; height: 92px; border-radius: 22px; flex-shrink: 0;
-      background: #232026; border: 1.5px solid rgba(255, 255, 255, 0.22);
-      display: grid; place-items: center; padding: 0; color: var(--bay-paper);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 10px 22px rgba(10, 8, 12, 0.35);
-      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .dock-tile.t-cobalt { background: linear-gradient(145deg, #2b6cb0, #1e3a5f); }
-    .dock-tile.t-emerald { background: linear-gradient(145deg, #10b981, #065f46); }
-    .dock-tile.t-plum { background: linear-gradient(145deg, #7c3556, #3d1831); }
-    .dock-tile.t-cyan { background: linear-gradient(145deg, #0ea5a4, #164e63); }
-    .dock-tile.t-amber { background: linear-gradient(145deg, #f59e0b, #b45309); }
-    .dock-tile.t-rose { background: linear-gradient(145deg, #e11d48, #881337); }
-    .dock-tile.t-teal { background: linear-gradient(145deg, #14b8a6, #115e59); }
-    .dock-tile.t-slate { background: linear-gradient(145deg, #3b5978, #1d2d44); }
-    .dock-tile:hover { transform: translateY(-10px) scale(1.06); }
-    .dock-center-slot {
-      position: relative; width: 120px; height: 122px; border-radius: 26px;
-      background: rgba(255, 255, 255, 0.16);
-      display: grid; place-items: center; flex-shrink: 0;
-    }
-    .dock-center-slot::after {
-      content: ""; position: absolute; bottom: -10px; width: 6px; height: 6px;
-      border-radius: 999px; background: #ffffff;
-    }
-    .dock-center-tile {
-      width: 98px; height: 98px; border-radius: 22px; background: var(--bay-ink);
-      border: 1.5px solid rgba(255, 255, 255, 0.22);
-      display: grid; place-items: center;
-      box-shadow: 0 14px 28px rgba(16, 15, 16, 0.4);
-    }
-
-    /* CHAPTER 03 — VERMILION ARIAL BLACK MARQUEE + BRUTALIST BITS WALL */
-    .ch-type {
-      background: var(--bay-orange); color: #1a0705;
-      padding: 26px 0; overflow: hidden;
-      border-top: 1px solid rgba(16, 15, 16, 0.18);
-    }
-    .marquee-track {
-      display: flex; white-space: nowrap; gap: 48px;
-      font-family: var(--bay-font-display);
-      font-weight: 900; font-size: clamp(68px, 9.5vw, 144px);
-      letter-spacing: var(--bay-tracking-display); line-height: 0.94;
-      animation: bay-marquee 22s linear infinite;
-    }
-    @keyframes bay-marquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    .ch-bits {
-      background: var(--bay-ink); padding: 14px 0; overflow: hidden;
-      display: flex; flex-direction: column; gap: 6px;
-    }
-    .bits-row { display: flex; gap: 6px; width: 100%; padding: 0 6px; }
-    .bit-cell {
-      height: 108px; display: grid; place-items: center;
-      font-size: clamp(42px, 4.8vw, 72px); font-weight: 700; letter-spacing: -0.04em;
-      background: var(--bay-paper); color: var(--bay-ink);
-    }
-    .bit-cell.is-orange { background: var(--bay-orange); color: var(--bay-ink); }
-    .bit-cell.is-ink { background: #1c191b; color: var(--bay-paper); }
-
-    /* CHAPTER 04 — 50/50 DARK HARDWARE CUT (DUSK KEYS + CORAL WIREFRAME + TONAL COMMANDS) */
-    .ch-hardware {
-      display: grid; grid-template-columns: 1fr 1fr; min-height: 620px;
-      background: var(--bay-ink); border-top: 1px solid rgba(255, 249, 239, 0.12);
-    }
-    .hw-left {
-      position: relative; padding: 28px 36px 56px;
-      background: #2b1929;
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 36px;
-      overflow: hidden; border-right: 1px solid rgba(255, 249, 239, 0.12);
-    }
-    .hw-left-stage {
-      position: relative; z-index: 4; margin: auto 0;
-      display: flex; flex-direction: column; align-items: center;
-    }
-    .kb-chassis {
-      position: relative; z-index: 4;
-      display: flex; align-items: center; gap: 18px; padding: 20px;
-      border-radius: 34px; background: var(--bay-chassis);
-      border: 1.5px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 28px 58px rgba(16, 15, 16, 0.48);
-    }
-    .kb-well {
-      width: 114px; height: 114px; border-radius: 20px; background: var(--bay-key-well);
+    /* ================================================================
+       BAND 1 — EDITORIAL POSTER HERO (#fff9ef)
+       ================================================================ */
+    .hero {
       position: relative;
+      background: var(--bay-paper);
+      color: var(--bay-ink);
+      padding: 64px 0 0;
+      border-bottom: 1px solid var(--bay-line);
     }
-    .kb-cap {
-      position: absolute; left: 2px; top: -5px; width: 110px; height: 106px;
-      border-radius: 18px; background: var(--bay-key-top);
-      border: 1.5px solid rgba(255, 255, 255, 0.24);
-      color: var(--bay-white); font-size: 52px; font-weight: 500;
-      display: grid; place-items: center;
-      transition: transform 90ms ease, background-color 90ms ease;
+    .hero-meta-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 24px;
+      margin-bottom: 44px;
+      border-bottom: 1px solid var(--bay-line);
+      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em;
+      color: #4f4844;
     }
-    .kb-cap:active, .kb-cap.is-pressed {
-      transform: translateY(7px); background: var(--bay-key-pressed);
+    .hero-meta-left { display: inline-flex; align-items: center; gap: 10px; }
+    .dot-vermilion {
+      width: 8px; height: 8px; border-radius: 999px; background: var(--bay-orange);
+      display: inline-block; flex-shrink: 0;
     }
-    .kb-orange-prism {
-      width: 114px; height: 114px; border-radius: 22px; background: var(--bay-orange);
-      display: grid; place-items: center;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.85fr);
+      gap: 48px;
+      align-items: start;
+      padding-bottom: 64px;
     }
-    .hw-caption {
-      position: relative; z-index: 4; margin-top: 24px; text-align: center;
-      max-width: 440px; padding: 16px 22px; border-radius: 20px;
-      background: rgba(16, 15, 16, 0.84); color: var(--bay-paper);
-      border: 1px solid rgba(255, 249, 239, 0.16);
+    .hero-title {
+      margin: 0;
+      font-family: var(--bay-font-display);
+      font-weight: 900;
+      font-size: clamp(46px, 6.4vw, 88px);
+      line-height: 0.94;
+      letter-spacing: var(--bay-tracking-display);
+      color: var(--bay-ink);
     }
-    .hw-caption strong { display: block; font-size: 19px; font-weight: 700; letter-spacing: -0.025em; color: var(--bay-paper); }
-    .hw-caption span { display: block; margin-top: 6px; font-size: 14px; color: #d8cfc7; }
-
-    .hw-right {
-      position: relative; padding: 28px 40px 56px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
-      overflow: hidden; background: var(--bay-ink);
+    .hero-title .accent-word {
+      color: var(--bay-orange-contrast);
     }
-    .globe-bg {
-      position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.72; pointer-events: none;
+    .hero-lead {
+      margin: 26px 0 0;
+      max-width: 560px;
+      font-size: clamp(17px, 1.5vw, 20px);
+      line-height: 1.48;
+      color: #3f3834;
+      letter-spacing: -0.02em;
     }
-    .cmd-list {
-      position: relative; z-index: 4; margin: auto;
-      display: flex; flex-direction: column; gap: 10px;
-      max-width: 520px; width: 100%;
+    .hero-actions {
+      margin-top: 32px;
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
     }
-    .cmd-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      width: 100%; text-align: left; border: 1px solid rgba(255, 249, 239, 0.1);
-      min-height: 72px; padding: 16px 22px; border-radius: 20px;
-      background: rgba(24, 21, 24, 0.88); color: var(--bay-paper);
-      transition: background-color 140ms ease, border-color 140ms ease;
-    }
-    .cmd-row.is-active {
-      background: var(--bay-row-active);
-      border-color: rgba(255, 249, 239, 0.28);
-    }
-    .cmd-row strong { display: block; font-size: 19px; font-weight: 600; color: var(--bay-paper); }
-    .cmd-row span.cmd-sub { display: block; font-size: 14px; color: #cfc5bc; margin-top: 3px; }
-    .cmd-kbd {
-      font-size: 13px; font-weight: 700; color: var(--bay-paper); flex-shrink: 0;
-      padding: 6px 12px; border-radius: 8px; background: rgba(255, 255, 255, 0.12);
-    }
-
-    /* CHAPTER 05 — FULL-BLEED RASTER WOVEN MESH + OPACITY-FALLOFF STACK RAIL */
-    .ch-raster {
-      position: relative; min-height: 580px; padding: 28px 32px 64px;
-      background: var(--bay-plate-mesh); color: var(--bay-paper);
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 36px;
-      overflow: hidden;
-    }
-    .stack-rail {
-      position: relative; z-index: 5; margin: auto 0;
-      width: min(920px, 100%);
-      display: grid; grid-template-columns: 180px 1fr; align-items: center; gap: 40px;
-    }
-    .stack-prism {
-      width: 160px; height: 160px; border-radius: 30px; background: var(--bay-ink);
-      border: 1.5px solid rgba(255, 255, 255, 0.24);
-      display: grid; place-items: center;
-      box-shadow: 0 28px 56px rgba(16, 15, 16, 0.5);
-    }
-    .stack-words {
-      display: flex; flex-direction: column; gap: 2px;
-      padding: 24px 36px; border-radius: 28px;
-      background: rgba(16, 15, 16, 0.8);
-      border: 1px solid rgba(255, 249, 239, 0.16);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    }
-    .stack-words div {
-      font-size: clamp(32px, 4vw, 56px); font-weight: 600; line-height: 1.1;
-      letter-spacing: -0.04em;
-    }
-    .stack-words .sw-3 { color: #a49a92; }
-    .stack-words .sw-2 { color: #ccc3ba; }
-    .stack-words .sw-1 { color: #ebe3da; }
-    .stack-words .sw-0 { color: #fff9ef; }
-
-    /* CHAPTER 06 — DUAL EDGE-CLIPPED MOBILE HARDWARE (LIGHT COAST vs DARK RASTER) */
-    .ch-phones { display: grid; grid-template-columns: 1fr 1fr; min-height: 640px; }
-    .phone-side {
-      position: relative; padding: 28px 36px 0; overflow: hidden;
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 28px;
-    }
-    .phone-side.is-light { background: var(--bay-paper); color: var(--bay-ink); }
-    .phone-side.is-dark { background: var(--bay-ink); color: var(--bay-paper); }
-    .iphone-shell {
-      width: min(410px, 100%); height: 530px; border-radius: 56px 56px 0 0;
-      padding: 10px 10px 0; background: #080809;
-      border: 2px solid #b7b4b4; border-bottom: none;
-      box-shadow: 0 -10px 44px rgba(16, 15, 16, 0.24);
-    }
-    .iphone-screen {
-      position: relative; width: 100%; height: 100%; border-radius: 46px 46px 0 0;
-      overflow: hidden;
-    }
-    .iphone-screen.is-light { background: var(--bay-phone-light); color: var(--bay-ink); }
-    .iphone-screen.is-dark { background: var(--bay-phone-dark); color: var(--bay-white); }
-    .iphone-banner { position: relative; height: 192px; overflow: hidden; background: var(--bay-plate-water); }
-    .iphone-screen.is-dark .iphone-banner { background: var(--bay-plate-mesh); }
-    .iphone-island {
-      position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
-      width: 104px; height: 28px; border-radius: 999px; background: #060608; z-index: 4;
-    }
-    .iphone-body { position: relative; padding: 0 26px 28px; }
-    .iphone-avatar {
-      width: 72px; height: 72px; border-radius: 999px; margin-top: -36px; position: relative; z-index: 5;
-      display: grid; place-items: center;
-      border: 4px solid var(--bay-phone-light); background: var(--bay-ink);
-    }
-    .iphone-screen.is-dark .iphone-avatar { border-color: var(--bay-phone-dark); }
-    .iphone-row { display: flex; align-items: center; justify-content: flex-end; margin-top: -28px; margin-bottom: 14px; }
-    .iphone-pill {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-height: 36px; padding: 0 20px; border-radius: 999px; font-size: 14px; font-weight: 700;
-    }
-    .iphone-screen.is-light .iphone-pill { background: var(--bay-ink); color: var(--bay-phone-light); }
-    .iphone-screen.is-dark .iphone-pill { background: var(--bay-white); color: var(--bay-phone-dark); }
-    .iphone-body h3 { margin: 8px 0 2px; font-size: 28px; font-weight: 700; letter-spacing: -0.04em; }
-    .iphone-screen.is-light .handle { font-size: 14px; color: #544b45; font-weight: 500; }
-    .iphone-screen.is-dark .handle { font-size: 14px; color: #c7bdb5; font-weight: 500; }
-    .iphone-body p { margin: 14px 0 0; font-size: 16px; line-height: 1.45; }
-
-    /* CHAPTER 07 — SIGNATURE DOT-RIPPLE SPEC STRIP + MONUMENTAL END CARD */
-    .ch-end {
-      position: relative; padding: 28px 32px 56px; overflow: hidden;
-      background: var(--bay-plate-dots); color: var(--bay-paper);
-      border-top: 1px solid rgba(255, 249, 239, 0.12);
-      display: flex; flex-direction: column; gap: 48px;
-    }
-    .spec-strip {
-      position: relative; z-index: 5; width: 100%; max-width: 1120px; margin: 16px auto 0;
-      display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px;
-    }
-    .spec-card {
-      padding: 18px 16px; border-radius: 16px; background: rgba(16, 15, 16, 0.88);
-      border: 1px solid rgba(255, 249, 239, 0.16);
-    }
-    .spec-val {
-      font-family: var(--bay-font-mono); font-variant-numeric: tabular-nums;
-      font-size: 22px; font-weight: 700; color: var(--bay-paper); margin-bottom: 10px;
-    }
-    .spec-card strong { display: block; font-size: 13px; font-weight: 600; color: var(--bay-paper); }
-    .spec-card span { display: block; margin-top: 3px; font-size: 12px; color: #cfc5bc; }
-
-    .end-card {
-      position: relative; z-index: 5; text-align: center; padding: 24px 0 28px;
-      display: flex; flex-direction: column; align-items: center; gap: 22px;
-    }
-    .end-wordmark {
-      font-size: clamp(52px, 6.4vw, 96px); font-weight: 700; letter-spacing: -0.048em; line-height: 1;
-      color: var(--bay-paper);
-    }
-    .end-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
     .btn-primary {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-height: 48px; padding: 0 26px; border-radius: 999px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 48px; padding: 0 24px; border-radius: 999px;
       background: var(--bay-orange-contrast); color: var(--bay-paper);
-      font-size: 15px; font-weight: 600;
-      transition: background-color 150ms ease;
+      font-size: 14.5px; font-weight: 700; letter-spacing: -0.02em;
+      transition: background-color 150ms ease, transform 150ms var(--bay-ease-snap);
     }
     .btn-primary:hover { background: var(--bay-orange-contrast-hover); }
+    .btn-primary:active { transform: translateY(1px); }
     .btn-secondary {
-      display: inline-flex; align-items: center; justify-content: center;
-      min-height: 48px; padding: 0 26px; border-radius: 999px;
-      background: rgba(24, 21, 24, 0.9); color: var(--bay-paper);
-      border: 1px solid rgba(255, 249, 239, 0.24);
-      font-size: 15px; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 48px; padding: 0 22px; border-radius: 999px;
+      background: rgba(16, 15, 16, 0.07); color: var(--bay-ink);
+      font-size: 14.5px; font-weight: 700; letter-spacing: -0.02em;
+      transition: background-color 150ms ease, transform 150ms var(--bay-ease-snap);
+    }
+    .btn-secondary:hover { background: rgba(16, 15, 16, 0.13); }
+    .btn-secondary:active { transform: translateY(1px); }
+
+    /* Live Interactive Specimen Card (Hardware Chassis) */
+    .specimen {
+      background: var(--bay-chassis);
+      color: var(--bay-paper);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--bay-shadow-frame);
+      transition: background-color 220ms var(--bay-ease-snap), color 220ms var(--bay-ease-snap);
+    }
+    .specimen[data-surface="paper"] {
+      background: var(--bay-phone-light);
+      color: var(--bay-ink);
+      box-shadow: 0 24px 48px -28px rgba(16, 15, 16, 0.25), 0 0 0 1px var(--bay-line);
+    }
+    .specimen[data-surface="orange"] {
+      background: var(--bay-orange);
+      color: var(--bay-ink);
+      box-shadow: 0 28px 56px -26px rgba(54, 15, 12, 0.42);
+    }
+    .specimen-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 249, 239, 0.12);
+    }
+    .specimen[data-surface="paper"] .specimen-head,
+    .specimen[data-surface="orange"] .specimen-head {
+      border-bottom-color: rgba(16, 15, 16, 0.14);
+    }
+    .specimen-label {
+      font-family: var(--bay-font-mono);
+      font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+      opacity: 0.78;
+    }
+    .specimen-ratio {
+      font-family: var(--bay-font-mono);
+      font-size: 11.5px; font-weight: 700;
+      padding: 4px 9px; border-radius: 999px;
+      background: rgba(255, 249, 239, 0.12);
+    }
+    .specimen[data-surface="paper"] .specimen-ratio,
+    .specimen[data-surface="orange"] .specimen-ratio {
+      background: rgba(16, 15, 16, 0.1);
+    }
+    .specimen-stage {
+      padding: 26px 0 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .specimen-glyph {
+      font-family: var(--bay-font-display);
+      font-size: 56px; line-height: 0.9; letter-spacing: var(--bay-tracking-display);
+    }
+    .specimen-sub {
+      margin-top: 8px;
+      font-family: var(--bay-font-mono);
+      font-size: 12px; opacity: 0.82;
+    }
+    .specimen-switcher {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      padding: 5px; border-radius: 12px;
+      background: rgba(255, 249, 239, 0.08);
+    }
+    .specimen[data-surface="paper"] .specimen-switcher,
+    .specimen[data-surface="orange"] .specimen-switcher {
+      background: rgba(16, 15, 16, 0.08);
+    }
+    .surface-btn {
+      min-height: 44px; border-radius: 8px;
+      font-family: var(--bay-font-mono); font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
       transition: background-color 150ms ease;
     }
-    .btn-secondary:hover { background: rgba(48, 45, 45, 0.95); }
-    .colophon {
-      position: relative; z-index: 5; width: 100%; max-width: 1120px; margin: 0 auto;
-      padding-top: 22px; border-top: 1px solid rgba(255, 249, 239, 0.16);
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
-      font-size: 13px; color: #cfc5bc;
+    .surface-btn[aria-pressed="true"] {
+      background: var(--bay-row-active);
+      color: var(--bay-paper);
     }
-    .colophon a:hover { color: var(--bay-paper); text-decoration: underline; }
-
-    @media (max-width: 960px) {
-      .topbar { padding: 0 16px; }
-      .nav-links { display: none; }
-      .ch-draft { padding: 76px 20px 32px; }
-      .draft-stage { height: auto; flex-direction: column; gap: 20px; padding: 12px 0; }
-      .draft-v1, .draft-v2, .draft-h1, .draft-h2, .draft-blueprint-box { display: none; }
-      .draft-left-col, .draft-right-col { position: static; transform: none; text-align: center; }
-      .draft-right-col { flex-direction: row; gap: 16px; justify-content: center; }
-      .search-pill { height: 60px; padding: 6px 6px 6px 18px; gap: 10px; }
-      .search-pill input { font-size: 15px; }
-      .search-go { width: 48px; height: 48px; }
-      .ch-surf { min-height: 300px; padding: 20px 16px 36px; }
-      .dock-bar { height: 108px; padding: 0 14px; }
-      .dock-tile:nth-child(1), .dock-tile:nth-child(2), .dock-tile:nth-child(8), .dock-tile:nth-child(9) { display: none; }
-      .dock-tile { width: 64px; height: 64px; border-radius: 16px; }
-      .dock-center-slot { width: 84px; height: 84px; border-radius: 20px; }
-      .dock-center-tile { width: 70px; height: 70px; border-radius: 16px; }
-      .ch-hardware, .ch-phones { grid-template-columns: 1fr; }
-      .hw-left { border-right: none; border-bottom: 1px solid rgba(255,249,239,0.12); padding: 24px 20px 44px; }
-      .hw-right { padding: 24px 20px 44px; }
-      .kb-well { width: 92px; height: 92px; }
-      .kb-cap { width: 88px; height: 86px; font-size: 42px; }
-      .kb-orange-prism { width: 92px; height: 92px; }
-      .stack-rail { grid-template-columns: 1fr; text-align: center; justify-items: center; }
-      .stack-words { width: 100%; padding: 20px 24px; }
-      .spec-strip { grid-template-columns: repeat(2, 1fr); }
+    .specimen[data-surface="paper"] .surface-btn[aria-pressed="true"] {
+      background: var(--bay-ink);
+      color: var(--bay-paper);
+    }
+    .specimen[data-surface="orange"] .surface-btn[aria-pressed="true"] {
+      background: var(--bay-type-dark);
+      color: var(--bay-paper);
+    }
+    .swatch-dot {
+      width: 10px; height: 10px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
     }
 
+    /* Editorial Index Strip at Bottom of Hero */
+    .index-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--bay-line);
+    }
+    .index-cell {
+      padding: 20px 20px 22px 0;
+      border-right: 1px solid var(--bay-line);
+    }
+    .index-cell:not(:first-child) { padding-left: 20px; }
+    .index-cell:last-child { border-right: 0; padding-right: 0; }
+    .index-num {
+      font-family: var(--bay-font-mono);
+      font-size: 11px; font-weight: 700; color: var(--bay-orange-contrast);
+      letter-spacing: 0.04em;
+    }
+    .index-val {
+      margin-top: 6px;
+      font-size: 16px; font-weight: 700; color: var(--bay-ink);
+      letter-spacing: -0.03em;
+    }
+    .index-note {
+      margin-top: 2px;
+      font-size: 13px; color: #544d49;
+    }
+
+    /* ================================================================
+       BAND 2 — VERMILION EDITORIAL MANIFESTO (#f65225 / #360f0c)
+       ================================================================ */
+    .manifesto {
+      background: var(--bay-orange);
+      color: var(--bay-type-dark);
+      padding: 84px 0;
+    }
+    .manifesto-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 56px;
+      align-items: start;
+    }
+    .manifesto-kicker {
+      font-family: var(--bay-font-mono);
+      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--bay-ink);
+      margin-bottom: 18px;
+    }
+    .manifesto-title {
+      margin: 0;
+      font-family: var(--bay-font-display);
+      font-weight: 900;
+      font-size: clamp(38px, 4.8vw, 66px);
+      line-height: 0.96;
+      letter-spacing: var(--bay-tracking-display);
+      color: var(--bay-type-dark);
+    }
+    .axiom-list {
+      list-style: none; margin: 0; padding: 0;
+      border-top: 1px solid rgba(54, 15, 12, 0.24);
+    }
+    .axiom-item {
+      display: grid; grid-template-columns: 44px 1fr; gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(54, 15, 12, 0.24);
+    }
+    .axiom-idx {
+      font-family: var(--bay-font-mono);
+      font-size: 13px; font-weight: 700; color: var(--bay-ink);
+      padding-top: 3px;
+    }
+    .axiom-heading {
+      margin: 0;
+      font-size: 18px; font-weight: 800; color: var(--bay-type-dark);
+      letter-spacing: -0.03em;
+    }
+    .axiom-body {
+      margin: 6px 0 0;
+      font-size: 15px; line-height: 1.5; color: var(--bay-ink);
+    }
+
+    /* ================================================================
+       BAND 3 — INTERACTIVE TOKEN LEDGER (#100f10)
+       ================================================================ */
+    .tokens-band {
+      background: var(--bay-ink);
+      color: var(--bay-paper);
+      padding: 96px 0;
+    }
+    .section-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 24px; flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .section-kicker {
+      font-family: var(--bay-font-mono);
+      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--bay-muted);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      margin: 0;
+      font-family: var(--bay-font-display);
+      font-weight: 900;
+      font-size: clamp(32px, 4vw, 52px);
+      line-height: 1.0;
+      letter-spacing: var(--bay-tracking-display);
+    }
+    .section-desc {
+      margin: 0; max-width: 420px;
+      font-size: 15px; line-height: 1.5; color: var(--bay-muted);
+    }
+
+    .ledger-shell {
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .ledger-rail {
+      background: var(--bay-chassis);
+      border-radius: 16px;
+      padding: 10px;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .rail-btn {
+      width: 100%; min-height: 44px; padding: 0 14px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 14px; font-weight: 600; color: var(--bay-muted);
+      text-align: left;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    .rail-btn:hover { background: rgba(255, 249, 239, 0.06); color: var(--bay-paper); }
+    .rail-btn[aria-selected="true"] {
+      background: var(--bay-row-active);
+      color: var(--bay-paper);
+    }
+    .rail-count {
+      font-family: var(--bay-font-mono); font-size: 11.5px; color: #cbc5c2;
+    }
+
+    .ledger-panel {
+      background: var(--bay-chassis);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 44px minmax(170px, 1.2fr) minmax(130px, 1fr) minmax(140px, 1.2fr) auto;
+      gap: 16px;
+      align-items: center;
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(255, 249, 239, 0.08);
+      transition: background-color 140ms ease;
+    }
+    .ledger-row:last-child { border-bottom: 0; }
+    .ledger-row:hover { background: rgba(255, 249, 239, 0.04); }
+    .tok-swatch {
+      width: 36px; height: 36px; border-radius: 9px;
+      border: 1px solid rgba(255, 249, 239, 0.18);
+      flex-shrink: 0;
+    }
+    .tok-var {
+      font-family: var(--bay-font-mono); font-size: 13px; font-weight: 700;
+      color: var(--bay-paper);
+    }
+    .tok-val {
+      font-family: var(--bay-font-mono); font-size: 12.5px; color: #cbc5c2;
+    }
+    .tok-role {
+      font-size: 13.5px; color: var(--bay-muted);
+    }
+    .copy-btn {
+      min-height: 44px; padding: 0 14px; border-radius: 999px;
+      background: rgba(255, 249, 239, 0.09); color: var(--bay-paper);
+      font-family: var(--bay-font-mono); font-size: 12px; font-weight: 600;
+      transition: background-color 140ms ease;
+    }
+    .copy-btn:hover { background: var(--bay-row-active); }
+    .copy-btn[data-copied="true"] {
+      background: var(--bay-orange-contrast); color: var(--bay-paper);
+    }
+    .live-status {
+      margin-top: 14px; min-height: 22px;
+      font-family: var(--bay-font-mono); font-size: 12.5px; color: var(--bay-muted);
+    }
+
+    /* ================================================================
+       BAND 4 — TACTILE ANATOMY & TYPOGRAPHY SPECIMEN (#fff9ef)
+       ================================================================ */
+    .anatomy-band {
+      background: var(--bay-paper);
+      color: var(--bay-ink);
+      padding: 96px 0;
+      border-bottom: 1px solid var(--bay-line);
+    }
+    .anatomy-band .section-kicker { color: #574f4b; }
+    .anatomy-band .section-desc { color: #4a4340; }
+
+    .anatomy-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: stretch;
+    }
+    .panel-dark {
+      background: var(--bay-chassis);
+      color: var(--bay-paper);
+      border-radius: 20px;
+      padding: 28px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+      box-shadow: var(--bay-shadow-frame);
+    }
+    .panel-light {
+      background: var(--bay-phone-light);
+      color: var(--bay-ink);
+      border-radius: 20px;
+      padding: 28px;
+      border: 1px solid var(--bay-line);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+    }
+    .panel-eyebrow {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font-family: var(--bay-font-mono); font-size: 11.5px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      opacity: 0.72;
+    }
+    .cmd-list {
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .cmd-row {
+      width: 100%; min-height: 52px; padding: 10px 14px;
+      border-radius: 11px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      text-align: left; color: var(--bay-paper);
+      transition: background-color 140ms ease;
+    }
+    .cmd-row:hover { background: rgba(255, 249, 239, 0.06); }
+    .cmd-row[aria-pressed="true"] { background: var(--bay-row-active); }
+    .cmd-left { display: flex; align-items: center; gap: 12px; }
+    .cmd-check {
+      width: 18px; height: 18px; border-radius: 999px;
+      display: grid; place-items: center;
+      background: rgba(255, 249, 239, 0.1);
+      color: transparent; flex-shrink: 0;
+    }
+    .cmd-row[aria-pressed="true"] .cmd-check {
+      background: var(--bay-paper); color: var(--bay-ink);
+    }
+    .cmd-title { font-size: 14.5px; font-weight: 700; }
+    .cmd-sub { font-size: 12.5px; color: var(--bay-muted); margin-top: 2px; }
+    .keycap-pair { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .keycap {
+      min-width: 28px; height: 28px; padding: 0 7px; border-radius: 7px;
+      background: var(--bay-key-top);
+      color: var(--bay-paper);
+      font-family: var(--bay-font-mono); font-size: 11.5px; font-weight: 700;
+      display: inline-grid; place-items: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 3px 0 var(--bay-key-well);
+      transition: transform 100ms ease, background-color 100ms ease;
+    }
+    .cmd-row:active .keycap,
+    .cmd-row[aria-pressed="true"] .keycap {
+      background: var(--bay-key-pressed);
+      transform: translateY(1px);
+    }
+    .cmd-readout {
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 249, 239, 0.1);
+      font-family: var(--bay-font-mono); font-size: 12.5px; color: #cbc5c2;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Typography Specimen Rows */
+    .type-rows { display: flex; flex-direction: column; }
+    .type-row {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--bay-line);
+    }
+    .type-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .type-meta {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-family: var(--bay-font-mono); font-size: 11.5px; color: #574f4b;
+      margin-bottom: 8px;
+    }
+    .sample-display {
+      font-family: var(--bay-font-display); font-weight: 900;
+      font-size: clamp(28px, 3vw, 40px); line-height: 0.98;
+      letter-spacing: var(--bay-tracking-display);
+    }
+    .sample-ui {
+      font-family: var(--bay-font-sans); font-weight: 600;
+      font-size: 20px; line-height: 1.3;
+      letter-spacing: var(--bay-tracking-ui);
+    }
+    .sample-mono {
+      font-family: var(--bay-font-mono); font-weight: 600;
+      font-size: 15px; line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+      color: #3f3834;
+    }
+
+    /* ================================================================
+       BAND 5 — ARCHITECTURE, EXPORTS & INSTALL (#100f10)
+       ================================================================ */
+    .install-band {
+      background: var(--bay-ink);
+      color: var(--bay-paper);
+      padding: 96px 0;
+    }
+    .install-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: 40px;
+      align-items: start;
+    }
+    .export-table {
+      width: 100%; border-collapse: collapse;
+      border-top: 1px solid rgba(255, 249, 239, 0.14);
+    }
+    .export-table th, .export-table td {
+      padding: 14px 12px 14px 0;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 249, 239, 0.1);
+      font-size: 14px;
+    }
+    .export-table th {
+      font-family: var(--bay-font-mono); font-size: 11.5px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em; color: var(--bay-muted);
+    }
+    .export-path {
+      font-family: var(--bay-font-mono); font-size: 13px; font-weight: 700;
+      color: var(--bay-paper);
+    }
+    .export-desc { color: #cbc5c2; }
+
+    .code-box {
+      background: var(--bay-chassis);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .code-tabs {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(255, 249, 239, 0.1);
+      flex-wrap: wrap;
+    }
+    .tab-group { display: flex; align-items: center; gap: 4px; }
+    .code-tab {
+      min-height: 44px; padding: 0 14px; border-radius: 9px;
+      font-family: var(--bay-font-mono); font-size: 12.5px; font-weight: 700;
+      color: var(--bay-muted);
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    .code-tab:hover { color: var(--bay-paper); background: rgba(255, 249, 239, 0.06); }
+    .code-tab[aria-selected="true"] {
+      background: var(--bay-row-active); color: var(--bay-paper);
+    }
+    .code-pre {
+      margin: 0; padding: 24px 22px;
+      font-family: var(--bay-font-mono);
+      font-size: 13.5px; line-height: 1.65;
+      color: var(--bay-paper);
+      overflow-x: auto;
+    }
+    .code-comment { color: var(--bay-muted); }
+
+    /* ================================================================
+       BAND 6 — EDITORIAL COLOPHON FOOTER (#fff9ef)
+       ================================================================ */
+    .footer {
+      background: var(--bay-paper);
+      color: var(--bay-ink);
+      padding: 72px 0 48px;
+    }
+    .footer-top {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 32px; flex-wrap: wrap;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--bay-line);
+    }
+    .footer-wordmark {
+      display: flex; align-items: center; gap: 18px;
+      font-family: var(--bay-font-display); font-weight: 900;
+      font-size: clamp(44px, 7vw, 92px); line-height: 0.9;
+      letter-spacing: var(--bay-tracking-display);
+    }
+    .footer-links {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-size: 14px; font-weight: 700;
+    }
+    .footer-links a {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
+      border-radius: 999px;
+      background: rgba(16, 15, 16, 0.06);
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+    .footer-links a:hover { background: var(--bay-ink); color: var(--bay-paper); }
+    .footer-bottom {
+      padding-top: 22px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap;
+      font-family: var(--bay-font-mono); font-size: 12px; color: #544d49;
+    }
+
+    /* ================================================================
+       RESPONSIVE
+       ================================================================ */
+    @media (max-width: 1024px) {
+      .hero-grid,
+      .manifesto-grid,
+      .ledger-shell,
+      .anatomy-grid,
+      .install-grid {
+        grid-template-columns: 1fr;
+      }
+      .index-strip { grid-template-columns: repeat(2, 1fr); }
+      .index-cell:nth-child(2) { border-right: 0; padding-right: 0; }
+      .index-cell:nth-child(3) { padding-left: 0; border-top: 1px solid var(--bay-line); }
+      .index-cell:nth-child(4) { border-top: 1px solid var(--bay-line); }
+      .ledger-rail { flex-direction: row; overflow-x: auto; }
+      .rail-btn { width: auto; white-space: nowrap; gap: 10px; }
+    }
+    @media (max-width: 720px) {
+      .wrap { padding: 0 20px; }
+      .nav { display: none; }
+      .hero { padding-top: 36px; }
+      .hero-meta-bar { margin-bottom: 28px; }
+      .hero-grid { padding-bottom: 44px; gap: 32px; }
+      .index-strip { grid-template-columns: 1fr; }
+      .index-cell,
+      .index-cell:not(:first-child),
+      .index-cell:nth-child(3) {
+        padding: 16px 0; border-right: 0; border-top: 1px solid var(--bay-line);
+      }
+      .index-cell:first-child { border-top: 0; }
+      .manifesto, .tokens-band, .anatomy-band, .install-band { padding: 64px 0; }
+      .ledger-row {
+        grid-template-columns: 36px 1fr auto;
+        gap: 10px 12px;
+      }
+      .tok-val, .tok-role { grid-column: 2 / 4; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .marquee-track { animation: none !important; }
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="topbar">
-    <a class="brand" href="#draft">
-      <span class="brand-tile">
-        <svg width="18" height="18" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <rect x="9" y="9" width="22" height="22" stroke="#fff9ef" stroke-width="2.6"/>
-          <path d="M20 5v30M5 20h30" stroke="#f65225" stroke-width="2.6"/>
-        </svg>
-      </span>
-      <span>Keyline</span>
-    </a>
-    <nav class="nav-links" aria-label="Chapters">
-      <a href="#draft">Studio</a>
-      <a href="#dock">Formats</a>
-      <a href="#hardware">Shortcuts</a>
-      <a href="#workflow">Workflow</a>
-      <a href="#specs">Specs</a>
-    </nav>
-    <a class="nav-cta" href="#specs">Download v2.4</a>
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="baystyle home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 40 40" fill="none">
+            <polygon points="7,11 23,11 16,29 7,29" fill="#fff9ef" />
+            <polygon points="26,11 33,11 33,29 19,29" fill="#f65225" />
+          </svg>
+        </span>
+        <span>baystyle</span>
+        <span class="brand-ver">v2.0.0</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#manifesto">Principles</a>
+        <a href="#tokens">Tokens</a>
+        <a href="#anatomy">Anatomy</a>
+        <a href="#install">Install</a>
+        <a href="./spec/">7-Chapter Demo</a>
+      </nav>
+
+      <a class="nav-cta" href="#install">
+        <span>npm i baystyle</span>
+      </a>
+    </div>
   </header>
 
-  <main id="main-content">
-    <!-- CHAPTER 01: ARCHITECTURAL DRAFT HERO + GIANT COMMAND PILL -->
-    <section class="ch-draft" id="draft">
-      <div class="chapter-bar on-light">
-        <span class="chapter-tag">01 / Keyline Release 2.4</span>
-        <span class="chapter-meta">macOS · Web · STEP · Figma · PDF/X-4</span>
-      </div>
-
-      <div class="draft-stage">
-        <div class="draft-v1"></div><div class="draft-v2"></div>
-        <div class="draft-h1"></div><div class="draft-h2"></div>
-        <div class="draft-blueprint-box"></div>
-
-        <div class="draft-left-col">
-          <h1>Keyline</h1>
-          <p>Review every pixel and millimeter in one center-cut studio—built for industrial and interface teams.</p>
+  <main id="main">
+    <!-- ============================================================
+         BAND 1: EDITORIAL POSTER HERO (#fff9ef)
+         ============================================================ -->
+    <section id="top" class="hero" aria-labelledby="hero-heading">
+      <div class="wrap">
+        <div class="hero-meta-bar">
+          <span class="hero-meta-left">
+            <span class="dot-vermilion" aria-hidden="true"></span>
+            <span>Editorial Design System · Web &amp; HyperFrames</span>
+          </span>
+          <span class="mono">APACHE-2.0 · ZERO RUNTIME BLOAT</span>
         </div>
 
-        <div class="hero-prism" role="img" aria-label="Keyline precision caliper mark">
-          <svg width="82" height="82" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-            <rect x="8" y="8" width="24" height="24" stroke="#fff9ef" stroke-width="2.4"/>
-            <path d="M20 4v32M4 20h32" stroke="#f65225" stroke-width="2.4"/>
-          </svg>
-        </div>
-
-        <div class="draft-right-col">
-          <span>Inspect</span>
-          <span>Redline</span>
-          <span>Sign Off</span>
-        </div>
-      </div>
-
-      <div class="search-pill-wrap">
-        <form class="search-pill" id="keyline-search-form" role="search">
-          <input id="keyline-search-input" type="search" placeholder="Jump to tolerance, redline diff, mobile proof, or pricing" aria-label="Jump to Keyline feature or spec" />
-          <button class="search-go" type="submit" aria-label="Jump to matching section">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff9ef" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14M13 5l7 7-7 7"/>
-            </svg>
-          </button>
-        </form>
-        <div class="search-meta">
-          <span>±0.05 mm CAD Tolerance Lock</span>
-          <span>Zero Slide Decks</span>
-          <span>Signed Factory Handover</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- CHAPTER 02: FULL-BLEED COAST HORIZON + FLOATING GLASS FORMAT DOCK -->
-    <section class="ch-surf" id="dock">
-      <canvas class="plate-bg" data-plate="coast" width="480" height="230"></canvas>
-      <div class="chapter-bar on-plate">
-        <span class="chapter-tag">02 / Unified Native Formats</span>
-        <span class="chapter-meta" id="dock-status">STEP · DXF · Figma · PDF/X-4 · Tokens</span>
-      </div>
-
-      <div class="dock-bar" role="group" aria-label="Supported Keyline studio formats">
-        <button class="dock-tile t-cobalt" type="button" data-tool="STEP 3D — Native B-Rep clearance inspection" aria-label="STEP 3D format"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff9ef" stroke-width="2.1" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></button>
-        <button class="dock-tile t-emerald" type="button" data-tool="Figma — Live frame overlay &amp; token parity" aria-label="Figma format"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff9ef" stroke-width="2.1" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></button>
-        <button class="dock-tile t-plum" type="button" data-tool="PDF/X-4 — CMYK overprint &amp; 3mm bleed proof" aria-label="PDF/X-4 format"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff9ef" stroke-width="2.1" aria-hidden="true"><path d="M12 4L20 19H4L12 4Z"/></svg></button>
-        <button class="dock-tile t-cyan" type="button" data-tool="DXF — 2D laser &amp; CNC toolpath redlines" aria-label="DXF format"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff9ef" stroke-width="2.1" aria-hidden="true"><path d="M4 8h16M4 16h10"/></svg></button>
-
-        <div class="dock-center-slot">
-          <div class="dock-center-tile" role="img" aria-label="Keyline center studio hub">
-            <svg width="54" height="54" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-              <rect x="8" y="8" width="24" height="24" stroke="#fff9ef" stroke-width="2.4"/>
-              <path d="M20 4v32M4 20h32" stroke="#f65225" stroke-width="2.4"/>
-            </svg>
+        <div class="hero-grid">
+          <div>
+            <h1 id="hero-heading" class="hero-title">
+              Editorial contrast.<br />
+              <span class="accent-word">Hardware</span> discipline.
+            </h1>
+            <p class="hero-lead">
+              <strong>baystyle</strong> is a strict visual contract built on deep ink (<code>#100f10</code>), warm cream paper (<code>#fff9ef</code>), and vermilion orange (<code>#f65225</code>) — shipping CSS tokens, a Tailwind preset, and 9 SSR-ready React primitives without generic SaaS clutter.
+            </p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="#tokens">Explore Live Tokens</a>
+              <a class="btn-secondary" href="https://github.com/Indosaram/baystyle">View on GitHub</a>
+            </div>
           </div>
-        </div>
 
-        <button class="dock-tile t-amber" type="button" data-tool="Git SHA — Deterministic revision diffing" aria-label="Git SHA revision diff"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff9ef" stroke-width="2.1" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
-        <button class="dock-tile t-rose" type="button" data-tool="Pantone — Spot ink &amp; anodized finish swatch" aria-label="Pantone swatch check"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff9ef" stroke-width="2.1" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-        <button class="dock-tile t-teal" type="button" data-tool="JSON Spec — Automated CI tolerance gate" aria-label="JSON spec manifest"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff9ef" stroke-width="2.1" aria-hidden="true"><polygon points="12 3 21 12 12 21 3 12"/></svg></button>
-        <button class="dock-tile t-slate" type="button" data-tool="Archive — SHA-256 signed factory handover" aria-label="Signed archive export"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff9ef" stroke-width="2.1" aria-hidden="true"><rect x="4" y="7" width="16" height="10" rx="5"/></svg></button>
-      </div>
-    </section>
-
-    <!-- CHAPTER 03: VERMILION ARIAL BLACK MARQUEE + BRUTALIST BITS WALL -->
-    <section class="ch-type" aria-label="Keyline manifesto">
-      <div class="marquee-track">
-        <span>KEYLINE &nbsp; ZERO SLIDE DECKS &nbsp; SHIP ON SPEC &nbsp;</span>
-        <span>KEYLINE &nbsp; ZERO SLIDE DECKS &nbsp; SHIP ON SPEC &nbsp;</span>
-      </div>
-    </section>
-
-    <section class="ch-bits" aria-label="Precision visual grammar">
-      <div class="bits-row">
-        <div class="bit-cell" style="flex:1.2">R</div>
-        <div class="bit-cell" style="flex:0.9">E</div>
-        <div class="bit-cell is-orange" style="flex:1.4">D</div>
-        <div class="bit-cell" style="flex:1.1">L</div>
-        <div class="bit-cell" style="flex:0.8">I</div>
-        <div class="bit-cell" style="flex:1.3">N</div>
-        <div class="bit-cell" style="flex:0.9">E</div>
-        <div class="bit-cell is-ink" style="flex:0.7">—</div>
-        <div class="bit-cell" style="flex:1.1">C</div>
-        <div class="bit-cell is-orange" style="flex:1.2">A</div>
-        <div class="bit-cell" style="flex:1.0">D</div>
-      </div>
-      <div class="bits-row">
-        <div class="bit-cell is-orange" style="flex:1.1">P</div>
-        <div class="bit-cell is-orange" style="flex:0.9">R</div>
-        <div class="bit-cell is-orange" style="flex:1.3">E</div>
-        <div class="bit-cell is-orange" style="flex:0.85">C</div>
-        <div class="bit-cell is-orange" style="flex:1.15">I</div>
-        <div class="bit-cell is-ink" style="flex:1.25">
-          <svg width="46" height="46" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-            <rect x="8" y="8" width="24" height="24" stroke="#fff9ef" stroke-width="2.4"/>
-            <path d="M20 4v32M4 20h32" stroke="#f65225" stroke-width="2.4"/>
-          </svg>
-        </div>
-        <div class="bit-cell is-orange" style="flex:1.05">S</div>
-        <div class="bit-cell is-orange" style="flex:1.15">I</div>
-        <div class="bit-cell is-orange" style="flex:0.95">O</div>
-        <div class="bit-cell is-orange" style="flex:1.35">N</div>
-      </div>
-      <div class="bits-row">
-        <div class="bit-cell" style="flex:1.3">S</div>
-        <div class="bit-cell" style="flex:0.95">H</div>
-        <div class="bit-cell" style="flex:1.1">I</div>
-        <div class="bit-cell is-orange" style="flex:0.9">P</div>
-        <div class="bit-cell is-ink" style="flex:0.8">+</div>
-        <div class="bit-cell" style="flex:1.2">O</div>
-        <div class="bit-cell" style="flex:0.9">N</div>
-        <div class="bit-cell is-ink" style="flex:0.8">+</div>
-        <div class="bit-cell is-orange" style="flex:1.15">S</div>
-        <div class="bit-cell" style="flex:1.0">P</div>
-        <div class="bit-cell" style="flex:1.1">E</div>
-        <div class="bit-cell" style="flex:0.95">C</div>
-      </div>
-    </section>
-
-    <!-- CHAPTER 04: DARK HARDWARE CUT (DUSK ⌘K CHASSIS + CORAL MERIDIAN COMMANDS) -->
-    <section class="ch-hardware" id="hardware">
-      <div class="hw-left">
-        <canvas class="plate-bg" data-plate="dusk" width="720" height="680"></canvas>
-        <div class="chapter-bar on-plate">
-          <span class="chapter-tag">03 / Keyboard-First Review</span>
-        </div>
-
-        <div class="hw-left-stage">
-          <div class="kb-chassis">
-            <div class="kb-well"><button class="kb-cap" id="btn-cmd" type="button" aria-label="Previous command">⌘</button></div>
-            <div class="kb-well"><button class="kb-cap" id="btn-k" type="button" aria-label="Next command">K</button></div>
-            <div class="kb-orange-prism" role="img" aria-label="Keyline hardware accent tile">
-              <svg width="60" height="60" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-                <rect x="8" y="8" width="24" height="24" stroke="#fff9ef" stroke-width="2.4"/>
-                <path d="M20 4v32M4 20h32" stroke="#100f10" stroke-width="2.4"/>
+          <aside class="specimen" id="hero-specimen" data-surface="ink" aria-label="Interactive surface contrast specimen">
+            <div class="specimen-head">
+              <span class="specimen-label" id="specimen-token">--bay-chassis · #151419</span>
+              <span class="specimen-ratio" id="specimen-ratio">17.8:1 AAA</span>
+            </div>
+            <div class="specimen-stage">
+              <div>
+                <div class="specimen-glyph">Aa</div>
+                <div class="specimen-sub" id="specimen-meta">Ink #fff9ef · Tracking -0.043em</div>
+              </div>
+              <svg width="72" height="72" viewBox="0 0 40 40" fill="none" role="img" aria-label="baystyle Split-Prism Aperture mark">
+                <polygon points="4,9 23,9 15,31 4,31" fill="currentColor" />
+                <polygon points="27,9 36,9 36,31 19,31" fill="#f65225" id="specimen-prism-accent" />
               </svg>
             </div>
-          </div>
-
-          <div class="hw-caption">
-            <strong>Sub-12ms Command Switching</strong>
-            <span>Press ⌘K or click any inspection row to verify clearances, contrast, diffs, and factory exports without touching a menu.</span>
-          </div>
+            <div class="specimen-switcher" role="group" aria-label="Switch specimen surface">
+              <button class="surface-btn" type="button" data-pick="ink" aria-pressed="true">
+                <span class="swatch-dot" style="background:#151419"></span>Ink
+              </button>
+              <button class="surface-btn" type="button" data-pick="paper" aria-pressed="false">
+                <span class="swatch-dot" style="background:#fff9ef"></span>Cream
+              </button>
+              <button class="surface-btn" type="button" data-pick="orange" aria-pressed="false">
+                <span class="swatch-dot" style="background:#f65225"></span>Vermilion
+              </button>
+            </div>
+          </aside>
         </div>
-      </div>
 
-      <div class="hw-right">
-        <div class="chapter-bar on-plate">
-          <span class="chapter-tag">04 / Live Inspection Palette</span>
-        </div>
-        <svg class="globe-bg" id="globe-svg" viewBox="0 0 800 680" fill="none" preserveAspectRatio="none" aria-hidden="true"></svg>
-
-        <div class="cmd-list" id="cmd-list">
-          <button class="cmd-row" type="button" data-idx="0" aria-pressed="false">
-            <span><strong>Tolerance Lock (±0.05 mm)</strong><span class="cmd-sub">42 CNC chamfer &amp; boss clearances verified on 6061-T6</span></span>
-            <span class="cmd-kbd">⌘ 1</span>
-          </button>
-          <button class="cmd-row is-active" type="button" data-idx="1" aria-pressed="true">
-            <span><strong>Revision Diff (v04.1 → v04.2)</strong><span class="cmd-sub">3 sub-pixel delta callouts bound to git SHA 64fd964</span></span>
-            <span class="cmd-kbd">⌘ K</span>
-          </button>
-          <button class="cmd-row" type="button" data-idx="2" aria-pressed="false">
-            <span><strong>Type &amp; Contrast Audit</strong><span class="cmd-sub">WCAG AAA 18.1:1 body · 0 orphan hex tokens detected</span></span>
-            <span class="cmd-kbd">⌘ 3</span>
-          </button>
-          <button class="cmd-row" type="button" data-idx="3" aria-pressed="false">
-            <span><strong>Signed Factory Handover</strong><span class="cmd-sub">Export PDF/X-4, STEP, and SHA-256 spec manifest</span></span>
-            <span class="cmd-kbd">⌘ 4</span>
-          </button>
+        <div class="index-strip" aria-label="System metrics">
+          <div class="index-cell">
+            <div class="index-num">01 / TOKENS</div>
+            <div class="index-val">CSS, JSON &amp; TS</div>
+            <div class="index-note">Single v2 contract synced across every target</div>
+          </div>
+          <div class="index-cell">
+            <div class="index-num">02 / PRIMITIVES</div>
+            <div class="index-val">9 SSR Components</div>
+            <div class="index-note">Zero-hydration-surprise React &amp; CSS layers</div>
+          </div>
+          <div class="index-cell">
+            <div class="index-num">03 / CONTRAST</div>
+            <div class="index-val">WCAG AA / AAA</div>
+            <div class="index-note">Dedicated <code>#d13d14</code> accessible CTA token</div>
+          </div>
+          <div class="index-cell">
+            <div class="index-num">04 / MOTION</div>
+            <div class="index-val">GPU-Composited</div>
+            <div class="index-note">Transform &amp; opacity only, reduced-motion safe</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- CHAPTER 05: FULL-BLEED RASTER MESH + WORKFLOW STACK RAIL -->
-    <section class="ch-raster" id="workflow">
-      <canvas class="plate-bg" data-plate="raster" width="640" height="360"></canvas>
-      <div class="chapter-bar on-plate">
-        <span class="chapter-tag">05 / Deterministic Review Pipeline</span>
-        <span class="chapter-meta">Import → Redline → Tooling Lock</span>
-      </div>
-
-      <div class="stack-rail">
-        <div class="stack-prism" role="img" aria-label="Keyline workflow anchor">
-          <svg width="88" height="88" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-            <rect x="8" y="8" width="24" height="24" stroke="#fff9ef" stroke-width="2.4"/>
-            <path d="M20 4v32M4 20h32" stroke="#f65225" stroke-width="2.4"/>
-          </svg>
+    <!-- ============================================================
+         BAND 2: VERMILION EDITORIAL MANIFESTO (#f65225 / #360f0c)
+         ============================================================ -->
+    <section id="manifesto" class="manifesto" aria-labelledby="manifesto-heading">
+      <div class="wrap manifesto-grid">
+        <div>
+          <div class="manifesto-kicker">DESIGN.md · Core Contract</div>
+          <h2 id="manifesto-heading" class="manifesto-title">
+            Color is structure,<br />not decoration.
+          </h2>
         </div>
-        <div class="stack-words">
-          <div class="sw-3">CAD Import</div>
-          <div class="sw-2">Redline Pins</div>
-          <div class="sw-1">Tolerance Gate</div>
-          <div class="sw-0">Keyline Studio</div>
-          <div class="sw-1">Revision Diff</div>
-          <div class="sw-2">CMYK Proof</div>
-          <div class="sw-3">Factory Lock</div>
+
+        <ol class="axiom-list">
+          <li class="axiom-item">
+            <span class="axiom-idx">01</span>
+            <div>
+              <h3 class="axiom-heading">Alternate Warm Cream &amp; Deep Ink</h3>
+              <p class="axiom-body">Every band switches cleanly between <code>#fff9ef</code> architectural paper and <code>#100f10</code> deep ink to establish visual pacing without heavy drop-shadow card walls.</p>
+            </div>
+          </li>
+          <li class="axiom-item">
+            <span class="axiom-idx">02</span>
+            <div>
+              <h3 class="axiom-heading">Tonal Washes Over Neon Borders</h3>
+              <p class="axiom-body">Selected rows and active controls communicate state through <code>#302d2d</code> surface washes and alpha hairlines. Colored edges are reserved strictly for keyboard <code>:focus-visible</code> rings.</p>
+            </div>
+          </li>
+          <li class="axiom-item">
+            <span class="axiom-idx">03</span>
+            <div>
+              <h3 class="axiom-heading">Tight Editorial Type &amp; Crisp SVGs</h3>
+              <p class="axiom-body"><code>Arial Black</code> at <code>-0.043em</code> carries display headlines, <code>Helvetica Neue</code> at <code>-0.037em</code> carries interface copy, and tabular monospace locks every metric into vertical alignment.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         BAND 3: INTERACTIVE TOKEN LEDGER (#100f10)
+         ============================================================ -->
+    <section id="tokens" class="tokens-band" aria-labelledby="tokens-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">tokens/tokens.css · Live Contract</div>
+            <h2 id="tokens-heading" class="section-title">Token Ledger</h2>
+          </div>
+          <p class="section-desc">
+            Inspect every core color, hardware surface, and typographic token in <code>baystyle</code> v2. Click any row to copy the CSS custom property directly.
+          </p>
+        </div>
+
+        <div class="ledger-shell">
+          <div class="ledger-rail" role="tablist" aria-label="Token categories">
+            <button class="rail-btn" type="button" role="tab" id="tab-core" aria-selected="true" data-cat="core">
+              <span>Core Palette</span><span class="rail-count">07</span>
+            </button>
+            <button class="rail-btn" type="button" role="tab" id="tab-hardware" aria-selected="false" data-cat="hardware">
+              <span>Hardware Surfaces</span><span class="rail-count">06</span>
+            </button>
+            <button class="rail-btn" type="button" role="tab" id="tab-type" aria-selected="false" data-cat="type">
+              <span>Typography</span><span class="rail-count">05</span>
+            </button>
+          </div>
+
+          <div>
+            <div class="ledger-panel" id="ledger-panel" role="tabpanel" aria-labelledby="tab-core"></div>
+            <div class="live-status" id="copy-status" aria-live="polite">Select a token to copy its CSS variable.</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- CHAPTER 06: DUAL EDGE-CLIPPED MOBILE HARDWARE (FIELD SIGN-OFF) -->
-    <section class="ch-phones" aria-labelledby="phones-heading">
-      <h2 id="phones-heading" class="sr-only">Mobile Field Sign-Off in Light and Dark Modes</h2>
-      <div class="phone-side is-light">
-        <div class="chapter-bar on-light">
-          <span class="chapter-tag">06 / Studio Floor · Light Proof</span>
+    <!-- ============================================================
+         BAND 4: TACTILE ANATOMY & TYPOGRAPHY SPECIMEN (#fff9ef)
+         ============================================================ -->
+    <section id="anatomy" class="anatomy-band" aria-labelledby="anatomy-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Surface &amp; Type Anatomy</div>
+            <h2 id="anatomy-heading" class="section-title">Built for Tactile Clarity</h2>
+          </div>
+          <p class="section-desc">
+            Interactive states rely on tonal depth and mechanical keycap feedback rather than glowing outlines.
+          </p>
         </div>
-        <div class="iphone-shell">
-          <div class="iphone-screen is-light">
-            <div class="iphone-banner">
-              <canvas class="plate-bg" data-plate="coast" width="480" height="270"></canvas>
-              <div class="iphone-island"></div>
-            </div>
-            <div class="iphone-body">
-              <div class="iphone-avatar" role="img" aria-label="Koto Acoustics badge">
-                <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-                  <rect x="8" y="8" width="24" height="24" stroke="#fff9ef" stroke-width="2.4"/>
-                  <path d="M20 4v32M4 20h32" stroke="#f65225" stroke-width="2.4"/>
-                </svg>
+
+        <div class="anatomy-grid">
+          <!-- Left: Tonal Command List & Keycap Spec -->
+          <div class="panel-dark">
+            <div>
+              <div class="panel-eyebrow">
+                <span>Tonal State Grammar</span>
+                <span>--bay-row-active · #302d2d</span>
               </div>
-              <div class="iphone-row"><span class="iphone-pill">Approve</span></div>
-              <h3>Koto EVT-04</h3>
-              <div class="handle">Sora Takahashi · Enclosure Rev 4.2</div>
-              <p>±0.03 mm speaker grille chamfer verified on CNC sample. Ready for anodized batch lock.</p>
+              <div class="cmd-list" style="margin-top:20px" role="group" aria-label="Interactive tonal command rows">
+                <button class="cmd-row" type="button" aria-pressed="true" data-cmd="tokens" data-note="tokens/tokens.css — 42 custom properties, 0 external deps">
+                  <span class="cmd-left">
+                    <span class="cmd-check" aria-hidden="true">
+                      <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <span>
+                      <span class="cmd-title">Load CSS Token Contract</span><br />
+                      <span class="cmd-sub">Core palette, hardware surfaces &amp; legacy aliases</span>
+                    </span>
+                  </span>
+                  <span class="keycap-pair" aria-hidden="true"><kbd class="keycap">1</kbd></span>
+                </button>
+
+                <button class="cmd-row" type="button" aria-pressed="false" data-cmd="tailwind" data-note="tokens/tailwind.preset.mjs — bay.* colors, fonts &amp; tracking">
+                  <span class="cmd-left">
+                    <span class="cmd-check" aria-hidden="true">
+                      <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <span>
+                      <span class="cmd-title">Attach Tailwind Preset</span><br />
+                      <span class="cmd-sub">ESM &amp; CJS presets synced with tokens.json</span>
+                    </span>
+                  </span>
+                  <span class="keycap-pair" aria-hidden="true"><kbd class="keycap">2</kbd></span>
+                </button>
+
+                <button class="cmd-row" type="button" aria-pressed="false" data-cmd="react" data-note="dist/index.js — 9 SSR-verified TypeScript components">
+                  <span class="cmd-left">
+                    <span class="cmd-check" aria-hidden="true">
+                      <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <span>
+                      <span class="cmd-title">Import React Primitives</span><br />
+                      <span class="cmd-sub">Strict typed props with zero-border state washes</span>
+                    </span>
+                  </span>
+                  <span class="keycap-pair" aria-hidden="true"><kbd class="keycap">3</kbd></span>
+                </button>
+
+                <button class="cmd-row" type="button" aria-pressed="false" data-cmd="a11y" data-note="WCAG AA/AAA — #d13d14 CTA contrast &amp; #f65225 focus ring">
+                  <span class="cmd-left">
+                    <span class="cmd-check" aria-hidden="true">
+                      <svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2.5 6.2L5 8.7L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <span>
+                      <span class="cmd-title">Verify Contrast &amp; Focus Ring</span><br />
+                      <span class="cmd-sub">Dedicated vermilion contrast fill &amp; 44px touch targets</span>
+                    </span>
+                  </span>
+                  <span class="keycap-pair" aria-hidden="true"><kbd class="keycap">4</kbd></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="cmd-readout">
+              <span id="cmd-status" aria-live="polite">tokens/tokens.css — 42 custom properties, 0 external deps</span>
+              <span>Keys 1–4</span>
+            </div>
+          </div>
+
+          <!-- Right: Typography Specimen -->
+          <div class="panel-light">
+            <div class="panel-eyebrow">
+              <span>Typography Scale</span>
+              <span>System Font Stack · 0 KB Webfont</span>
+            </div>
+            <div class="type-rows">
+              <div class="type-row">
+                <div class="type-meta">
+                  <span>--bay-font-display · 900</span>
+                  <span>tracking -0.043em</span>
+                </div>
+                <div class="sample-display">SPLIT-PRISM EDITORIAL</div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta">
+                  <span>--bay-font-sans · 600</span>
+                  <span>tracking -0.037em</span>
+                </div>
+                <div class="sample-ui">Crisp interface copy that holds structure on warm cream paper and deep ink alike.</div>
+              </div>
+              <div class="type-row">
+                <div class="type-meta">
+                  <span>--bay-font-mono · tabular-nums</span>
+                  <span>0123456789</span>
+                </div>
+                <div class="sample-mono">#100f10 · #fff9ef · #f65225 · #d13d14 · #302d2d</div>
+              </div>
             </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="phone-side is-dark">
-        <div class="chapter-bar on-plate">
-          <span class="chapter-tag">07 / Factory Floor · Dark Proof</span>
+    <!-- ============================================================
+         BAND 5: ARCHITECTURE, EXPORTS & QUICK START (#100f10)
+         ============================================================ -->
+    <section id="install" class="install-band" aria-labelledby="install-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Package Exports · v2.0.0</div>
+            <h2 id="install-heading" class="section-title">Drop Into Any Stack</h2>
+          </div>
+          <p class="section-desc">
+            Every entry point is exposed cleanly in <code>package.json</code> — consume raw CSS variables, Tailwind config, or compiled TypeScript primitives.
+          </p>
         </div>
-        <div class="iphone-shell">
-          <div class="iphone-screen is-dark">
-            <div class="iphone-banner">
-              <canvas class="plate-bg" data-plate="raster" width="480" height="270"></canvas>
-              <div class="iphone-island"></div>
-            </div>
-            <div class="iphone-body">
-              <div class="iphone-avatar" role="img" aria-label="Braunfeld Lab badge">
-                <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-                  <rect x="8" y="8" width="24" height="24" stroke="#fff9ef" stroke-width="2.4"/>
-                  <path d="M20 4v32M4 20h32" stroke="#f65225" stroke-width="2.4"/>
-                </svg>
+
+        <div class="install-grid">
+          <table class="export-table">
+            <thead>
+              <tr>
+                <th scope="col">Export Path</th>
+                <th scope="col">Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="export-path">baystyle</td>
+                <td class="export-desc">9 compiled React/TS primitives + v2 token constants</td>
+              </tr>
+              <tr>
+                <td class="export-path">baystyle/tokens.css</td>
+                <td class="export-desc">Complete CSS custom property contract</td>
+              </tr>
+              <tr>
+                <td class="export-path">baystyle/tokens.json</td>
+                <td class="export-desc">Machine-readable v2 design token manifest</td>
+              </tr>
+              <tr>
+                <td class="export-path">baystyle/tailwind</td>
+                <td class="export-desc">Synced Tailwind preset (ESM &amp; CJS)</td>
+              </tr>
+              <tr>
+                <td class="export-path">baystyle/styles</td>
+                <td class="export-desc">Component utility stylesheet mapped to v2 tokens</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="code-box">
+            <div class="code-tabs">
+              <div class="tab-group" role="tablist" aria-label="Integration examples">
+                <button class="code-tab" type="button" role="tab" aria-selected="true" data-snippet="css">CSS</button>
+                <button class="code-tab" type="button" role="tab" aria-selected="false" data-snippet="tailwind">Tailwind</button>
+                <button class="code-tab" type="button" role="tab" aria-selected="false" data-snippet="react">React</button>
               </div>
-              <div class="iphone-row"><span class="iphone-pill">Sign Off</span></div>
-              <h3>Braunfeld Lab</h3>
-              <div class="handle">Marcus Lind · Systems Spec 2.4</div>
-              <p>18/18 redlines resolved across STEP chassis, UI contrast tokens, and Pantone 1655 proof.</p>
+              <button class="copy-btn" type="button" id="copy-code-btn">Copy snippet</button>
             </div>
+            <pre class="code-pre"><code id="code-content"></code></pre>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- CHAPTER 07: SIGNATURE DOT-RIPPLE SPEC STRIP + MONUMENTAL END CARD -->
-  <footer class="ch-end" id="specs">
-    <canvas class="plate-bg" data-plate="signature" width="640" height="360"></canvas>
-    <div class="chapter-bar on-plate">
-      <span class="chapter-tag">08 / Studio Specifications &amp; Pricing</span>
-      <span class="chapter-meta">Solo Free · Studio $28/mo · Foundry Custom</span>
-    </div>
+  <!-- ============================================================
+       BAND 6: EDITORIAL COLOPHON FOOTER (#fff9ef)
+       ============================================================ -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-wordmark">
+          <svg width="56" height="56" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect width="40" height="40" rx="9" fill="#100f10" />
+            <polygon points="7,11 23,11 16,29 7,29" fill="#fff9ef" />
+            <polygon points="26,11 33,11 33,29 19,29" fill="#f65225" />
+          </svg>
+          <span>baystyle</span>
+        </div>
 
-    <div class="spec-strip">
-      <div class="spec-card"><div class="spec-val">±0.05mm</div><strong>Tolerance Lock</strong><span>STEP &amp; DXF native</span></div>
-      <div class="spec-card"><div class="spec-val">&lt; 12ms</div><strong>⌘K Latency</strong><span>Offline local cache</span></div>
-      <div class="spec-card"><div class="spec-val">140+</div><strong>Studios</strong><span>Hardware &amp; UI teams</span></div>
-      <div class="spec-card"><div class="spec-val">PDF/X-4</div><strong>Press Ready</strong><span>CMYK &amp; spot bleed</span></div>
-      <div class="spec-card"><div class="spec-val">SHA-256</div><strong>Signed Diffs</strong><span>Git-bound sign-off</span></div>
-      <div class="spec-card"><div class="spec-val">$28/mo</div><strong>Studio Plan</strong><span>Unlimited reviewers</span></div>
-    </div>
-
-    <div class="end-card">
-      <div class="hero-prism" role="img" aria-label="Keyline end-card mark" style="width:140px;height:140px;border-radius:28px;border:1.5px solid rgba(255,255,255,0.18)">
-        <svg width="78" height="78" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-          <rect x="8" y="8" width="24" height="24" stroke="#fff9ef" stroke-width="2.4"/>
-          <path d="M20 4v32M4 20h32" stroke="#f65225" stroke-width="2.4"/>
-        </svg>
+        <div class="footer-links" aria-label="Footer links">
+          <a href="https://github.com/Indosaram/baystyle">GitHub</a>
+          <a href="./spec/">7-Chapter Film Demo</a>
+          <a href="./hyperframes-intro/">HyperFrames Intro</a>
+          <a href="https://github.com/Indosaram/baystyle/blob/main/DESIGN.md">DESIGN.md</a>
+        </div>
       </div>
-      <div class="end-wordmark">Keyline</div>
-      <div class="end-actions">
-        <a class="btn-primary" href="#draft">Start 14-Day Studio Trial</a>
-        <a class="btn-secondary" href="https://github.com/Indosaram/baystyle">Built with baystyle</a>
-      </div>
-    </div>
 
-    <div class="colophon">
-      <span>Keyline — Precision Hardware &amp; Interface Review Studio · Built on baystyle v2</span>
-      <span>
-        <a href="./spec/">baystyle Spec</a> ·
-        <a href="./hyperframes-intro/">HyperFrames Film</a> ·
-        <a href="https://github.com/Indosaram/baystyle">GitHub</a>
-      </span>
+      <div class="footer-bottom">
+        <span>baystyle v2.0.0 · Split-Prism Editorial Design System</span>
+        <span>Apache-2.0 · Zero runtime dependencies</span>
+      </div>
     </div>
   </footer>
 
   <script>
-    window.addEventListener("DOMContentLoaded", function () {
-      // 1. Off-main-thread Web Worker procedural plates (zero TBT)
-      const { drawPlate } = window.BaystylePlates;
-      const canvases = Array.from(document.querySelectorAll("canvas[data-plate]"));
-      const rendered = new WeakSet();
-      let plateWorker = null;
-      const pending = new Map();
-      let reqId = 1;
+    (() => {
+      // 1. Hero interactive surface specimen
+      const specimen = document.getElementById('hero-specimen');
+      const specimenToken = document.getElementById('specimen-token');
+      const specimenRatio = document.getElementById('specimen-ratio');
+      const specimenMeta = document.getElementById('specimen-meta');
+      const prismAccent = document.getElementById('specimen-prism-accent');
+      const surfaces = {
+        ink: {
+          token: '--bay-chassis · #151419',
+          ratio: '17.8:1 AAA',
+          meta: 'Ink #fff9ef · Tracking -0.043em',
+          accent: '#f65225',
+        },
+        paper: {
+          token: '--bay-paper · #fff9ef',
+          ratio: '18.1:1 AAA',
+          meta: 'Ink #100f10 · Tracking -0.043em',
+          accent: '#d13d14',
+        },
+        orange: {
+          token: '--bay-orange · #f65225',
+          ratio: '6.3:1 AA+',
+          meta: 'Ink #100f10 · Display #360f0c',
+          accent: '#360f0c',
+        },
+      };
+      document.querySelectorAll('.surface-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.pick;
+          const s = surfaces[key];
+          if (!s) return;
+          specimen.dataset.surface = key;
+          specimenToken.textContent = s.token;
+          specimenRatio.textContent = s.ratio;
+          specimenMeta.textContent = s.meta;
+          prismAccent.setAttribute('fill', s.accent);
+          document.querySelectorAll('.surface-btn').forEach((b) => {
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+        });
+      });
 
-      if (typeof Worker !== "undefined" && location.protocol !== "file:") {
-        try {
-          const platesUrl = new URL("./tokens/plates.js", location.href).href;
-          const workerSrc = `importScripts(${JSON.stringify(platesUrl)});self.onmessage=function(e){var d=e.data;var buf=self.BaystylePlates.renderPlateBuffer(d.kind,d.w,d.h,d.t);self.postMessage({id:d.id,w:d.w,h:d.h,buf:buf},[buf]);};`;
-          plateWorker = new Worker(URL.createObjectURL(new Blob([workerSrc], { type: "text/javascript" })));
-          plateWorker.onmessage = (e) => {
-            const { id, w, h, buf } = e.data;
-            const cv = pending.get(id);
-            pending.delete(id);
-            if (!cv) return;
-            const ctx = cv.getContext("2d");
-            if (ctx) ctx.putImageData(new ImageData(new Uint8ClampedArray(buf), w, h), 0, 0);
-          };
-          plateWorker.onerror = () => { plateWorker = null; };
-        } catch {
-          plateWorker = null;
-        }
-      }
-
-      const paintPlate = (cv, sync = false) => {
-        if (rendered.has(cv)) return;
-        rendered.add(cv);
-        const kind = cv.dataset.plate;
-        if (!sync && plateWorker && kind !== "dusk") {
-          const id = reqId++;
-          pending.set(id, cv);
-          plateWorker.postMessage({ id, kind, w: cv.width, h: cv.height, t: 0.18 });
-        } else {
-          drawPlate(cv, kind, 0.18);
-        }
+      // 2. Interactive Token Ledger
+      const TOKENS = {
+        core: [
+          { name: '--bay-ink', value: '#100f10', role: 'Primary dark canvas & ink on cream paper', swatch: '#100f10' },
+          { name: '--bay-paper', value: '#fff9ef', role: 'Warm cream editorial canvas & ink on dark', swatch: '#fff9ef' },
+          { name: '--bay-orange', value: '#f65225', role: 'Primary vermilion accent & editorial highlight', swatch: '#f65225' },
+          { name: '--bay-orange-contrast', value: '#d13d14', role: 'WCAG AA fill for light text CTAs & buttons', swatch: '#d13d14' },
+          { name: '--bay-orange-contrast-hover', value: '#b8330f', role: 'Accessible vermilion hover state', swatch: '#b8330f' },
+          { name: '--bay-type-dark', value: '#360f0c', role: 'Display dark ink paired with vermilion', swatch: '#360f0c' },
+          { name: '--bay-muted', value: '#aaa5a3', role: 'Secondary metadata & subtle dark-surface copy', swatch: '#aaa5a3' },
+        ],
+        hardware: [
+          { name: '--bay-chassis', value: '#151419', role: 'Hardware panel, code box & application shell', swatch: '#151419' },
+          { name: '--bay-row-active', value: '#302d2d', role: 'Tonal wash for active rows (zero neon borders)', swatch: '#302d2d' },
+          { name: '--bay-key-top', value: '#37363b', role: 'Tactile mechanical keycap top surface', swatch: '#37363b' },
+          { name: '--bay-key-pressed', value: '#232227', role: 'Pressed mechanical keycap surface', swatch: '#232227' },
+          { name: '--bay-key-well', value: '#080809', role: 'Recessed keycap shadow & base bezel', swatch: '#080809' },
+          { name: '--bay-phone-light', value: '#fffcf6', role: 'Elevated warm card surface on cream paper', swatch: '#fffcf6' },
+        ],
+        type: [
+          { name: '--bay-font-display', value: '"Arial Black", Impact, sans-serif', role: 'Monumental 900-weight editorial headlines', swatch: '#360f0c' },
+          { name: '--bay-font-sans', value: '"Helvetica Neue", Inter, sans-serif', role: 'Tight-tracked UI and editorial body copy', swatch: '#100f10' },
+          { name: '--bay-font-mono', value: '"SF Mono", JetBrains Mono, monospace', role: 'Tabular hex values, specs & CLI commands', swatch: '#302d2d' },
+          { name: '--bay-tracking-display', value: '-0.043em', role: 'Display headline letter-spacing lock', swatch: '#f65225' },
+          { name: '--bay-tracking-ui', value: '-0.037em', role: 'Interface copy letter-spacing lock', swatch: '#d13d14' },
+        ],
       };
 
-      if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (!entry.isIntersecting) return;
-              observer.unobserve(entry.target);
-              paintPlate(entry.target);
-            });
-          },
-          { rootMargin: "200px 0px" }
-        );
-        canvases.forEach((cv) => observer.observe(cv));
-      } else {
-        canvases.forEach((cv) => paintPlate(cv));
+      const panel = document.getElementById('ledger-panel');
+      const copyStatus = document.getElementById('copy-status');
+
+      function renderTokens(cat) {
+        const list = TOKENS[cat] || TOKENS.core;
+        panel.innerHTML = '';
+        list.forEach((tok) => {
+          const row = document.createElement('div');
+          row.className = 'ledger-row';
+          row.innerHTML = `
+            <span class="tok-swatch" style="background:${tok.swatch}" aria-hidden="true"></span>
+            <span class="tok-var">${tok.name}</span>
+            <span class="tok-val">${tok.value}</span>
+            <span class="tok-role">${tok.role}</span>
+            <button class="copy-btn" type="button" data-copy="var(${tok.name})">Copy var</button>
+          `;
+          panel.appendChild(row);
+        });
       }
 
-      // 2. Interactive dock format status
-      const dockStatus = document.getElementById("dock-status");
-      document.querySelectorAll(".dock-tile[data-tool]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          if (dockStatus) dockStatus.textContent = btn.dataset.tool;
-        });
+      panel.addEventListener('click', async (e) => {
+        const btn = e.target.closest('.copy-btn');
+        if (!btn) return;
+        const text = btn.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch {}
+        btn.dataset.copied = 'true';
+        btn.textContent = 'Copied';
+        copyStatus.textContent = `Copied ${text} to clipboard.`;
+        setTimeout(() => {
+          btn.dataset.copied = 'false';
+          btn.textContent = 'Copy var';
+        }, 1600);
       });
 
-      // 3. 41 coral meridian wireframe curves inside hardware panel
-      const globe = document.getElementById("globe-svg");
-      let paths = "";
-      for (let j = -20; j <= 20; j++) {
-        const y0 = 340 + j * 14;
-        const cy = 340 + j * 38;
-        paths += `<path d="M -80 ${y0} Q 400 ${cy} 880 ${y0}" stroke="rgba(255,149,103,0.46)" stroke-width="1.8" fill="none"/>`;
-      }
-      globe.innerHTML = paths;
+      document.querySelectorAll('.rail-btn').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.rail-btn').forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+          panel.setAttribute('aria-labelledby', tab.id);
+          renderTokens(tab.dataset.cat);
+        });
+      });
+      renderTokens('core');
 
-      // 4. Interactive mechanical keys + tonal command switcher
-      const rows = Array.from(document.querySelectorAll(".cmd-row"));
-      let activeIdx = 1;
-      function setActive(i) {
-        activeIdx = (i + rows.length) % rows.length;
-        rows.forEach((r, idx) => {
-          const isCurrent = idx === activeIdx;
-          r.classList.toggle("is-active", isCurrent);
-          r.setAttribute("aria-pressed", String(isCurrent));
+      // 3. Tonal Command List + 1-4 Keyboard shortcuts
+      const cmdRows = Array.from(document.querySelectorAll('.cmd-row'));
+      const cmdStatus = document.getElementById('cmd-status');
+      function selectCmd(index) {
+        cmdRows.forEach((row, i) => {
+          const active = i === index;
+          row.setAttribute('aria-pressed', String(active));
+          if (active) cmdStatus.textContent = row.dataset.note;
         });
       }
-      rows.forEach((r, idx) => r.addEventListener("click", () => setActive(idx)));
-
-      const btnCmd = document.getElementById("btn-cmd");
-      const btnK = document.getElementById("btn-k");
-      function pulse(el) {
-        el.classList.add("is-pressed");
-        setTimeout(() => el.classList.remove("is-pressed"), 140);
-      }
-      btnCmd.addEventListener("click", () => { pulse(btnCmd); setActive(activeIdx - 1); });
-      btnK.addEventListener("click", () => { pulse(btnK); setActive(activeIdx + 1); });
-      window.addEventListener("keydown", (e) => {
-        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-          e.preventDefault();
-          pulse(btnCmd);
-          setTimeout(() => pulse(btnK), 60);
-          setActive(activeIdx + 1);
+      cmdRows.forEach((row, idx) => row.addEventListener('click', () => selectCmd(idx)));
+      document.addEventListener('keydown', (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        if (['1', '2', '3', '4'].includes(e.key)) {
+          selectCmd(Number(e.key) - 1);
         }
       });
 
-      // 5. Functional search pill routing
-      const searchForm = document.getElementById("keyline-search-form");
-      const searchInput = document.getElementById("keyline-search-input");
-      if (searchForm && searchInput) {
-        searchForm.addEventListener("submit", (e) => {
-          e.preventDefault();
-          const q = searchInput.value.trim().toLowerCase();
-          const routes = [
-            { keys: ["step", "figma", "dxf", "format", "dock"], id: "dock" },
-            { keys: ["tolerance", "cad", "cnc", "0.05"], id: "hardware", row: 0 },
-            { keys: ["diff", "redline", "git", "rev"], id: "hardware", row: 1 },
-            { keys: ["type", "contrast", "wcag", "audit"], id: "hardware", row: 2 },
-            { keys: ["export", "factory", "handover", "pdf"], id: "hardware", row: 3 },
-            { keys: ["workflow", "pipeline", "stack"], id: "workflow" },
-            { keys: ["mobile", "proof", "iphone", "sign"], id: "phones-heading" },
-            { keys: ["price", "pricing", "spec", "studio", "28"], id: "specs" },
-          ];
-          const hit = q ? routes.find((r) => r.keys.some((k) => q.includes(k))) : null;
-          if (hit && typeof hit.row === "number") setActive(hit.row);
-          const target = document.getElementById(hit ? hit.id : "hardware");
-          if (target) target.scrollIntoView({ behavior: "smooth" });
+      // 4. Install Code Switcher
+      const SNIPPETS = {
+        css: `/* 1. Install package */\nnpm install baystyle\n\n/* 2. Import the v2 CSS token contract */\n@import "baystyle/tokens.css";\n\n.hero {\n  background: var(--bay-paper);\n  color: var(--bay-ink);\n  font-family: var(--bay-font-display);\n  letter-spacing: var(--bay-tracking-display);\n}`,
+        tailwind: `// tailwind.config.mjs\nimport baystylePreset from 'baystyle/tailwind';\n\nexport default {\n  presets: [baystylePreset],\n  content: ['./src/**/*.{html,tsx}'],\n};\n\n// Usage: bg-bay-paper text-bay-ink hover:bg-bay-row-active`,
+        react: `import 'baystyle/tokens.css';\nimport 'baystyle/styles';\nimport { bayTokens, LaunchStage } from 'baystyle';\n\nexport function Section() {\n  return (\n    <LaunchStage surface={bayTokens.colors.paper}>\n      {/* Editorial content */}\n    </LaunchStage>\n  );\n}`,
+      };
+      const codeEl = document.getElementById('code-content');
+      const copyCodeBtn = document.getElementById('copy-code-btn');
+      let activeSnippet = 'css';
+
+      function setSnippet(key) {
+        activeSnippet = key;
+        codeEl.textContent = SNIPPETS[key];
+        document.querySelectorAll('.code-tab').forEach((t) => {
+          t.setAttribute('aria-selected', String(t.dataset.snippet === key));
         });
       }
-    });
+      document.querySelectorAll('.code-tab').forEach((t) => {
+        t.addEventListener('click', () => setSnippet(t.dataset.snippet));
+      });
+      copyCodeBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(SNIPPETS[activeSnippet]);
+        } catch {}
+        copyCodeBtn.dataset.copied = 'true';
+        copyCodeBtn.textContent = 'Copied';
+        setTimeout(() => {
+          copyCodeBtn.dataset.copied = 'false';
+          copyCodeBtn.textContent = 'Copy snippet';
+        }, 1600);
+      });
+      setSnippet('css');
+    })();
   </script>
 </body>
 </html>
