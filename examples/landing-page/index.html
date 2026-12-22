@@ -7,6 +7,29 @@
   <link rel="stylesheet" href="../../tokens/tokens.css" />
   <script src="../../tokens/plates.js"></script>
   <style>
+    /* Standalone token defaults (overridden by ../../tokens/tokens.css when present) */
+    :root {
+      --bay-ink: #100f10;
+      --bay-paper: #fff9ef;
+      --bay-orange: #f65225;
+      --bay-white: #ffffff;
+      --bay-muted: #aaa5a3;
+      --bay-type-dark: #360f0c;
+      --bay-chassis: #151419;
+      --bay-key-top: #37363b;
+      --bay-key-pressed: #232227;
+      --bay-key-well: #080809;
+      --bay-dock: rgba(33, 25, 30, 0.83);
+      --bay-row-active: #302d2d;
+      --bay-phone-dark: #181719;
+      --bay-phone-light: #fffcf6;
+      --bay-avatar-1: #ff9766;
+      --bay-avatar-2: #9ab6fe;
+      --bay-avatar-3: #e4b6ff;
+      --bay-avatar-4: #ffdc81;
+      --bay-avatar-5: #a7d2ab;
+      --bay-avatar-6: #ffc2cc;
+    }
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
@@ -26,149 +49,186 @@
       object-fit: cover; display: block; pointer-events: none;
     }
 
-    /* Minimal Hairline Editorial Nav */
+    /* Minimal Hairline Editorial Nav — 44px+ touch targets */
     .topbar {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      height: 60px; padding: 0 32px;
+      height: 60px; padding: 0 28px;
       display: flex; align-items: center; justify-content: space-between;
-      background: rgba(255, 249, 239, 0.86);
+      background: rgba(255, 249, 239, 0.92);
       backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(16, 15, 16, 0.12);
+      border-bottom: 1px solid rgba(16, 15, 16, 0.14);
       color: var(--bay-ink);
     }
-    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -0.04em; }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      min-height: 44px; padding: 4px 2px;
+      font-weight: 700; font-size: 18px; letter-spacing: -0.04em;
+      color: var(--bay-ink);
+    }
     .brand-tile {
-      width: 28px; height: 28px; border-radius: 7px; background: var(--bay-ink);
-      display: grid; place-items: center;
+      width: 30px; height: 30px; border-radius: 8px; background: var(--bay-ink);
+      display: grid; place-items: center; flex-shrink: 0;
     }
-    .nav-links { display: flex; align-items: center; gap: 28px; font-size: 14px; font-weight: 500; }
-    .nav-links a { opacity: 0.72; transition: opacity 160ms ease; }
-    .nav-links a:hover { opacity: 1; }
+    .nav-links { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+    .nav-links a {
+      display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+      color: #3f3834; border-radius: 999px;
+      transition: color 160ms ease, background-color 160ms ease;
+    }
+    .nav-links a:hover { color: var(--bay-ink); background: rgba(16, 15, 16, 0.06); }
     .nav-cta {
-      padding: 8px 16px; border-radius: 999px; background: var(--bay-ink); color: var(--bay-paper);
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 0 18px; border-radius: 999px;
+      background: var(--bay-ink); color: var(--bay-paper);
       font-size: 13px; font-weight: 600; letter-spacing: -0.02em;
+      transition: background-color 160ms ease;
     }
-    .nav-cta:hover { background: var(--bay-orange); color: var(--bay-paper); }
+    .nav-cta:hover { background: #c93b14; color: var(--bay-paper); }
 
-    /* Shared Editorial Chapter Labels */
+    /* Shared Flowed Editorial Chapter Bar (zero absolute text collisions) */
+    .chapter-bar {
+      position: relative; z-index: 10;
+      width: 100%; max-width: 1280px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+    }
     .chapter-tag {
-      position: absolute; top: 28px; left: 32px; z-index: 10;
-      font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
-      opacity: 0.72;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
     }
     .chapter-meta {
-      position: absolute; top: 28px; right: 32px; z-index: 10;
-      font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase;
-      opacity: 0.6;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .chapter-bar.on-light .chapter-tag { color: #362f2b; }
+    .chapter-bar.on-light .chapter-meta { color: #544b45; }
+    .chapter-bar.on-plate .chapter-tag,
+    .chapter-bar.on-plate .chapter-meta {
+      background: rgba(16, 15, 16, 0.78);
+      color: var(--bay-paper);
+      padding: 6px 14px; border-radius: 999px;
+      border: 1px solid rgba(255, 249, 239, 0.16);
     }
 
     /* =====================================================================
        CHAPTER 01 — ARCHITECTURAL DRAFT GRID HERO (#fff9ef)
-       Direct translation of center-cut `draft` + `search` shots
+       Compact 540px band so Chapter 02 Surf Coastline + Glass Dock rises
+       directly into the lower third of the initial 1280x900 viewport.
        ===================================================================== */
     .ch-draft {
-      position: relative; min-height: 920px; padding: 110px 32px 84px;
+      position: relative; padding: 78px 32px 38px;
       background: var(--bay-paper); color: var(--bay-ink);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      display: flex; flex-direction: column; align-items: center; gap: 18px;
       overflow: hidden;
     }
     .draft-stage {
-      position: relative; width: min(1240px, 100%); height: 480px;
+      position: relative; width: min(1240px, 100%); height: 286px;
       display: flex; align-items: center; justify-content: center;
     }
     /* Architectural crosshair guidelines */
-    .draft-v1, .draft-v2 { position: absolute; top: 0; bottom: 0; width: 1.5px; background: rgba(16, 15, 16, 0.13); }
-    .draft-v1 { left: calc(50% - 104px); }
-    .draft-v2 { left: calc(50% + 104px); }
-    .draft-h1, .draft-h2 { position: absolute; left: 4%; right: 4%; height: 1.5px; background: rgba(16, 15, 16, 0.13); }
-    .draft-h1 { top: calc(50% - 104px); }
-    .draft-h2 { top: calc(50% + 104px); }
+    .draft-v1, .draft-v2 { position: absolute; top: 0; bottom: 0; width: 1.5px; background: rgba(16, 15, 16, 0.14); }
+    .draft-v1 { left: calc(50% - 92px); }
+    .draft-v2 { left: calc(50% + 92px); }
+    .draft-h1, .draft-h2 { position: absolute; left: 4%; right: 4%; height: 1.5px; background: rgba(16, 15, 16, 0.14); }
+    .draft-h1 { top: calc(50% - 92px); }
+    .draft-h2 { top: calc(50% + 92px); }
     .draft-blueprint-box {
-      position: absolute; left: 50%; top: 50%; width: 208px; height: 208px;
-      transform: translate(-50%, -50%); border-radius: 48px;
-      border: 1.5px solid rgba(16, 15, 16, 0.2);
+      position: absolute; left: 50%; top: 50%; width: 184px; height: 184px;
+      transform: translate(-50%, -50%); border-radius: 42px;
+      border: 1.5px solid rgba(16, 15, 16, 0.22);
     }
     .hero-prism {
-      position: relative; z-index: 5; width: 168px; height: 168px; border-radius: 32px;
+      position: relative; z-index: 5; width: 148px; height: 148px; border-radius: 28px;
       background: var(--bay-ink); display: grid; place-items: center;
-      box-shadow: 0 28px 60px rgba(16, 15, 16, 0.24);
+      box-shadow: 0 24px 52px rgba(16, 15, 16, 0.24);
     }
     .draft-left-col {
-      position: absolute; right: calc(50% + 148px); top: 50%; transform: translateY(-50%);
+      position: absolute; right: calc(50% + 132px); top: 50%; transform: translateY(-50%);
       text-align: right; max-width: 440px;
     }
     .draft-left-col h1 {
-      margin: 0; font-size: clamp(56px, 6.2vw, 96px); font-weight: 700;
+      margin: 0; font-size: clamp(54px, 5.8vw, 88px); font-weight: 700;
       letter-spacing: -0.048em; line-height: 0.94; color: var(--bay-ink);
     }
     .draft-left-col p {
-      margin: 14px 0 0; font-size: 17px; line-height: 1.45; color: rgba(16, 15, 16, 0.66);
+      margin: 12px 0 0; font-size: 16px; line-height: 1.45; color: #4a423d;
       letter-spacing: -0.015em;
     }
     .draft-right-col {
-      position: absolute; left: calc(50% + 148px); top: 50%; transform: translateY(-50%);
-      display: flex; flex-direction: column; gap: 6px;
-      font-size: clamp(24px, 2.4vw, 36px); font-weight: 500; letter-spacing: -0.038em;
+      position: absolute; left: calc(50% + 132px); top: 50%; transform: translateY(-50%);
+      display: flex; flex-direction: column; gap: 4px;
+      font-size: clamp(22px, 2.2vw, 32px); font-weight: 600; letter-spacing: -0.038em;
     }
-    .draft-right-col span:nth-child(2) { opacity: 0.62; }
-    .draft-right-col span:nth-child(3) { opacity: 0.32; }
+    .draft-right-col span:nth-child(1) { color: #100f10; }
+    .draft-right-col span:nth-child(2) { color: #4b433e; }
+    .draft-right-col span:nth-child(3) { color: #685e58; }
 
     /* Giant Center-Cut Search Pill directly below blueprint */
     .search-pill-wrap {
-      position: relative; z-index: 6; margin-top: 36px;
-      width: min(820px, 100%);
+      position: relative; z-index: 6;
+      width: min(780px, 100%);
     }
     .search-pill {
-      display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      height: 86px; padding: 10px 10px 10px 32px; border-radius: 999px;
-      background: #ffffff; border: 1.5px solid rgba(16, 15, 16, 0.16);
-      box-shadow: 0 20px 44px rgba(16, 15, 16, 0.08);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      height: 72px; padding: 8px 8px 8px 28px; border-radius: 999px;
+      background: #ffffff; border: 1.5px solid rgba(16, 15, 16, 0.18);
+      box-shadow: 0 18px 40px rgba(16, 15, 16, 0.08);
     }
     .search-pill input {
-      flex: 1; min-width: 0; width: 100%; border: none; outline: none; background: transparent;
-      font-size: 24px; font-weight: 400; letter-spacing: -0.03em; color: var(--bay-ink);
+      flex: 1; min-width: 0; width: 100%; min-height: 44px;
+      border: none; outline: none; background: transparent;
+      font-size: 20px; font-weight: 400; letter-spacing: -0.025em; color: var(--bay-ink);
     }
-    .search-pill input::placeholder { color: rgba(16, 15, 16, 0.48); }
+    .search-pill input::placeholder { color: #5c534d; }
     .search-go {
-      width: 66px; height: 66px; border-radius: 999px; border: none;
-      background: var(--bay-orange); color: var(--bay-paper);
+      width: 56px; height: 56px; border-radius: 999px; border: none;
+      background: #d13d14; color: var(--bay-paper);
       display: grid; place-items: center; flex-shrink: 0;
-      transition: transform 150ms ease;
+      transition: transform 150ms ease, background-color 150ms ease;
     }
-    .search-go:hover { transform: scale(1.04); }
+    .search-go:hover { transform: scale(1.04); background: #b8330f; }
     .search-meta {
-      margin-top: 14px; display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;
-      font-size: 13px; color: rgba(16, 15, 16, 0.56);
+      margin-top: 12px; display: flex; justify-content: center; gap: 22px; flex-wrap: wrap;
+      font-size: 13px; font-weight: 500; color: #524944;
     }
 
     /* =====================================================================
        CHAPTER 02 — FULL-BLEED SURF HALFTONE COASTLINE + FLOATING GLASS DOCK
+       Rises cleanly into the lower half of the initial 1280x900 fold.
        ===================================================================== */
     .ch-surf {
-      position: relative; height: 680px; overflow: hidden;
-      display: flex; align-items: center; justify-content: center;
-      color: var(--bay-paper);
+      position: relative; min-height: 440px; padding: 26px 32px 56px;
+      background: #2c1215; color: var(--bay-paper);
+      overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 36px;
     }
     .dock-bar {
-      position: relative; z-index: 6;
-      width: min(1160px, calc(100% - 48px)); height: 154px; padding: 0 28px;
-      border-radius: 42px;
-      background: rgba(33, 25, 30, 0.84);
-      border: 1.5px solid rgba(255, 249, 239, 0.32);
-      box-shadow: 0 32px 68px rgba(16, 15, 16, 0.45);
+      position: relative; z-index: 6; margin: auto 0;
+      width: min(1160px, 100%); height: 146px; padding: 0 26px;
+      border-radius: 40px;
+      background: rgba(33, 25, 30, 0.86);
+      border: 1.5px solid rgba(255, 249, 239, 0.34);
+      box-shadow: 0 32px 68px rgba(16, 15, 16, 0.48);
       backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
       display: flex; align-items: center; justify-content: space-between; gap: 14px;
     }
     .dock-tile {
-      width: 96px; height: 96px; border-radius: 22px; flex-shrink: 0;
-      background: #232026; border: 1.5px solid rgba(255, 255, 255, 0.14);
+      width: 92px; height: 92px; border-radius: 22px; flex-shrink: 0;
+      background: #232026; border: 1.5px solid rgba(255, 255, 255, 0.22);
       display: grid; place-items: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 10px 22px rgba(10, 8, 12, 0.35);
       transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
     }
+    .dock-tile.t-cobalt { background: linear-gradient(145deg, #2b6cb0, #1e3a5f); }
+    .dock-tile.t-emerald { background: linear-gradient(145deg, #10b981, #065f46); }
+    .dock-tile.t-plum { background: linear-gradient(145deg, #7c3556, #3d1831); }
+    .dock-tile.t-cyan { background: linear-gradient(145deg, #0ea5a4, #164e63); }
+    .dock-tile.t-amber { background: linear-gradient(145deg, #f59e0b, #b45309); }
+    .dock-tile.t-rose { background: linear-gradient(145deg, #e11d48, #881337); }
+    .dock-tile.t-teal { background: linear-gradient(145deg, #14b8a6, #115e59); }
+    .dock-tile.t-slate { background: linear-gradient(145deg, #3b5978, #1d2d44); }
     .dock-tile:hover { transform: translateY(-10px) scale(1.06); }
     .dock-center-slot {
-      position: relative; width: 124px; height: 128px; border-radius: 28px;
-      background: rgba(255, 255, 255, 0.14);
+      position: relative; width: 120px; height: 122px; border-radius: 26px;
+      background: rgba(255, 255, 255, 0.16);
       display: grid; place-items: center; flex-shrink: 0;
     }
     .dock-center-slot::after {
@@ -176,8 +236,8 @@
       border-radius: 999px; background: #ffffff;
     }
     .dock-center-tile {
-      width: 102px; height: 102px; border-radius: 24px; background: var(--bay-ink);
-      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      width: 98px; height: 98px; border-radius: 22px; background: var(--bay-ink);
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
       display: grid; place-items: center;
       box-shadow: 0 14px 28px rgba(16, 15, 16, 0.4);
     }
@@ -186,14 +246,14 @@
        CHAPTER 03 — ARIAL BLACK VERMILION MARQUEE + BITS KINETIC TILE WALL
        ===================================================================== */
     .ch-type {
-      background: var(--bay-orange); color: var(--bay-type-dark);
-      padding: 28px 0; overflow: hidden;
-      border-top: 1px solid rgba(16, 15, 16, 0.16);
+      background: var(--bay-orange); color: #1a0705;
+      padding: 26px 0; overflow: hidden;
+      border-top: 1px solid rgba(16, 15, 16, 0.18);
     }
     .marquee-track {
       display: flex; white-space: nowrap; gap: 48px;
       font-family: "Arial Black", "Helvetica Neue", Impact, sans-serif;
-      font-weight: 900; font-size: clamp(72px, 10vw, 152px);
+      font-weight: 900; font-size: clamp(68px, 9.5vw, 144px);
       letter-spacing: -0.043em; line-height: 0.94;
       animation: bay-marquee 22s linear infinite;
     }
@@ -210,8 +270,8 @@
       display: flex; gap: 6px; width: 100%; padding: 0 6px;
     }
     .bit-cell {
-      height: 112px; display: grid; place-items: center;
-      font-size: clamp(44px, 5vw, 76px); font-weight: 700; letter-spacing: -0.04em;
+      height: 108px; display: grid; place-items: center;
+      font-size: clamp(42px, 4.8vw, 72px); font-weight: 700; letter-spacing: -0.04em;
       background: var(--bay-paper); color: var(--bay-ink);
     }
     .bit-cell.is-orange { background: var(--bay-orange); color: var(--bay-ink); }
@@ -221,13 +281,18 @@
        CHAPTER 04 — DARK HARDWARE CUT (DUSK KEYS + CORAL WIREFRAME + TABS)
        ===================================================================== */
     .ch-hardware {
-      display: grid; grid-template-columns: 1fr 1fr; min-height: 680px;
+      display: grid; grid-template-columns: 1fr 1fr; min-height: 620px;
       background: var(--bay-ink); border-top: 1px solid rgba(255, 249, 239, 0.12);
     }
     .hw-left {
-      position: relative; padding: 96px 40px 64px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      position: relative; padding: 28px 36px 56px;
+      background: #2b1929;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 36px;
       overflow: hidden; border-right: 1px solid rgba(255, 249, 239, 0.12);
+    }
+    .hw-left-stage {
+      position: relative; z-index: 4; margin: auto 0;
+      display: flex; flex-direction: column; align-items: center;
     }
     .kb-chassis {
       position: relative; z-index: 4;
@@ -237,14 +302,14 @@
       box-shadow: 0 28px 58px rgba(16, 15, 16, 0.48);
     }
     .kb-well {
-      width: 118px; height: 118px; border-radius: 20px; background: var(--bay-key-well);
+      width: 114px; height: 114px; border-radius: 20px; background: var(--bay-key-well);
       position: relative;
     }
     .kb-cap {
-      position: absolute; left: 2px; top: -5px; width: 114px; height: 110px;
+      position: absolute; left: 2px; top: -5px; width: 110px; height: 106px;
       border-radius: 18px; background: var(--bay-key-top);
-      border: 1.5px solid rgba(255, 255, 255, 0.22);
-      color: #ffffff; font-size: 54px; font-weight: 500;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff; font-size: 52px; font-weight: 500;
       display: grid; place-items: center;
       transition: transform 90ms ease, background-color 90ms ease;
     }
@@ -252,80 +317,100 @@
       transform: translateY(7px); background: var(--bay-key-pressed);
     }
     .kb-orange-prism {
-      width: 118px; height: 118px; border-radius: 22px; background: var(--bay-orange);
+      width: 114px; height: 114px; border-radius: 22px; background: var(--bay-orange);
       display: grid; place-items: center;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
     }
     .hw-caption {
-      position: relative; z-index: 4; margin-top: 28px; text-align: center;
-      max-width: 420px; color: var(--bay-ink);
+      position: relative; z-index: 4; margin-top: 24px; text-align: center;
+      max-width: 440px; padding: 16px 22px; border-radius: 20px;
+      background: rgba(16, 15, 16, 0.82); color: var(--bay-paper);
+      border: 1px solid rgba(255, 249, 239, 0.16);
     }
-    .hw-caption strong { display: block; font-size: 22px; font-weight: 700; letter-spacing: -0.03em; color: var(--bay-ink); }
-    .hw-caption span { display: block; margin-top: 6px; font-size: 14px; color: rgba(16, 15, 16, 0.78); }
+    .hw-caption strong { display: block; font-size: 19px; font-weight: 700; letter-spacing: -0.025em; color: var(--bay-paper); }
+    .hw-caption span { display: block; margin-top: 6px; font-size: 14px; color: #d8cfc7; }
 
     .hw-right {
-      position: relative; padding: 96px 48px 64px;
-      display: flex; flex-direction: column; justify-content: center; overflow: hidden;
-      background: var(--bay-ink);
+      position: relative; padding: 28px 40px 56px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+      overflow: hidden; background: var(--bay-ink);
     }
     .globe-bg {
       position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.72; pointer-events: none;
     }
     .cmd-list {
-      position: relative; z-index: 4; display: flex; flex-direction: column; gap: 10px;
-      max-width: 520px; width: 100%; margin: 0 auto;
+      position: relative; z-index: 4; margin: auto;
+      display: flex; flex-direction: column; gap: 10px;
+      max-width: 520px; width: 100%;
     }
     .cmd-row {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 20px 24px; border-radius: 20px;
-      background: rgba(16, 15, 16, 0.64);
-      transition: background-color 140ms ease; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      width: 100%; text-align: left; border: 1px solid rgba(255, 249, 239, 0.1);
+      min-height: 72px; padding: 16px 22px; border-radius: 20px;
+      background: rgba(24, 21, 24, 0.88); color: var(--bay-paper);
+      transition: background-color 140ms ease, border-color 140ms ease;
     }
-    .cmd-row.is-active { background: var(--bay-row-active); }
-    .cmd-row strong { display: block; font-size: 20px; font-weight: 500; color: var(--bay-paper); }
-    .cmd-row span { display: block; font-size: 14px; color: var(--bay-muted); margin-top: 2px; }
+    .cmd-row.is-active {
+      background: var(--bay-row-active);
+      border-color: rgba(255, 249, 239, 0.28);
+    }
+    .cmd-row strong { display: block; font-size: 19px; font-weight: 600; color: var(--bay-paper); }
+    .cmd-row span.cmd-sub { display: block; font-size: 14px; color: #cfc5bc; margin-top: 3px; }
     .cmd-kbd {
-      font-size: 13px; font-weight: 600; color: var(--bay-paper); opacity: 0.7;
-      padding: 4px 10px; border-radius: 8px; background: rgba(255, 255, 255, 0.08);
+      font-size: 13px; font-weight: 700; color: var(--bay-paper); flex-shrink: 0;
+      padding: 6px 12px; border-radius: 8px; background: rgba(255, 255, 255, 0.12);
     }
 
     /* =====================================================================
        CHAPTER 05 — FULL-BLEED RASTER WOVEN MESH + STACK OPACITY RAIL
        ===================================================================== */
     .ch-raster {
-      position: relative; min-height: 620px; padding: 96px 32px;
-      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      position: relative; min-height: 580px; padding: 28px 32px 64px;
+      background: #1b1023; color: var(--bay-paper);
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 36px;
+      overflow: hidden;
     }
     .stack-rail {
-      position: relative; z-index: 5; width: min(920px, 100%);
-      display: grid; grid-template-columns: 180px 1fr; align-items: center; gap: 48px;
+      position: relative; z-index: 5; margin: auto 0;
+      width: min(920px, 100%);
+      display: grid; grid-template-columns: 180px 1fr; align-items: center; gap: 40px;
     }
     .stack-prism {
       width: 160px; height: 160px; border-radius: 30px; background: var(--bay-ink);
-      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
       display: grid; place-items: center;
       box-shadow: 0 28px 56px rgba(16, 15, 16, 0.5);
     }
-    .stack-words { display: flex; flex-direction: column; gap: 2px; }
-    .stack-words div {
-      font-size: clamp(34px, 4.4vw, 62px); font-weight: 600; line-height: 1.08;
-      letter-spacing: -0.04em; color: var(--bay-paper);
+    .stack-words {
+      display: flex; flex-direction: column; gap: 2px;
+      padding: 24px 36px; border-radius: 28px;
+      background: rgba(16, 15, 16, 0.78);
+      border: 1px solid rgba(255, 249, 239, 0.16);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     }
+    .stack-words div {
+      font-size: clamp(32px, 4vw, 56px); font-weight: 600; line-height: 1.1;
+      letter-spacing: -0.04em;
+    }
+    .stack-words .sw-3 { color: #a49a92; }
+    .stack-words .sw-2 { color: #ccc3ba; }
+    .stack-words .sw-1 { color: #ebe3da; }
+    .stack-words .sw-0 { color: #fff9ef; }
 
     /* =====================================================================
        CHAPTER 06 — DUAL EDGE-CLIPPED MOBILE HARDWARE (COAST vs RASTER)
        ===================================================================== */
     .ch-phones {
-      display: grid; grid-template-columns: 1fr 1fr; min-height: 680px;
+      display: grid; grid-template-columns: 1fr 1fr; min-height: 640px;
     }
     .phone-side {
-      position: relative; padding: 88px 40px 0; overflow: hidden;
-      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+      position: relative; padding: 28px 36px 0; overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 28px;
     }
     .phone-side.is-light { background: var(--bay-paper); color: var(--bay-ink); }
     .phone-side.is-dark { background: var(--bay-ink); color: var(--bay-paper); }
     .iphone-shell {
-      width: min(410px, 100%); height: 540px; border-radius: 56px 56px 0 0;
+      width: min(410px, 100%); height: 530px; border-radius: 56px 56px 0 0;
       padding: 10px 10px 0; background: #080809;
       border: 2px solid #b7b4b4; border-bottom: none;
       box-shadow: 0 -10px 44px rgba(16, 15, 16, 0.24);
@@ -336,7 +421,7 @@
     }
     .iphone-screen.is-light { background: var(--bay-phone-light); color: var(--bay-ink); }
     .iphone-screen.is-dark { background: var(--bay-phone-dark); color: #ffffff; }
-    .iphone-banner { position: relative; height: 196px; overflow: hidden; }
+    .iphone-banner { position: relative; height: 192px; overflow: hidden; background: #1b1023; }
     .iphone-island {
       position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
       width: 104px; height: 28px; border-radius: 999px; background: #060608; z-index: 4;
@@ -348,77 +433,108 @@
       border: 4px solid var(--bay-phone-light); background: var(--bay-ink);
     }
     .iphone-screen.is-dark .iphone-avatar { border-color: var(--bay-phone-dark); }
-    .iphone-row { display: flex; align-items: center; justify-content: space-between; margin-top: -28px; margin-bottom: 14px; }
+    .iphone-row { display: flex; align-items: center; justify-content: flex-end; margin-top: -28px; margin-bottom: 14px; }
     .iphone-pill {
-      padding: 9px 22px; border-radius: 999px; font-size: 14px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 36px; padding: 0 20px; border-radius: 999px; font-size: 14px; font-weight: 700;
     }
     .iphone-screen.is-light .iphone-pill { background: var(--bay-ink); color: var(--bay-phone-light); }
     .iphone-screen.is-dark .iphone-pill { background: #ffffff; color: var(--bay-phone-dark); }
     .iphone-body h3 { margin: 8px 0 2px; font-size: 28px; font-weight: 700; letter-spacing: -0.04em; }
-    .iphone-body .handle { font-size: 14px; opacity: 0.6; }
-    .iphone-body p { margin: 14px 0 0; font-size: 17px; line-height: 1.4; }
+    .iphone-screen.is-light .handle { font-size: 14px; color: #544b45; font-weight: 500; }
+    .iphone-screen.is-dark .handle { font-size: 14px; color: #c7bdb5; font-weight: 500; }
+    .iphone-body p { margin: 14px 0 0; font-size: 16px; line-height: 1.45; }
 
     /* =====================================================================
        CHAPTER 07 — SIGNATURE DOT-RIPPLE SPEC + MONUMENTAL END CARD
        ===================================================================== */
     .ch-end {
-      position: relative; padding: 112px 32px 64px; overflow: hidden;
+      position: relative; padding: 28px 32px 56px; overflow: hidden;
       background: var(--bay-ink); color: var(--bay-paper);
       border-top: 1px solid rgba(255, 249, 239, 0.12);
+      display: flex; flex-direction: column; gap: 48px;
     }
     .spec-strip {
-      position: relative; z-index: 5; max-width: 1120px; margin: 0 auto 88px;
+      position: relative; z-index: 5; width: 100%; max-width: 1120px; margin: 16px auto 0;
       display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px;
     }
     .swatch {
-      padding: 16px; border-radius: 16px; background: rgba(16, 15, 16, 0.78);
-      border: 1px solid rgba(255, 249, 239, 0.12);
+      padding: 16px; border-radius: 16px; background: rgba(16, 15, 16, 0.88);
+      border: 1px solid rgba(255, 249, 239, 0.16);
     }
-    .swatch-chip { height: 52px; border-radius: 10px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.12); }
-    .swatch strong { display: block; font-size: 13px; font-weight: 600; }
-    .swatch code { display: block; margin-top: 2px; font-size: 12px; color: var(--bay-muted); font-family: ui-monospace, SFMono-Regular, monospace; }
+    .swatch-chip { height: 52px; border-radius: 10px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.14); }
+    .swatch strong { display: block; font-size: 13px; font-weight: 600; color: var(--bay-paper); }
+    .swatch code { display: block; margin-top: 3px; font-size: 12px; color: #cfc5bc; font-family: ui-monospace, SFMono-Regular, monospace; }
 
     .end-card {
-      position: relative; z-index: 5; text-align: center; padding: 48px 0 56px;
+      position: relative; z-index: 5; text-align: center; padding: 24px 0 28px;
       display: flex; flex-direction: column; align-items: center; gap: 22px;
     }
     .end-wordmark {
       font-size: clamp(52px, 6.4vw, 96px); font-weight: 700; letter-spacing: -0.048em; line-height: 1;
+      color: var(--bay-paper);
     }
     .end-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
     .btn-primary {
-      padding: 13px 26px; border-radius: 999px; background: var(--bay-orange); color: var(--bay-paper);
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 0 26px; border-radius: 999px;
+      background: #d13d14; color: var(--bay-paper);
       font-size: 15px; font-weight: 600;
+      transition: background-color 150ms ease;
     }
+    .btn-primary:hover { background: #b8330f; }
     .btn-secondary {
-      padding: 13px 26px; border-radius: 999px; background: rgba(255, 249, 239, 0.1); color: var(--bay-paper);
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 0 26px; border-radius: 999px;
+      background: rgba(24, 21, 24, 0.9); color: var(--bay-paper);
+      border: 1px solid rgba(255, 249, 239, 0.24);
       font-size: 15px; font-weight: 600;
+      transition: background-color 150ms ease;
     }
+    .btn-secondary:hover { background: rgba(48, 45, 45, 0.95); }
     .colophon {
-      position: relative; z-index: 5; max-width: 1120px; margin: 40px auto 0; padding-top: 24px;
-      border-top: 1px solid rgba(255, 249, 239, 0.12);
+      position: relative; z-index: 5; width: 100%; max-width: 1120px; margin: 0 auto;
+      padding-top: 22px; border-top: 1px solid rgba(255, 249, 239, 0.16);
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
-      font-size: 13px; color: var(--bay-muted);
+      font-size: 13px; color: #cfc5bc;
     }
 
     @media (max-width: 960px) {
+      .topbar { padding: 0 16px; }
       .nav-links { display: none; }
-      .draft-stage { height: auto; flex-direction: column; gap: 24px; padding: 24px 0; }
+      .ch-draft { padding: 76px 20px 32px; }
+      .draft-stage { height: auto; flex-direction: column; gap: 20px; padding: 12px 0; }
       .draft-v1, .draft-v2, .draft-h1, .draft-h2, .draft-blueprint-box { display: none; }
       .draft-left-col, .draft-right-col { position: static; transform: none; text-align: center; }
       .draft-right-col { flex-direction: row; gap: 16px; justify-content: center; }
-      .search-pill { height: 64px; padding: 8px 8px 8px 20px; gap: 10px; }
+      .search-pill { height: 60px; padding: 6px 6px 6px 18px; gap: 10px; }
       .search-pill input { font-size: 15px; }
       .search-go { width: 48px; height: 48px; }
-      .dock-bar { height: 110px; padding: 0 14px; }
+      .ch-surf { min-height: 300px; padding: 20px 16px 36px; }
+      .dock-bar { height: 108px; padding: 0 14px; }
       .dock-tile:nth-child(1), .dock-tile:nth-child(2), .dock-tile:nth-child(8), .dock-tile:nth-child(9) { display: none; }
       .dock-tile { width: 64px; height: 64px; border-radius: 16px; }
       .dock-center-slot { width: 84px; height: 84px; border-radius: 20px; }
       .dock-center-tile { width: 70px; height: 70px; border-radius: 16px; }
       .ch-hardware, .ch-phones { grid-template-columns: 1fr; }
-      .hw-left { border-right: none; border-bottom: 1px solid rgba(255,249,239,0.12); }
+      .hw-left { border-right: none; border-bottom: 1px solid rgba(255,249,239,0.12); padding: 24px 20px 44px; }
+      .hw-right { padding: 24px 20px 44px; }
+      .kb-well { width: 92px; height: 92px; }
+      .kb-cap { width: 88px; height: 86px; font-size: 42px; }
+      .kb-orange-prism { width: 92px; height: 92px; }
       .stack-rail { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      .stack-words { width: 100%; padding: 20px 24px; }
       .spec-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .marquee-track { animation: none !important; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
@@ -426,7 +542,7 @@
   <header class="topbar">
     <a class="brand" href="#draft">
       <span class="brand-tile">
-        <svg width="16" height="16" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 40 40" fill="none" aria-hidden="true">
           <path d="M6 31L17 9H24.5L13.5 31H6Z" fill="#fff9ef"/>
           <path d="M20.5 31L27.5 17H34L27 31H20.5Z" fill="#f65225"/>
         </svg>
@@ -445,8 +561,10 @@
 
   <!-- CHAPTER 01: ARCHITECTURAL DRAFT GRID + GIANT SEARCH PILL -->
   <section class="ch-draft" id="draft">
-    <div class="chapter-tag">01 / Center-Cut Draft</div>
-    <div class="chapter-meta">#fff9ef · Helvetica Neue · -0.037em</div>
+    <div class="chapter-bar on-light">
+      <span class="chapter-tag">01 / Center-Cut Draft</span>
+      <span class="chapter-meta">#fff9ef · Helvetica Neue · -0.037em</span>
+    </div>
 
     <div class="draft-stage">
       <div class="draft-v1"></div><div class="draft-v2"></div>
@@ -459,7 +577,7 @@
       </div>
 
       <div class="hero-prism" aria-label="baystyle Split-Prism mark">
-        <svg width="92" height="92" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <svg width="82" height="82" viewBox="0 0 40 40" fill="none" aria-hidden="true">
           <path d="M6 31L17 9H24.5L13.5 31H6Z" fill="#fff9ef"/>
           <path d="M20.5 31L27.5 17H34L27 31H20.5Z" fill="#f65225"/>
         </svg>
@@ -476,7 +594,7 @@
       <form class="search-pill" onsubmit="event.preventDefault(); document.getElementById('hardware').scrollIntoView({behavior:'smooth'});">
         <input type="text" placeholder="Search tokens, plates, or HyperFrames scenes" aria-label="Search tokens or scenes" />
         <button class="search-go" type="submit" aria-label="Jump to interactive hardware">
-          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff9ef" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff9ef" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
             <path d="M5 12h14M13 5l7 7-7 7"/>
           </svg>
         </button>
@@ -489,31 +607,33 @@
     </div>
   </section>
 
-  <!-- CHAPTER 02: FULL-BLEED SURF HALFTONE COASTLINE + FLOATING GLASS DOCK -->
+  <!-- CHAPTER 02: FULL-BLEED COAST TWILIGHT HORIZON + FLOATING GLASS DOCK -->
   <section class="ch-surf" id="surf">
-    <canvas class="plate-bg" data-plate="surf" width="960" height="460"></canvas>
-    <div class="chapter-tag">02 / Plate: Surf — Halftone Print Screen</div>
-    <div class="chapter-meta">#2c1215 → #f94a21 → #fff2cc</div>
+    <canvas class="plate-bg" data-plate="coast" width="960" height="460"></canvas>
+    <div class="chapter-bar on-plate">
+      <span class="chapter-tag">02 / Plate: Coast — Twilight Horizon + Glass Dock</span>
+      <span class="chapter-meta">#130f21 → #462239 → #f56838 → #fff0b1</span>
+    </div>
 
     <div class="dock-bar" aria-label="Floating glass dock preview">
-      <div class="dock-tile"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff9ef" stroke-width="2"><circle cx="12" cy="12" r="7"/></svg></div>
-      <div class="dock-tile"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#f65225" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></div>
-      <div class="dock-tile"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ff9567" stroke-width="2"><path d="M12 4L20 19H4L12 4Z"/></svg></div>
-      <div class="dock-tile"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff9ef" stroke-width="2"><path d="M4 8h16M4 16h10"/></svg></div>
+      <div class="dock-tile t-cobalt"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff9ef" stroke-width="2.1"><circle cx="12" cy="12" r="7"/></svg></div>
+      <div class="dock-tile t-emerald"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff9ef" stroke-width="2.1"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></div>
+      <div class="dock-tile t-plum"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff9ef" stroke-width="2.1"><path d="M12 4L20 19H4L12 4Z"/></svg></div>
+      <div class="dock-tile t-cyan"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff9ef" stroke-width="2.1"><path d="M4 8h16M4 16h10"/></svg></div>
 
       <div class="dock-center-slot">
         <div class="dock-center-tile">
-          <svg width="56" height="56" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <svg width="54" height="54" viewBox="0 0 40 40" fill="none" aria-hidden="true">
             <path d="M6 31L17 9H24.5L13.5 31H6Z" fill="#fff9ef"/>
             <path d="M20.5 31L27.5 17H34L27 31H20.5Z" fill="#f65225"/>
           </svg>
         </div>
       </div>
 
-      <div class="dock-tile"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#ffce83" stroke-width="2"><path d="M5 12h14M12 5v14"/></svg></div>
-      <div class="dock-tile"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff9ef" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
-      <div class="dock-tile"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#f65225" stroke-width="2"><polygon points="12 3 21 12 12 21 3 12"/></svg></div>
-      <div class="dock-tile"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff9ef" stroke-width="2"><rect x="4" y="7" width="16" height="10" rx="5"/></svg></div>
+      <div class="dock-tile t-amber"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff9ef" stroke-width="2.1"><path d="M5 12h14M12 5v14"/></svg></div>
+      <div class="dock-tile t-rose"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff9ef" stroke-width="2.1"><path d="M6 6l12 12M18 6L6 18"/></svg></div>
+      <div class="dock-tile t-teal"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff9ef" stroke-width="2.1"><polygon points="12 3 21 12 12 21 3 12"/></svg></div>
+      <div class="dock-tile t-slate"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fff9ef" stroke-width="2.1"><rect x="4" y="7" width="16" height="10" rx="5"/></svg></div>
     </div>
   </section>
 
@@ -578,46 +698,52 @@
   <section class="ch-hardware" id="hardware">
     <div class="hw-left">
       <canvas class="plate-bg" data-plate="dusk" width="720" height="680"></canvas>
-      <div class="chapter-tag">04 / Mechanical Shortcut</div>
-
-      <div class="kb-chassis">
-        <div class="kb-well"><button class="kb-cap" id="btn-cmd" type="button" aria-label="Command key">⌘</button></div>
-        <div class="kb-well"><button class="kb-cap" id="btn-k" type="button" aria-label="K key">K</button></div>
-        <div class="kb-orange-prism">
-          <svg width="62" height="62" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-            <path d="M6 31L17 9H24.5L13.5 31H6Z" fill="#fff9ef"/>
-            <path d="M20.5 31L27.5 17H34L27 31H20.5Z" fill="#100f10"/>
-          </svg>
-        </div>
+      <div class="chapter-bar on-plate">
+        <span class="chapter-tag">04 / Mechanical Shortcut</span>
       </div>
 
-      <div class="hw-caption">
-        <strong>Tactile #151419 Hardware Surface</strong>
-        <span>Press ⌘ or K to cycle the tonal command switcher — zero neon borders, pure depth and key-well shadow.</span>
+      <div class="hw-left-stage">
+        <div class="kb-chassis">
+          <div class="kb-well"><button class="kb-cap" id="btn-cmd" type="button" aria-label="Command key">⌘</button></div>
+          <div class="kb-well"><button class="kb-cap" id="btn-k" type="button" aria-label="K key">K</button></div>
+          <div class="kb-orange-prism">
+            <svg width="60" height="60" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path d="M6 31L17 9H24.5L13.5 31H6Z" fill="#fff9ef"/>
+              <path d="M20.5 31L27.5 17H34L27 31H20.5Z" fill="#100f10"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="hw-caption">
+          <strong>Tactile #151419 Hardware Surface</strong>
+          <span>Press ⌘ or K to cycle the tonal command switcher — zero neon borders, pure depth and key-well shadow.</span>
+        </div>
       </div>
     </div>
 
     <div class="hw-right">
-      <div class="chapter-tag">05 / Coral Meridian Wireframe + Tonal Rows</div>
+      <div class="chapter-bar on-plate">
+        <span class="chapter-tag">05 / Coral Meridian Wireframe + Tonal Rows</span>
+      </div>
       <svg class="globe-bg" id="globe-svg" viewBox="0 0 800 680" fill="none" preserveAspectRatio="none" aria-hidden="true"></svg>
 
       <div class="cmd-list" id="cmd-list">
-        <div class="cmd-row" data-idx="0">
-          <div><strong>tokens/tokens.css</strong><span>Semantic CSS variables &amp; 5 dusk plates</span></div>
+        <button class="cmd-row" type="button" data-idx="0">
+          <span><strong>tokens/tokens.css</strong><span class="cmd-sub">Semantic CSS variables &amp; 5 dusk plates</span></span>
           <span class="cmd-kbd">⌘ 1</span>
-        </div>
-        <div class="cmd-row is-active" data-idx="1">
-          <div><strong>tokens/plates.js</strong><span>Procedural surf, coast, raster &amp; signature shaders</span></div>
+        </button>
+        <button class="cmd-row is-active" type="button" data-idx="1">
+          <span><strong>tokens/plates.js</strong><span class="cmd-sub">Procedural surf, coast, raster &amp; signature shaders</span></span>
           <span class="cmd-kbd">⌘ K</span>
-        </div>
-        <div class="cmd-row" data-idx="2">
-          <div><strong>examples/hyperframes-intro</strong><span>1920×1080 deterministic GSAP launch film</span></div>
+        </button>
+        <button class="cmd-row" type="button" data-idx="2">
+          <span><strong>examples/hyperframes-intro</strong><span class="cmd-sub">1920×1080 deterministic GSAP launch film</span></span>
           <span class="cmd-kbd">⌘ 3</span>
-        </div>
-        <div class="cmd-row" data-idx="3">
-          <div><strong>dist/index.js</strong><span>9 typed React / TypeScript primitives</span></div>
+        </button>
+        <button class="cmd-row" type="button" data-idx="3">
+          <span><strong>dist/index.js</strong><span class="cmd-sub">9 typed React / TypeScript primitives</span></span>
           <span class="cmd-kbd">⌘ 4</span>
-        </div>
+        </button>
       </div>
     </div>
   </section>
@@ -625,8 +751,10 @@
   <!-- CHAPTER 05: FULL-BLEED RASTER WOVEN MESH + STACK OPACITY RAIL -->
   <section class="ch-raster" id="raster">
     <canvas class="plate-bg" data-plate="raster" width="960" height="540"></canvas>
-    <div class="chapter-tag">06 / Plate: Raster — Woven Interference Mesh</div>
-    <div class="chapter-meta">#1b1023 → #f3431d → #ffeebd</div>
+    <div class="chapter-bar on-plate">
+      <span class="chapter-tag">06 / Plate: Raster — Woven Interference Mesh</span>
+      <span class="chapter-meta">#1b1023 → #f3431d → #ffeebd</span>
+    </div>
 
     <div class="stack-rail">
       <div class="stack-prism">
@@ -636,13 +764,13 @@
         </svg>
       </div>
       <div class="stack-words">
-        <div style="opacity:0.24">History</div>
-        <div style="opacity:0.52">Plates</div>
-        <div style="opacity:0.82">Tokens</div>
-        <div style="opacity:1.00">Center-Cut</div>
-        <div style="opacity:0.82">HyperFrames</div>
-        <div style="opacity:0.52">Shortcuts</div>
-        <div style="opacity:0.24">Primitives</div>
+        <div class="sw-3">History</div>
+        <div class="sw-2">Plates</div>
+        <div class="sw-1">Tokens</div>
+        <div class="sw-0">Center-Cut</div>
+        <div class="sw-1">HyperFrames</div>
+        <div class="sw-2">Shortcuts</div>
+        <div class="sw-3">Primitives</div>
       </div>
     </div>
   </section>
@@ -650,7 +778,9 @@
   <!-- CHAPTER 06: DUAL EDGE-CLIPPED MOBILE HARDWARE (COAST LIGHT vs RASTER DARK) -->
   <section class="ch-phones">
     <div class="phone-side is-light">
-      <div class="chapter-tag">07 / Light Surface · Plate: Coast</div>
+      <div class="chapter-bar on-light">
+        <span class="chapter-tag">07 / Light Surface · Plate: Coast</span>
+      </div>
       <div class="iphone-shell">
         <div class="iphone-screen is-light">
           <div class="iphone-banner">
@@ -664,7 +794,7 @@
                 <path d="M20.5 31L27.5 17H34L27 31H20.5Z" fill="#f65225"/>
               </svg>
             </div>
-            <div class="iphone-row"><span></span><span class="iphone-pill">Follow</span></div>
+            <div class="iphone-row"><span class="iphone-pill">Follow</span></div>
             <h3>baystyle</h3>
             <div class="handle">Indosaram/baystyle</div>
             <p>Editorial web + HyperFrames motion system on warm #fffcf6 paper.</p>
@@ -674,7 +804,9 @@
     </div>
 
     <div class="phone-side is-dark">
-      <div class="chapter-tag">08 / Dark Surface · Plate: Raster</div>
+      <div class="chapter-bar on-plate">
+        <span class="chapter-tag">08 / Dark Surface · Plate: Raster</span>
+      </div>
       <div class="iphone-shell">
         <div class="iphone-screen is-dark">
           <div class="iphone-banner">
@@ -688,7 +820,7 @@
                 <path d="M20.5 31L27.5 17H34L27 31H20.5Z" fill="#f65225"/>
               </svg>
             </div>
-            <div class="iphone-row"><span></span><span class="iphone-pill">Join</span></div>
+            <div class="iphone-row"><span class="iphone-pill">Join</span></div>
             <h3>baystyle</h3>
             <div class="handle">Apache-2.0 Open System</div>
             <p>Tokens, procedural plates, and deterministic 60fps MP4 timelines.</p>
@@ -701,8 +833,10 @@
   <!-- CHAPTER 07: SIGNATURE DOT-RIPPLE SPEC SHEET + MONUMENTAL END CARD -->
   <footer class="ch-end" id="spec">
     <canvas class="plate-bg" data-plate="signature" width="960" height="540"></canvas>
-    <div class="chapter-tag">09 / Plate: Signature — Radial Dot Ripple</div>
-    <div class="chapter-meta">DESIGN.md · tokens.css · plates.js</div>
+    <div class="chapter-bar on-plate">
+      <span class="chapter-tag">09 / Plate: Signature — Radial Dot Ripple</span>
+      <span class="chapter-meta">DESIGN.md · tokens.css · plates.js</span>
+    </div>
 
     <div class="spec-strip">
       <div class="swatch"><div class="swatch-chip" style="background:#100f10"></div><strong>Deep Ink</strong><code>#100f10</code></div>
@@ -741,7 +875,7 @@
         drawPlate(cv, cv.dataset.plate, 0.18);
       });
 
-      // 2. Render 49 coral meridian wireframe curves inside hardware panel
+      // 2. Render 41 coral meridian wireframe curves inside hardware panel
       const globe = document.getElementById("globe-svg");
       let paths = "";
       for (let j = -20; j <= 20; j++) {
